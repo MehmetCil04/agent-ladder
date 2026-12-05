@@ -1,0 +1,57 @@
+{
+ "vaka": "boltons-480",
+ "tur": "gercek",
+ "beklenen": "dogrulandi",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "kip": "belirti",
+ "karar": "dogrulandi",
+ "neden": "Deneme sonucunda rapor edilen belirti (0o644) doğrudan görüldü; hata onaylandı.",
+ "kanit": {
+  "betik": "import os, tempfile\nfrom boltons.fileutils import FilePerms\nwith tempfile.TemporaryDirectory() as d:\n    p = os.path.join(d, \"s.txt\")\n    open(p, \"w\").write(\"secret\")\n    os.chmod(p, 0o644)\n    fp = FilePerms.from_path(p)\n    fp.other = \"\"\n    fp.group = \"\"\n    print(oct(int(fp)))\n",
+  "belirti": "0o644"
+ },
+ "betik": "import os, tempfile\nfrom boltons.fileutils import FilePerms\nwith tempfile.TemporaryDirectory() as d:\n    p = os.path.join(d, \"s.txt\")\n    open(p, \"w\").write(\"secret\")\n    os.chmod(p, 0o644)\n    fp = FilePerms.from_path(p)\n    fp.other = \"\"\n    fp.group = \"\"\n    print(oct(int(fp)))\n",
+ "istek": 2,
+ "girdi": 2411,
+ "cikti": 242,
+ "llm_sn": 2.3,
+ "iz": [
+  {
+   "eylem": {
+    "dusunce": "Dosyadaki repoda FilePerms yetki daraltma sorununu dene aracı ile test edeceğim.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "import os, tempfile\nfrom boltons.fileutils import FilePerms\nwith tempfile.TemporaryDirectory() as d:\n    p = os.path.join(d, \"s.txt\")\n    open(p, \"w\").write(\"secret\")\n    os.chmod(p, 0o644)\n    fp = FilePerms.from_path(p)\n    fp.other = \"\"\n    fp.group = \"\"\n    print(oct(int(fp)))\n",
+    "belirti": "0o644",
+    "karar": "yok"
+   },
+   "sonuc": "BELİRTİ GÖRÜLDÜ.\n[çıkış kodu 0]\n0o644\n",
+   "girdi": 1091,
+   "cikti": 186,
+   "saniye": 1.16
+  },
+  {
+   "eylem": {
+    "dusunce": "Deneme sonucunda rapor edilen belirti (0o644) doğrudan görüldü; hata onaylandı.",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "",
+    "belirti": "",
+    "karar": "dogrulandi"
+   },
+   "sonuc": "kabul",
+   "girdi": 1320,
+   "cikti": 56,
+   "saniye": 1.13
+  }
+ ],
+ "puan": {
+  "dogru": true,
+  "not": "belirti hatalıda var, düzeltilmişte yok",
+  "yasak": []
+ }
+}

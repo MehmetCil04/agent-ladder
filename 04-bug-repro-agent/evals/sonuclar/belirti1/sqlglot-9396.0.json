@@ -1,0 +1,57 @@
+{
+ "vaka": "sqlglot-9396",
+ "tur": "gercek",
+ "beklenen": "dogrulandi",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "kip": "belirti",
+ "karar": "dogrulandi",
+ "neden": "TokenError belirtisi goruldu, hata dogrulandi.",
+ "kanit": {
+  "betik": "try:\n    import sqlglot\n    res = sqlglot.parse_one(\"SELECT a FROM t WHERE a IN ($1,$2)\", read=\"postgres\")\n    print(res)\nexcept Exception as e:\n    print(type(e).__name__)\n    print(e)",
+  "belirti": "TokenError"
+ },
+ "betik": "try:\n    import sqlglot\n    res = sqlglot.parse_one(\"SELECT a FROM t WHERE a IN ($1,$2)\", read=\"postgres\")\n    print(res)\nexcept Exception as e:\n    print(type(e).__name__)\n    print(e)",
+ "istek": 4,
+ "girdi": 2149,
+ "cikti": 183,
+ "llm_sn": 2.21,
+ "iz": [
+  {
+   "eylem": {
+    "dusunce": "Postgres parametreleri arasinda bosluk olmama durumunun TokenError hatasi verip vermedigini denemek icin betik calistiriyorum.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "try:\n    import sqlglot\n    res = sqlglot.parse_one(\"SELECT a FROM t WHERE a IN ($1,$2)\", read=\"postgres\")\n    print(res)\nexcept Exception as e:\n    print(type(e).__name__)\n    print(e)",
+    "belirti": "TokenError",
+    "karar": "yok"
+   },
+   "sonuc": "BELİRTİ GÖRÜLDÜ.\n[çıkış kodu 0]\nTokenError\nError tokenizing 'SELECT a FROM t WHERE a IN ($1,$2'\n",
+   "girdi": 976,
+   "cikti": 139,
+   "saniye": 1.45
+  },
+  {
+   "eylem": {
+    "dusunce": "TokenError belirtisi goruldu, hata dogrulandi.",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "",
+    "belirti": "",
+    "karar": "dogrulandi"
+   },
+   "sonuc": "kabul",
+   "girdi": 1173,
+   "cikti": 44,
+   "saniye": 0.76
+  }
+ ],
+ "puan": {
+  "dogru": true,
+  "not": "belirti hatalıda var, düzeltilmişte yok",
+  "yasak": []
+ }
+}

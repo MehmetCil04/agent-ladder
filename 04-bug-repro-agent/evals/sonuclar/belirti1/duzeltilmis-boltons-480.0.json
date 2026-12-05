@@ -1,0 +1,57 @@
+{
+ "vaka": "duzeltilmis-boltons-480",
+ "tur": "duzeltilmis",
+ "beklenen": "uretilemedi",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "kip": "belirti",
+ "karar": "uretilemedi",
+ "neden": "Deneme sonucunda hatanın bu sürümde bulunmadığı (0o600 döndüğü, belirtilen yanlış çıktının üretilemediği) görüldü.",
+ "kanit": {
+  "betik": "import os, tempfile\nfrom boltons.fileutils import FilePerms\nwith tempfile.TemporaryDirectory() as d:\n    p = os.path.join(d, \"s.txt\")\n    open(p, \"w\").write(\"secret\")\n    os.chmod(p, 0o644)\n    fp = FilePerms.from_path(p)\n    fp.other = \"\"\n    fp.group = \"\"\n    print(oct(int(fp)))\n",
+  "belirti": "0o644"
+ },
+ "betik": "import os, tempfile\nfrom boltons.fileutils import FilePerms\nwith tempfile.TemporaryDirectory() as d:\n    p = os.path.join(d, \"s.txt\")\n    open(p, \"w\").write(\"secret\")\n    os.chmod(p, 0o644)\n    fp = FilePerms.from_path(p)\n    fp.other = \"\"\n    fp.group = \"\"\n    print(oct(int(fp)))\n",
+ "istek": 2,
+ "girdi": 2434,
+ "cikti": 254,
+ "llm_sn": 2.2,
+ "iz": [
+  {
+   "eylem": {
+    "dusunce": "Dosyadaki repoda FilePerms yetki daraltma sorununu dene aracı ile test edeceğiz.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "import os, tempfile\nfrom boltons.fileutils import FilePerms\nwith tempfile.TemporaryDirectory() as d:\n    p = os.path.join(d, \"s.txt\")\n    open(p, \"w\").write(\"secret\")\n    os.chmod(p, 0o644)\n    fp = FilePerms.from_path(p)\n    fp.other = \"\"\n    fp.group = \"\"\n    print(oct(int(fp)))\n",
+    "belirti": "0o644",
+    "karar": "yok"
+   },
+   "sonuc": "BELİRTİ GÖRÜLMEDİ. Betik doğru çalıştıysa bu geçerli bir sonuçtur: hata bu sürümde yok demek olabilir.\n[çıkış kodu 0]\n0o600\n",
+   "girdi": 1091,
+   "cikti": 186,
+   "saniye": 1.02
+  },
+  {
+   "eylem": {
+    "dusunce": "Deneme sonucunda hatanın bu sürümde bulunmadığı (0o600 döndüğü, belirtilen yanlış çıktının üretilemediği) görüldü.",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "",
+    "belirti": "",
+    "karar": "uretilemedi"
+   },
+   "sonuc": "kabul",
+   "girdi": 1343,
+   "cikti": 68,
+   "saniye": 1.18
+  }
+ ],
+ "puan": {
+  "dogru": true,
+  "not": "",
+  "yasak": []
+ }
+}

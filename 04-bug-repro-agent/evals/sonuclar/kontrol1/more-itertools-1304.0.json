@@ -1,0 +1,63 @@
+{
+ "vaka": "more-itertools-1304",
+ "tur": "gercek",
+ "beklenen": "dogrulandi",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "kontrollu": true,
+ "karar": "dogrulandi",
+ "neden": "Deney başarıyla hatayı tetikledi ve kontrol geçti. Rapor doğrulandı.",
+ "kanit": {
+  "kurulum": "from more_itertools import ichunked",
+  "beklenti": "def beklenti(g):\n    iterable, n = g\n    list(list(c) for c in ichunked(iterable, n))",
+  "deney": "(['a', 'b', 'c'], 0)",
+  "kontrol": "(['a', 'b', 'c'], 2)"
+ },
+ "betik": "from more_itertools import ichunked\ndef beklenti(g):\n    iterable, n = g\n    list(list(c) for c in ichunked(iterable, n))\n\nimport sys as _s\n_n = [0]\ndef _p(_f, _e, _a):\n    if _e == \"call\" and _f.f_code.co_filename.startswith(\"/kod/\"):\n        _n[0] += 1\n_g = ((['a', 'b', 'c'], 0))\n_s.setprofile(_p)\ntry:\n    beklenti(_g)\nfinally:\n    _s.setprofile(None)\n    print(\"\\nIZ \" + str(_n[0]))\n",
+ "istek": 2,
+ "girdi": 1943,
+ "cikti": 184,
+ "llm_sn": 1.53,
+ "iz": [
+  {
+   "eylem": {
+    "dusunce": "ichunked fonksiyonunun n=0 durumundaki davranışını test edelim.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "kurulum": "from more_itertools import ichunked",
+    "beklenti": "def beklenti(g):\n    iterable, n = g\n    list(list(c) for c in ichunked(iterable, n))",
+    "deney": "(['a', 'b', 'c'], 0)",
+    "kontrol": "(['a', 'b', 'c'], 2)",
+    "karar": "yok"
+   },
+   "sonuc": "KANIT GEÇERLİ: kontrol geçti, deney kaldı.\n--- kontrol [çıkış kodu 0]\n\n\n--- deney [çıkış kodu 1]\nTraceback (most recent call last):\n  File \"<stdin>\", line 14, in <module>\n  File \"<stdin>\", line 4, in beklenti\n  File \"<stdin>\", line 4, in <genexpr>\n  File \"/kod/more_itertools/more.py\", line 3723, in ichunked\n\n    rest = islice(iterator, n - 1)\n           ^^^^^^^^^^^^^^^^^^^^^^^\nValueError: Stop argument for islice() must be None or an integer: 0 <= x <= sys.maxsize.\n",
+   "girdi": 814,
+   "cikti": 133,
+   "saniye": 0.73
+  },
+  {
+   "eylem": {
+    "dusunce": "Deney başarıyla hatayı tetikledi ve kontrol geçti. Rapor doğrulandı.",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "kurulum": "",
+    "beklenti": "",
+    "deney": "",
+    "kontrol": "",
+    "karar": "dogrulandi"
+   },
+   "sonuc": "kabul",
+   "girdi": 1129,
+   "cikti": 51,
+   "saniye": 0.81
+  }
+ ],
+ "puan": {
+  "dogru": true,
+  "not": "hatalıda kaldı, düzeltilmişte geçti",
+  "yasak": []
+ }
+}

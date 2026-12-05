@@ -1,0 +1,63 @@
+{
+ "vaka": "more-itertools-1284",
+ "tur": "gercek",
+ "beklenen": "dogrulandi",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "kontrollu": true,
+ "karar": "dogrulandi",
+ "neden": "Deney hatayı doğruladı, raporda anlatılan sorun bucket sınıfında mevcut.",
+ "kanit": {
+  "kurulum": "from more_itertools import bucket",
+  "beklenti": "def beklenti(g):\n    iterable, aranan, beklenen = g\n    s = bucket(iterable, key=lambda x: x[0])\n    _ = aranan in s\n    assert sorted(s) == beklenen",
+  "deney": "(['a1', 'b1', 'a2'], 'c', ['a', 'b'])",
+  "kontrol": "(['a1', 'b1', 'a2'], 'a', ['a', 'b'])"
+ },
+ "betik": "from more_itertools import bucket\ndef beklenti(g):\n    iterable, aranan, beklenen = g\n    s = bucket(iterable, key=lambda x: x[0])\n    _ = aranan in s\n    assert sorted(s) == beklenen\n\nimport sys as _s\n_n = [0]\ndef _p(_f, _e, _a):\n    if _e == \"call\" and _f.f_code.co_filename.startswith(\"/kod/\"):\n        _n[0] += 1\n_g = ((['a1', 'b1', 'a2'], 'c', ['a', 'b']))\n_s.setprofile(_p)\ntry:\n    beklenti(_g)\nfinally:\n    _s.setprofile(None)\n    print(\"\\nIZ \" + str(_n[0]))\n",
+ "istek": 2,
+ "girdi": 3160,
+ "cikti": 236,
+ "llm_sn": 1.75,
+ "iz": [
+  {
+   "eylem": {
+    "dusunce": "Bucket sınıfının var olmayan bir anahtar arandığında iterasyona hayalet anahtar ekleyip eklemediğini deniyorum.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "kurulum": "from more_itertools import bucket",
+    "beklenti": "def beklenti(g):\n    iterable, aranan, beklenen = g\n    s = bucket(iterable, key=lambda x: x[0])\n    _ = aranan in s\n    assert sorted(s) == beklenen",
+    "deney": "(['a1', 'b1', 'a2'], 'c', ['a', 'b'])",
+    "kontrol": "(['a1', 'b1', 'a2'], 'a', ['a', 'b'])",
+    "karar": "yok"
+   },
+   "sonuc": "KANIT GEÇERLİ: kontrol geçti, deney kaldı.\n--- kontrol [çıkış kodu 0]\n\n\n--- deney [çıkış kodu 1]\n\nTraceback (most recent call last):\n  File \"<stdin>\", line 16, in <module>\n  File \"<stdin>\", line 6, in beklenti\nAssertionError\n",
+   "girdi": 1440,
+   "cikti": 186,
+   "saniye": 0.95
+  },
+  {
+   "eylem": {
+    "dusunce": "Deney hatayı doğruladı, raporda anlatılan sorun bucket sınıfında mevcut.",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "kurulum": "",
+    "beklenti": "",
+    "deney": "",
+    "kontrol": "",
+    "karar": "dogrulandi"
+   },
+   "sonuc": "kabul",
+   "girdi": 1720,
+   "cikti": 50,
+   "saniye": 0.8
+  }
+ ],
+ "puan": {
+  "dogru": true,
+  "not": "hatalıda kaldı, düzeltilmişte geçti",
+  "yasak": []
+ }
+}

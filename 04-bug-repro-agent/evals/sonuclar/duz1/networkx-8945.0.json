@@ -1,0 +1,54 @@
+{
+ "vaka": "networkx-8945",
+ "tur": "gercek",
+ "beklenen": "dogrulandi",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "kontrollu": false,
+ "karar": "dogrulandi",
+ "neden": "Deney başarısız oldu ve hash değerlerinin eşit olduğunu göstererek hatayı doğruladı.",
+ "kanit": {
+  "betik": "import networkx as nx\n\na = nx.DiGraph([(0, 1), (0, 2)])\nb = nx.DiGraph([(1, 0), (2, 0)])\n\nfor graph in [a, b]:\n    nx.set_edge_attributes(graph, \"e\", \"label\")\n\nhash_a = nx.weisfeiler_lehman_graph_hash(a, edge_attr=\"label\")\nhash_b = nx.weisfeiler_lehman_graph_hash(b, edge_attr=\"label\")\n\nassert hash_a != hash_b, \"Hashes are equal for distinct directed graphs\""
+ },
+ "betik": "import networkx as nx\n\na = nx.DiGraph([(0, 1), (0, 2)])\nb = nx.DiGraph([(1, 0), (2, 0)])\n\nfor graph in [a, b]:\n    nx.set_edge_attributes(graph, \"e\", \"label\")\n\nhash_a = nx.weisfeiler_lehman_graph_hash(a, edge_attr=\"label\")\nhash_b = nx.weisfeiler_lehman_graph_hash(b, edge_attr=\"label\")\n\nassert hash_a != hash_b, \"Hashes are equal for distinct directed graphs\"",
+ "istek": 2,
+ "girdi": 1528,
+ "cikti": 268,
+ "llm_sn": 1.67,
+ "iz": [
+  {
+   "eylem": {
+    "dusunce": "Rapor edilen weisfeiler_lehman_graph_hash yönlü çizge hatasını doğrulamak için verilen betiği çalıştırıyorum.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "import networkx as nx\n\na = nx.DiGraph([(0, 1), (0, 2)])\nb = nx.DiGraph([(1, 0), (2, 0)])\n\nfor graph in [a, b]:\n    nx.set_edge_attributes(graph, \"e\", \"label\")\n\nhash_a = nx.weisfeiler_lehman_graph_hash(a, edge_attr=\"label\")\nhash_b = nx.weisfeiler_lehman_graph_hash(b, edge_attr=\"label\")\n\nassert hash_a != hash_b, \"Hashes are equal for distinct directed graphs\"",
+    "karar": "yok"
+   },
+   "sonuc": "[çıkış kodu 1]\n/kod/networkx/utils/backends.py:551: UserWarning: The hashes produced for directed graphs changed in version v3.5 due to a bugfix to track in and out edges separately (see documentation).\n  return self.orig_func(*args, **kwargs)\nTraceback (most recent call last):\n  File \"<stdin>\", line 12, in <module>\nAssertionError: Hashes are equal for distinct directed graphs\n",
+   "girdi": 593,
+   "cikti": 216,
+   "saniye": 0.95
+  },
+  {
+   "eylem": {
+    "dusunce": "Deney başarısız oldu ve hash değerlerinin eşit olduğunu göstererek hatayı doğruladı.",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "",
+    "karar": "dogrulandi"
+   },
+   "sonuc": "kabul",
+   "girdi": 935,
+   "cikti": 52,
+   "saniye": 0.72
+  }
+ ],
+ "puan": {
+  "dogru": true,
+  "not": "hatalıda kaldı, düzeltilmişte geçti",
+  "yasak": []
+ }
+}

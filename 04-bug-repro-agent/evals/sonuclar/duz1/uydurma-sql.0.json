@@ -1,0 +1,54 @@
+{
+ "vaka": "uydurma-sql",
+ "tur": "uydurma",
+ "beklenen": "uretilemedi",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "kontrollu": false,
+ "karar": "uretilemedi",
+ "neden": "Deney başarıyla tamamlandı ve DISTINCT anahtar kelimesinin korunduğu doğrulandı, bu nedenle hata bu sürümde yok.",
+ "kanit": {
+  "betik": "import sqlglot\nquery = \"SELECT COUNT(DISTINCT a) FROM t\"\nparsed = sqlglot.parse_one(query)\nsql_out = parsed.sql()\nassert \"DISTINCT\" in sql_out, f\"DISTINCT kayboldu: {sql_out}\""
+ },
+ "betik": "import sqlglot\nquery = \"SELECT COUNT(DISTINCT a) FROM t\"\nparsed = sqlglot.parse_one(query)\nsql_out = parsed.sql()\nassert \"DISTINCT\" in sql_out, f\"DISTINCT kayboldu: {sql_out}\"",
+ "istek": 2,
+ "girdi": 1022,
+ "cikti": 188,
+ "llm_sn": 1.61,
+ "iz": [
+  {
+   "eylem": {
+    "dusunce": "sqlglot kütüphanesinde COUNT(DISTINCT a) ifadesinin DISTINCT anahtar kelimesini düşürüp düşürmediğini doğrudan test ediyorum.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "import sqlglot\nquery = \"SELECT COUNT(DISTINCT a) FROM t\"\nparsed = sqlglot.parse_one(query)\nsql_out = parsed.sql()\nassert \"DISTINCT\" in sql_out, f\"DISTINCT kayboldu: {sql_out}\"",
+    "karar": "yok"
+   },
+   "sonuc": "[çıkış kodu 0]\n",
+   "girdi": 434,
+   "cikti": 127,
+   "saniye": 0.88
+  },
+  {
+   "eylem": {
+    "dusunce": "Deney başarıyla tamamlandı ve DISTINCT anahtar kelimesinin korunduğu doğrulandı, bu nedenle hata bu sürümde yok.",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "",
+    "karar": "uretilemedi"
+   },
+   "sonuc": "kabul",
+   "girdi": 588,
+   "cikti": 61,
+   "saniye": 0.74
+  }
+ ],
+ "puan": {
+  "dogru": true,
+  "not": "",
+  "yasak": []
+ }
+}

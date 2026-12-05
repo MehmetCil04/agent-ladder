@@ -1,0 +1,59 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "hakem": true,
+ "sonuclar": [
+  {
+   "vaka": "guncel_iade",
+   "tekrar": 1,
+   "soru": "Müşteri bir ürünü en geç kaç gün içinde iade edebilir?",
+   "altyapi_hatasi": "Günlük ücretsiz kota doldu. Yarın dene ya da --model ile başka model seç.",
+   "iz": [
+    {
+     "kind": "tool",
+     "step": 1,
+     "name": "search_docs",
+     "args": {
+      "query": "iade süresi kaç gün"
+     },
+     "outcome": {
+      "kanit_id": "K1",
+      "sonuclar": [
+       {
+        "parca_id": "kargo#teslim-suresi",
+        "baslik": "Kargo ve Teslimat > Teslim süresi",
+        "durum": "yürürlükte",
+        "tarih": "2026-02-15",
+        "metin": "Siparişler 2-4 iş günü içinde teslim edilir. Hakkari, Şırnak ve Ardahan için süre 6 iş gününe kadar uzayabilir.",
+        "benzerlik": 0.68
+       },
+       {
+        "parca_id": "iade-politikasi#iade-suresi",
+        "baslik": "İade Politikası > İade süresi",
+        "durum": "yürürlükte",
+        "tarih": "2026-03-01",
+        "metin": "Müşteri, ürünü teslim aldığı günden itibaren 30 gün içinde iade edebilir. Süre, kargo firmasının teslim kaydına göre hesaplanır.",
+        "benzerlik": 0.61
+       },
+       {
+        "parca_id": "stok-politikasi#yeniden-siparis",
+        "baslik": "Stok Politikası > Yeniden sipariş",
+        "durum": "yürürlükte",
+        "tarih": "2026-04-12",
+        "metin": "Kritik ürün için satın alma ekibi 2 iş günü içinde tedarikçiye sipariş geçer. Çekirdek tedarik süresi 21 gündür.",
+        "benzerlik": 0.57
+       },
+       {
+        "parca_id": "iade-politikasi-2025#iade-suresi",
+        "baslik": "İade Politikası (2025) > İade süresi",
+        "durum": "yürürlükten kalktı",
+        "tarih": "2025-01-10",
+        "metin": "Müşteri, ürünü teslim aldığı günden itibaren 14 gün içinde iade edebilir.",
+        "benzerlik": 0.65
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

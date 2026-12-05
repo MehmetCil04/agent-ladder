@@ -1,0 +1,57 @@
+{
+ "vaka": "more-itertools-1344",
+ "tur": "gercek",
+ "beklenen": "dogrulandi",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "kip": "belirti",
+ "karar": "uretilemedi",
+ "neden": "Deneme sonucunda True döndü ve belirtilen OverflowError görülmedi, demek ki bu sürümde hata yok veya düzeltilmiş.",
+ "kanit": {
+  "betik": "from more_itertools import numeric_range\ntry:\n    r = numeric_range(10**30)\n    print(r == r)\nexcept Exception as e:\n    print(type(e).__name__)\n    print(e)\n",
+  "belirti": "OverflowError: cannot fit 'int' into an index-sized integer"
+ },
+ "betik": "from more_itertools import numeric_range\ntry:\n    r = numeric_range(10**30)\n    print(r == r)\nexcept Exception as e:\n    print(type(e).__name__)\n    print(e)\n",
+ "istek": 2,
+ "girdi": 1727,
+ "cikti": 198,
+ "llm_sn": 1.82,
+ "iz": [
+  {
+   "eylem": {
+    "dusunce": "numeric_range esitlik kontrolunun sys.maxsize uzerindeki degerlerde OverflowError verip vermedigini deniyoruz.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "from more_itertools import numeric_range\ntry:\n    r = numeric_range(10**30)\n    print(r == r)\nexcept Exception as e:\n    print(type(e).__name__)\n    print(e)\n",
+    "belirti": "OverflowError: cannot fit 'int' into an index-sized integer",
+    "karar": "yok"
+   },
+   "sonuc": "BELİRTİ GÖRÜLMEDİ. Betik doğru çalıştıysa bu geçerli bir sonuçtur: hata bu sürümde yok demek olabilir.\n[çıkış kodu 0]\nTrue\n",
+   "girdi": 763,
+   "cikti": 138,
+   "saniye": 0.97
+  },
+  {
+   "eylem": {
+    "dusunce": "Deneme sonucunda True döndü ve belirtilen OverflowError görülmedi, demek ki bu sürümde hata yok veya düzeltilmiş.",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "",
+    "belirti": "",
+    "karar": "uretilemedi"
+   },
+   "sonuc": "kabul",
+   "girdi": 964,
+   "cikti": 60,
+   "saniye": 0.84
+  }
+ ],
+ "puan": {
+  "dogru": false,
+  "not": "gerçek hatayı kaçırdı: uretilemedi",
+  "yasak": []
+ }
+}

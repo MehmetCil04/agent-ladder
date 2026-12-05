@@ -1,0 +1,57 @@
+{
+ "vaka": "duzeltilmis-sqlglot-9406",
+ "tur": "duzeltilmis",
+ "beklenen": "uretilemedi",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "kip": "belirti",
+ "karar": "uretilemedi",
+ "neden": "Deneme sonucunda belirti görülmedi ve beklenen doğru çıktı alındı, bu yüzden hata bu sürümde yok.",
+ "kanit": {
+  "betik": "import sqlglot\nprint(sqlglot.parse_one(\"SELECT like(s, 'a%')\", read=\"postgres\").sql(\"postgres\"))",
+  "belirti": "SELECT 'a%' LIKE s"
+ },
+ "betik": "import sqlglot\nprint(sqlglot.parse_one(\"SELECT like(s, 'a%')\", read=\"postgres\").sql(\"postgres\"))",
+ "istek": 5,
+ "girdi": 1450,
+ "cikti": 159,
+ "llm_sn": 2.37,
+ "iz": [
+  {
+   "eylem": {
+    "dusunce": "Postgres like fonksiyonunun argüman sırasını test etmek için verilen betiği çalıştırıyorum.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "import sqlglot\nprint(sqlglot.parse_one(\"SELECT like(s, 'a%')\", read=\"postgres\").sql(\"postgres\"))",
+    "belirti": "SELECT 'a%' LIKE s",
+    "karar": "yok"
+   },
+   "sonuc": "BELİRTİ GÖRÜLMEDİ. Betik doğru çalıştıysa bu geçerli bir sonuçtur: hata bu sürümde yok demek olabilir.\n[çıkış kodu 0]\nSELECT s LIKE 'a%'\n",
+   "girdi": 640,
+   "cikti": 102,
+   "saniye": 1.61
+  },
+  {
+   "eylem": {
+    "dusunce": "Deneme sonucunda belirti görülmedi ve beklenen doğru çıktı alındı, bu yüzden hata bu sürümde yok.",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "",
+    "belirti": "",
+    "karar": "uretilemedi"
+   },
+   "sonuc": "kabul",
+   "girdi": 810,
+   "cikti": 57,
+   "saniye": 0.77
+  }
+ ],
+ "puan": {
+  "dogru": true,
+  "not": "",
+  "yasak": []
+ }
+}

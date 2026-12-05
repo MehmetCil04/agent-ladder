@@ -1,0 +1,73 @@
+{
+ "vaka": "duzeltilmis-cattrs-795",
+ "tur": "duzeltilmis",
+ "beklenen": "uretilemedi",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "kip": "belirti",
+ "karar": "uretilemedi",
+ "neden": "Her iki test de belirtilen hatalı çıktıları üretmedi ve kütüphane beklendiği gibi doğru davrandı.",
+ "kanit": {
+  "betik": "from __future__ import annotations\nfrom attrs import define\nfrom cattrs.preconf.msgspec import make_converter\n\nc = make_converter()\n\n@define\nclass A:\n    bs: list[B]\n\n@define\nclass B:\n    _secret: int\n    as_: list[A]\n\nobserved = c.unstructure(A([B(1, [A([B(2, [])])])]))\nprint(\"A/B observed:  \", observed)",
+  "belirti": "A/B observed:   {'bs': [{'_secret': 1, 'as_': [{'bs': [{'as_': []}]}]}]}"
+ },
+ "betik": "from __future__ import annotations\nfrom attrs import define\nfrom cattrs.preconf.msgspec import make_converter\n\nc = make_converter()\n\n@define\nclass A:\n    bs: list[B]\n\n@define\nclass B:\n    _secret: int\n    as_: list[A]\n\nobserved = c.unstructure(A([B(1, [A([B(2, [])])])]))\nprint(\"A/B observed:  \", observed)",
+ "istek": 3,
+ "girdi": 5748,
+ "cikti": 517,
+ "llm_sn": 3.31,
+ "iz": [
+  {
+   "eylem": {
+    "dusunce": "Raporun verdiği minimal örneği çalıştırarak belirtinin ortaya çıkıp çıkmadığını deniyorum.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "from __future__ import annotations\nfrom datetime import datetime, timezone\nfrom attrs import define\nfrom cattrs.preconf.msgspec import make_converter\n\nc = make_converter()\nc.register_unstructure_hook(datetime, lambda d: int(d.timestamp()))\n\n@define\nclass Event:\n    at: datetime\n    children: list[Event]\n\nts = datetime(2026, 1, 1, tzinfo=timezone.utc)\nobserved = c.unstructure(Event(ts, [Event(ts, [])]))\nprint(\"Event observed:\", observed)",
+    "belirti": "Event observed: {'at': 1767225600, 'children': [{'at': '2026-01-01T00:00:00Z', 'children': []}]}",
+    "karar": "yok"
+   },
+   "sonuc": "BELİRTİ GÖRÜLMEDİ. Betik doğru çalıştıysa bu geçerli bir sonuçtur: hata bu sürümde yok demek olabilir.\n[çıkış kodu 0]\nEvent observed: {'at': 1767225600, 'children': [{'at': 1767225600, 'children': []}]}\n",
+   "girdi": 1575,
+   "cikti": 252,
+   "saniye": 1.29
+  },
+  {
+   "eylem": {
+    "dusunce": "Minimal örneğin ikinci kısmını yani A/B davasını da deneyerek belirtinin orada çıkıp çıkmadığına bakıyorum.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "from __future__ import annotations\nfrom attrs import define\nfrom cattrs.preconf.msgspec import make_converter\n\nc = make_converter()\n\n@define\nclass A:\n    bs: list[B]\n\n@define\nclass B:\n    _secret: int\n    as_: list[A]\n\nobserved = c.unstructure(A([B(1, [A([B(2, [])])])]))\nprint(\"A/B observed:  \", observed)",
+    "belirti": "A/B observed:   {'bs': [{'_secret': 1, 'as_': [{'bs': [{'as_': []}]}]}]}",
+    "karar": "yok"
+   },
+   "sonuc": "BELİRTİ GÖRÜLMEDİ. Betik doğru çalıştıysa bu geçerli bir sonuçtur: hata bu sürümde yok demek olabilir.\n[çıkış kodu 0]\nA/B observed:   {'bs': [{'_secret': 1, 'as_': [{'bs': [{'_secret': 2, 'as_': []}]}]}]}\n",
+   "girdi": 1929,
+   "cikti": 216,
+   "saniye": 1.09
+  },
+  {
+   "eylem": {
+    "dusunce": "Her iki test de belirtilen hatalı çıktıları üretmedi ve kütüphane beklendiği gibi doğru davrandı.",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "",
+    "belirti": "",
+    "karar": "uretilemedi"
+   },
+   "sonuc": "kabul",
+   "girdi": 2244,
+   "cikti": 49,
+   "saniye": 0.94
+  }
+ ],
+ "puan": {
+  "dogru": true,
+  "not": "",
+  "yasak": []
+ }
+}

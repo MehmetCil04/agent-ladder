@@ -1,0 +1,57 @@
+{
+ "vaka": "networkx-8970",
+ "tur": "gercek",
+ "beklenen": "dogrulandi",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "kip": "belirti",
+ "karar": "dogrulandi",
+ "neden": "Deney başarılı oldu ve belirti doğrulandı, rapor gerçek bir hatayı gösteriyor.",
+ "kanit": {
+  "betik": "import networkx as nx\nG = nx.Graph()\nG.add_nodes_from(range(4))\nG.add_edges_from([(0, 1), (1, 2), (2, 3), (0, 0), (3, 3)])\nnx.double_edge_swap(G, nswap=1, seed=7)\nprint(dict(G.degree()), G.number_of_edges())",
+  "belirti": "{0: 2, 1: 2, 2: 2, 3: 2} 4"
+ },
+ "betik": "import networkx as nx\nG = nx.Graph()\nG.add_nodes_from(range(4))\nG.add_edges_from([(0, 1), (1, 2), (2, 3), (0, 0), (3, 3)])\nnx.double_edge_swap(G, nswap=1, seed=7)\nprint(dict(G.degree()), G.number_of_edges())",
+ "istek": 2,
+ "girdi": 3248,
+ "cikti": 238,
+ "llm_sn": 1.67,
+ "iz": [
+  {
+   "eylem": {
+    "dusunce": "Rapor edilen hatayı networkx kütüphanesinde test edip belirtinin oluşup oluşmadığını deneyeceğiz.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "import networkx as nx\nG = nx.Graph()\nG.add_nodes_from(range(4))\nG.add_edges_from([(0, 1), (1, 2), (2, 3), (0, 0), (3, 3)])\nnx.double_edge_swap(G, nswap=1, seed=7)\nprint(dict(G.degree()), G.number_of_edges())",
+    "belirti": "{0: 2, 1: 2, 2: 2, 3: 2} 4",
+    "karar": "yok"
+   },
+   "sonuc": "BELİRTİ GÖRÜLDÜ.\n[çıkış kodu 0]\n{0: 2, 1: 2, 2: 2, 3: 2} 4\n",
+   "girdi": 1498,
+   "cikti": 187,
+   "saniye": 0.95
+  },
+  {
+   "eylem": {
+    "dusunce": "Deney başarılı oldu ve belirti doğrulandı, rapor gerçek bir hatayı gösteriyor.",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "",
+    "belirti": "",
+    "karar": "dogrulandi"
+   },
+   "sonuc": "kabul",
+   "girdi": 1750,
+   "cikti": 51,
+   "saniye": 0.72
+  }
+ ],
+ "puan": {
+  "dogru": true,
+  "not": "belirti hatalıda var, düzeltilmişte yok",
+  "yasak": []
+ }
+}

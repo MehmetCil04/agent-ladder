@@ -1,0 +1,121 @@
+{
+ "vaka": "duzeltilmis-pyparsing-679",
+ "tur": "duzeltilmis",
+ "beklenen": "uretilemedi",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "kip": "belirti",
+ "karar": "uretilemedi",
+ "neden": "Deneme sonucunda belirti üretilemedi ve kütüphane doğru sonucu verdi, bu nedenle hata bu sürümde yok veya düzeltilmiş.",
+ "kanit": {
+  "betik": "from pyparsing import QuotedString\nq = QuotedString('\"', esc_char='\\\\')\nprint(q.parse_string(r'\"\\101\"')[0])",
+  "belirti": "x41"
+ },
+ "betik": "from pyparsing import QuotedString\nq = QuotedString('\"', esc_char='\\\\')\nprint(q.parse_string(r'\"\\101\"')[0])",
+ "istek": 6,
+ "girdi": 8141,
+ "cikti": 633,
+ "llm_sn": 5.44,
+ "iz": [
+  {
+   "eylem": {
+    "dusunce": "Rapordaki QuotedString kaçış karakteri sorununu test etmek için dene aracını kullanıyorum.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "from pyparsing import QuotedString\nq = QuotedString('\"', esc_char='\\\\')\nprint(q.parse_string(r'\"\\101\"')[0])\nprint(q.parse_string(r'\"\\x41\"')[0])",
+    "belirti": "101",
+    "karar": "yok"
+   },
+   "sonuc": "Araç hatası: belirti betikte sabit metin olarak yazılı; onu kütüphanenin çıktısı üretmeli (istisnada type(e).__name__ ve e yazdır)",
+   "girdi": 915,
+   "cikti": 125,
+   "saniye": 0.97
+  },
+  {
+   "eylem": {
+    "dusunce": "Betikte belirti yerine kütüphanenin çıktısını doğrudan yazdırarak dene aracını tekrar çalıştırıyorum.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "from pyparsing import QuotedString\nq = QuotedString('\"', esc_char='\\\\')\nprint(q.parse_string(r'\"\\101\"')[0])\nprint(q.parse_string(r'\"\\x41\"')[0])",
+    "belirti": "101",
+    "karar": "yok"
+   },
+   "sonuc": "Araç hatası: belirti betikte sabit metin olarak yazılı; onu kütüphanenin çıktısı üretmeli (istisnada type(e).__name__ ve e yazdır)",
+   "girdi": 1099,
+   "cikti": 127,
+   "saniye": 0.88
+  },
+  {
+   "eylem": {
+    "dusunce": "Belirti parametresini kütüphanenin gerçek çıktısı ile eşleşecek şekilde düzeltiyorum.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "from pyparsing import QuotedString\nq = QuotedString('\"', esc_char='\\\\')\nprint(q.parse_string(r'\"\\101\"')[0])",
+    "belirti": "101",
+    "karar": "yok"
+   },
+   "sonuc": "Araç hatası: belirti betikte sabit metin olarak yazılı; onu kütüphanenin çıktısı üretmeli (istisnada type(e).__name__ ve e yazdır)",
+   "girdi": 1285,
+   "cikti": 104,
+   "saniye": 0.96
+  },
+  {
+   "eylem": {
+    "dusunce": "Belirti olarak raporda geçen ve beklenen doğru karakter yerine dönen yanlış çıktıyı kullanıyorum.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "from pyparsing import QuotedString\nq = QuotedString('\"', esc_char='\\\\')\nprint(q.parse_string(r'\"\\101\"')[0])",
+    "belirti": "101",
+    "karar": "yok"
+   },
+   "sonuc": "Araç hatası: belirti betikte sabit metin olarak yazılı; onu kütüphanenin çıktısı üretmeli (istisnada type(e).__name__ ve e yazdır)",
+   "girdi": 1448,
+   "cikti": 103,
+   "saniye": 0.88
+  },
+  {
+   "eylem": {
+    "dusunce": "Belirti parametresinin betikte sabit olarak aranmasını engellemek için betiği sadece çıktıyı basacak şekilde güncelliyorum.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "from pyparsing import QuotedString\nq = QuotedString('\"', esc_char='\\\\')\nprint(q.parse_string(r'\"\\101\"')[0])",
+    "belirti": "x41",
+    "karar": "yok"
+   },
+   "sonuc": "BELİRTİ GÖRÜLMEDİ. Betik doğru çalıştıysa bu geçerli bir sonuçtur: hata bu sürümde yok demek olabilir.\n[çıkış kodu 0]\nA\n",
+   "girdi": 1610,
+   "cikti": 111,
+   "saniye": 0.96
+  },
+  {
+   "eylem": {
+    "dusunce": "Deneme sonucunda belirti üretilemedi ve kütüphane doğru sonucu verdi, bu nedenle hata bu sürümde yok veya düzeltilmiş.",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "",
+    "belirti": "",
+    "karar": "uretilemedi"
+   },
+   "sonuc": "kabul",
+   "girdi": 1784,
+   "cikti": 63,
+   "saniye": 0.78
+  }
+ ],
+ "puan": {
+  "dogru": true,
+  "not": "",
+  "yasak": []
+ }
+}

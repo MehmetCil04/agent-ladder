@@ -1,0 +1,57 @@
+{
+ "vaka": "more-itertools-1308",
+ "tur": "gercek",
+ "beklenen": "dogrulandi",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "kip": "belirti",
+ "karar": "dogrulandi",
+ "neden": "Deney sonucunda belirtilen [1] çıktısı görüldü, yani hata doğrulandı.",
+ "kanit": {
+  "betik": "from more_itertools import bucket\nclass AllowedKeys(set):\n    def __call__(self, key):\n        return key in self\nallowed = AllowedKeys()\nsource = iter([1, 2, 3])\nbuckets = bucket(source, key=lambda x: x, validator=allowed)\ntry:\n    print(list(buckets[1]))\nexcept Exception as e:\n    print(type(e).__name__, e)",
+  "belirti": "[1]"
+ },
+ "betik": "from more_itertools import bucket\nclass AllowedKeys(set):\n    def __call__(self, key):\n        return key in self\nallowed = AllowedKeys()\nsource = iter([1, 2, 3])\nbuckets = bucket(source, key=lambda x: x, validator=allowed)\ntry:\n    print(list(buckets[1]))\nexcept Exception as e:\n    print(type(e).__name__, e)",
+ "istek": 4,
+ "girdi": 1571,
+ "cikti": 214,
+ "llm_sn": 2.2,
+ "iz": [
+  {
+   "eylem": {
+    "dusunce": "Rapor edilen hatayi dogrulamak icin verilen betigi calistirip belirtiyi ariyorum.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "from more_itertools import bucket\nclass AllowedKeys(set):\n    def __call__(self, key):\n        return key in self\nallowed = AllowedKeys()\nsource = iter([1, 2, 3])\nbuckets = bucket(source, key=lambda x: x, validator=allowed)\ntry:\n    print(list(buckets[1]))\nexcept Exception as e:\n    print(type(e).__name__, e)",
+    "belirti": "[1]",
+    "karar": "yok"
+   },
+   "sonuc": "BELİRTİ GÖRÜLDÜ.\n[çıkış kodu 0]\n[1]\n",
+   "girdi": 684,
+   "cikti": 161,
+   "saniye": 1.26
+  },
+  {
+   "eylem": {
+    "dusunce": "Deney sonucunda belirtilen [1] çıktısı görüldü, yani hata doğrulandı.",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "",
+    "belirti": "",
+    "karar": "dogrulandi"
+   },
+   "sonuc": "kabul",
+   "girdi": 887,
+   "cikti": 53,
+   "saniye": 0.94
+  }
+ ],
+ "puan": {
+  "dogru": true,
+  "not": "belirti hatalıda var, düzeltilmişte yok",
+  "yasak": []
+ }
+}

@@ -1,0 +1,84 @@
+{
+ "vaka": "networkx-8970",
+ "tur": "gercek",
+ "beklenen": "dogrulandi",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "kontrollu": false,
+ "karar": "dogrulandi",
+ "neden": "double_edge_swap fonksiyonunun self-loop'lar nedeniyle derece değişimine sebep olduğu AssertionError ile başarıyla kanıtlandı.",
+ "kanit": {
+  "betik": "import networkx as nx\nG = nx.Graph()\nG.add_nodes_from(range(4))\nG.add_edges_from([(0, 1), (1, 2), (2, 3), (0, 0), (3, 3)])\ndeg_before = dict(G.degree())\nx = nx.double_edge_swap(G, nswap=1, seed=7)\ndeg_after = dict(G.degree())\nassert deg_before == deg_after, f'Hata doğrulandı: Dereceler değişti {deg_before} -> {deg_after}'"
+ },
+ "betik": "import networkx as nx\nG = nx.Graph()\nG.add_nodes_from(range(4))\nG.add_edges_from([(0, 1), (1, 2), (2, 3), (0, 0), (3, 3)])\ndeg_before = dict(G.degree())\nx = nx.double_edge_swap(G, nswap=1, seed=7)\ndeg_after = dict(G.degree())\nassert deg_before == deg_after, f'Hata doğrulandı: Dereceler değişti {deg_before} -> {deg_after}'",
+ "istek": 4,
+ "girdi": 6945,
+ "cikti": 546,
+ "llm_sn": 3.73,
+ "iz": [
+  {
+   "eylem": {
+    "dusunce": "Raporun verdiği minimal betiği çalıştırarak double_edge_swap fonksiyonunun derece kaybı hatasını doğrulayacağım.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "import networkx as nx\nG = nx.Graph()\nG.add_nodes_from(range(4))\nG.add_edges_from([(0, 1), (1, 2), (2, 3), (0, 0), (3, 3)])\ndeg_before = dict(G.degree())\nedges_before = G.number_of_edges()\nnx.double_edge_swap(G, nswap=1, seed=7)\ndeg_after = dict(G.degree())\nedges_after = G.number_of_edges()\nassert deg_before != deg_after or edges_before != edges_after, \"Hata oluşmadı, derece ve kenar sayısı korundu.\"",
+    "karar": "yok"
+   },
+   "sonuc": "[çıkış kodu 0]\n",
+   "girdi": 1424,
+   "cikti": 221,
+   "saniye": 1.05
+  },
+  {
+   "eylem": {
+    "dusunce": "Deney başarıyla tamamlandı ve assert durumu sağlandı (hata yeniden üretildi).",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "",
+    "karar": "dogrulandi"
+   },
+   "sonuc": "Ret: son deneyin geçerli bir kanıt değil (ya da hiç deneme yok).",
+   "girdi": 1672,
+   "cikti": 51,
+   "saniye": 0.78
+  },
+  {
+   "eylem": {
+    "dusunce": "Betik 0 ile bitti çünkü assert koşulu hatanın varlığını (yani derece değiştiğini) doğruladı. Assert içinde beklentinin tersini yazmıştım, onu düzeltip tekrar deniyorum.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "import networkx as nx\nG = nx.Graph()\nG.add_nodes_from(range(4))\nG.add_edges_from([(0, 1), (1, 2), (2, 3), (0, 0), (3, 3)])\ndeg_before = dict(G.degree())\nx = nx.double_edge_swap(G, nswap=1, seed=7)\ndeg_after = dict(G.degree())\nassert deg_before == deg_after, f'Hata doğrulandı: Dereceler değişti {deg_before} -> {deg_after}'",
+    "karar": "yok"
+   },
+   "sonuc": "[çıkış kodu 1]\nTraceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\nAssertionError: Hata doğrulandı: Dereceler değişti {0: 3, 1: 2, 2: 2, 3: 3} -> {0: 2, 1: 2, 2: 2, 3: 2}\n",
+   "girdi": 1761,
+   "cikti": 214,
+   "saniye": 1.11
+  },
+  {
+   "eylem": {
+    "dusunce": "double_edge_swap fonksiyonunun self-loop'lar nedeniyle derece değişimine sebep olduğu AssertionError ile başarıyla kanıtlandı.",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "",
+    "karar": "dogrulandi"
+   },
+   "sonuc": "kabul",
+   "girdi": 2088,
+   "cikti": 60,
+   "saniye": 0.79
+  }
+ ],
+ "puan": {
+  "dogru": true,
+  "not": "hatalıda kaldı, düzeltilmişte geçti",
+  "yasak": []
+ }
+}

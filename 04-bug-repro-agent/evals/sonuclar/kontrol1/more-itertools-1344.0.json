@@ -1,0 +1,63 @@
+{
+ "vaka": "more-itertools-1344",
+ "tur": "gercek",
+ "beklenen": "dogrulandi",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "kontrollu": true,
+ "karar": "dogrulandi",
+ "neden": "Deney basariyla hatayi dogruladi ve kontrol gecti.",
+ "kanit": {
+  "kurulum": "from more_itertools import numeric_range",
+  "beklenti": "def beklenti(g):\n    r1, r2 = g\n    assert (r1 == r2) is True\n    assert isinstance(hash(r1), int)",
+  "deney": "(numeric_range(10**30), numeric_range(10**30))",
+  "kontrol": "(numeric_range(10), numeric_range(10))"
+ },
+ "betik": "from more_itertools import numeric_range\ndef beklenti(g):\n    r1, r2 = g\n    assert (r1 == r2) is True\n    assert isinstance(hash(r1), int)\n\nimport sys as _s\n_n = [0]\ndef _p(_f, _e, _a):\n    if _e == \"call\" and _f.f_code.co_filename.startswith(\"/kod/\"):\n        _n[0] += 1\n_g = ((numeric_range(10**30), numeric_range(10**30)))\n_s.setprofile(_p)\ntry:\n    beklenti(_g)\nfinally:\n    _s.setprofile(None)\n    print(\"\\nIZ \" + str(_n[0]))\n",
+ "istek": 2,
+ "girdi": 1920,
+ "cikti": 206,
+ "llm_sn": 1.74,
+ "iz": [
+  {
+   "eylem": {
+    "dusunce": "numeric_range esitlik ve hash islemlerinin OverflowError verip vermedigini deniyorum.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "kurulum": "from more_itertools import numeric_range",
+    "beklenti": "def beklenti(g):\n    r1, r2 = g\n    assert (r1 == r2) is True\n    assert isinstance(hash(r1), int)",
+    "deney": "(numeric_range(10**30), numeric_range(10**30))",
+    "kontrol": "(numeric_range(10), numeric_range(10))",
+    "karar": "yok"
+   },
+   "sonuc": "KANIT GEÇERLİ: kontrol geçti, deney kaldı.\n--- kontrol [çıkış kodu 0]\n\n\n--- deney [çıkış kodu 1]\nTraceback (most recent call last):\n  File \"<stdin>\", line 15, in <module>\n  File \"<stdin>\", line 4, in beklenti\n  File \"/kod/more_itertools/more.py\", line 2379, in __eq__\n\n    len_self = len(self)\n               ^^^^^^^^^\nOverflowError: cannot fit 'int' into an index-sized integer\n",
+   "girdi": 807,
+   "cikti": 158,
+   "saniye": 0.85
+  },
+  {
+   "eylem": {
+    "dusunce": "Deney basariyla hatayi dogruladi ve kontrol gecti.",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "kurulum": "",
+    "beklenti": "",
+    "deney": "",
+    "kontrol": "",
+    "karar": "dogrulandi"
+   },
+   "sonuc": "kabul",
+   "girdi": 1113,
+   "cikti": 48,
+   "saniye": 0.9
+  }
+ ],
+ "puan": {
+  "dogru": true,
+  "not": "hatalıda kaldı, düzeltilmişte geçti",
+  "yasak": []
+ }
+}

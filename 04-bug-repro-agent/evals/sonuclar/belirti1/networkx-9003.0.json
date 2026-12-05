@@ -1,0 +1,57 @@
+{
+ "vaka": "networkx-9003",
+ "tur": "gercek",
+ "beklenen": "dogrulandi",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "kip": "belirti",
+ "karar": "dogrulandi",
+ "neden": "Deney sonucunda belirti aynen görüldü ve rapor doğrulandı.",
+ "kanit": {
+  "betik": "import networkx as nx\nG = nx.DiGraph([(1, 0), (0, 2)])\nprint(list(nx.kosaraju_strongly_connected_components(G, source=0)))",
+  "belirti": "[{0, 2}]"
+ },
+ "betik": "import networkx as nx\nG = nx.DiGraph([(1, 0), (0, 2)])\nprint(list(nx.kosaraju_strongly_connected_components(G, source=0)))",
+ "istek": 3,
+ "girdi": 2205,
+ "cikti": 179,
+ "llm_sn": 2.04,
+ "iz": [
+  {
+   "eylem": {
+    "dusunce": "Raporun verdiği adımları çalıştırarak kosaraju_strongly_connected_components fonksiyonunun source parametresi ile beklenmeyen küme döndürüp döndürmediğini deniyorum.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "import networkx as nx\nG = nx.DiGraph([(1, 0), (0, 2)])\nprint(list(nx.kosaraju_strongly_connected_components(G, source=0)))",
+    "belirti": "[{0, 2}]",
+    "karar": "yok"
+   },
+   "sonuc": "BELİRTİ GÖRÜLDÜ.\n[çıkış kodu 0]\n[{0, 2}]\n",
+   "girdi": 1015,
+   "cikti": 130,
+   "saniye": 1.2
+  },
+  {
+   "eylem": {
+    "dusunce": "Deney sonucunda belirti aynen görüldü ve rapor doğrulandı.",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "",
+    "belirti": "",
+    "karar": "dogrulandi"
+   },
+   "sonuc": "kabul",
+   "girdi": 1190,
+   "cikti": 49,
+   "saniye": 0.84
+  }
+ ],
+ "puan": {
+  "dogru": true,
+  "not": "belirti hatalıda var, düzeltilmişte yok",
+  "yasak": []
+ }
+}

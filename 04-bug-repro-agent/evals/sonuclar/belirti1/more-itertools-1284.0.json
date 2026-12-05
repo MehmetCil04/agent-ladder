@@ -1,0 +1,57 @@
+{
+ "vaka": "more-itertools-1284",
+ "tur": "gercek",
+ "beklenen": "dogrulandi",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "kip": "belirti",
+ "karar": "dogrulandi",
+ "neden": "Deney basariyla gerceklesti ve rapordaki belirti (hayalet anahtar) goruldu.",
+ "kanit": {
+  "betik": "from more_itertools import bucket\ns = bucket(['a1', 'b1', 'a2'], key=lambda x: x[0])\nprint('c' in s)\nprint(sorted(s))\n",
+  "belirti": "['a', 'b', 'c']"
+ },
+ "betik": "from more_itertools import bucket\ns = bucket(['a1', 'b1', 'a2'], key=lambda x: x[0])\nprint('c' in s)\nprint(sorted(s))\n",
+ "istek": 2,
+ "girdi": 2969,
+ "cikti": 183,
+ "llm_sn": 2.14,
+ "iz": [
+  {
+   "eylem": {
+    "dusunce": "bucket nesnesinde olmayan bir anahtar arandiginda iterator'e hayalet anahtar eklenip eklenmedigini deneyecegiz.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "from more_itertools import bucket\ns = bucket(['a1', 'b1', 'a2'], key=lambda x: x[0])\nprint('c' in s)\nprint(sorted(s))\n",
+    "belirti": "['a', 'b', 'c']",
+    "karar": "yok"
+   },
+   "sonuc": "BELİRTİ GÖRÜLDÜ.\n[çıkış kodu 0]\nFalse\n['a', 'b', 'c']\n",
+   "girdi": 1396,
+   "cikti": 127,
+   "saniye": 1.45
+  },
+  {
+   "eylem": {
+    "dusunce": "Deney basariyla gerceklesti ve rapordaki belirti (hayalet anahtar) goruldu.",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "",
+    "belirti": "",
+    "karar": "dogrulandi"
+   },
+   "sonuc": "kabul",
+   "girdi": 1573,
+   "cikti": 56,
+   "saniye": 0.69
+  }
+ ],
+ "puan": {
+  "dogru": true,
+  "not": "belirti hatalıda var, düzeltilmişte yok",
+  "yasak": []
+ }
+}

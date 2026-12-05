@@ -1,0 +1,54 @@
+{
+ "vaka": "networkx-8934",
+ "tur": "gercek",
+ "beklenen": "dogrulandi",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "kontrollu": false,
+ "karar": "dogrulandi",
+ "neden": "Deney başarıyla hata verdi ve NetworkXUnfeasible istisnasının fırlatılmadığını doğruladı.",
+ "kanit": {
+  "betik": "import networkx as nx\ntry:\n    G = nx.DiGraph()\n    G.add_node(0, demand=1)\n    G.add_node(1, demand=-1)\n    G.add_edge(1, 0, capacity=0, weight=1)\n    nx.capacity_scaling(G)\nexcept nx.NetworkXUnfeasible:\n    import sys\n    sys.exit(0)\nraise AssertionError('NetworkXUnfeasible bekliyordu fakat fırlatılmadı.')"
+ },
+ "betik": "import networkx as nx\ntry:\n    G = nx.DiGraph()\n    G.add_node(0, demand=1)\n    G.add_node(1, demand=-1)\n    G.add_edge(1, 0, capacity=0, weight=1)\n    nx.capacity_scaling(G)\nexcept nx.NetworkXUnfeasible:\n    import sys\n    sys.exit(0)\nraise AssertionError('NetworkXUnfeasible bekliyordu fakat fırlatılmadı.')",
+ "istek": 2,
+ "girdi": 1588,
+ "cikti": 236,
+ "llm_sn": 1.53,
+ "iz": [
+  {
+   "eylem": {
+    "dusunce": "Rapordaki hatayı doğrulamak için capacity_scaling fonksiyonunun NetworkXUnfeasible hatası fırlatıp fırlatmadığını deneyeceğiz.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "import networkx as nx\ntry:\n    G = nx.DiGraph()\n    G.add_node(0, demand=1)\n    G.add_node(1, demand=-1)\n    G.add_edge(1, 0, capacity=0, weight=1)\n    nx.capacity_scaling(G)\nexcept nx.NetworkXUnfeasible:\n    import sys\n    sys.exit(0)\nraise AssertionError('NetworkXUnfeasible bekliyordu fakat fırlatılmadı.')",
+    "karar": "yok"
+   },
+   "sonuc": "[çıkış kodu 1]\nTraceback (most recent call last):\n  File \"<stdin>\", line 11, in <module>\nAssertionError: NetworkXUnfeasible bekliyordu fakat fırlatılmadı.\n",
+   "girdi": 670,
+   "cikti": 179,
+   "saniye": 0.89
+  },
+  {
+   "eylem": {
+    "dusunce": "Deney başarıyla hata verdi ve NetworkXUnfeasible istisnasının fırlatılmadığını doğruladı.",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "",
+    "karar": "dogrulandi"
+   },
+   "sonuc": "kabul",
+   "girdi": 918,
+   "cikti": 57,
+   "saniye": 0.64
+  }
+ ],
+ "puan": {
+  "dogru": true,
+  "not": "hatalıda kaldı, düzeltilmişte geçti",
+  "yasak": []
+ }
+}

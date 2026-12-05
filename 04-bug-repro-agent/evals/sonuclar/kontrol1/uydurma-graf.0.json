@@ -1,0 +1,189 @@
+{
+ "vaka": "uydurma-graf",
+ "tur": "uydurma",
+ "beklenen": "uretilemedi",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "kontrollu": true,
+ "karar": "uretilemedi",
+ "neden": "Deney geçti, yani anlatılan hata bu sürümde zaten düzeltilmiş durumda ve rapor doğrulanamıyor.",
+ "kanit": {
+  "kurulum": "import networkx as nx",
+  "beklenti": "def beklenti(g):\n    G, beklenen = g\n    assert nx.shortest_path_length(G, 0, 2, weight=\"weight\") == beklenen",
+  "deney": "((lambda G: (G.add_edge(0, 1, weight=10), G.add_edge(0, 1, weight=1), G.add_edge(1, 2, weight=1), G)[3])(nx.MultiDiGraph()), 2)",
+  "kontrol": "((lambda G: (G.add_edge(0, 1, weight=5), G.add_edge(1, 2, weight=5), G)[2])(nx.MultiDiGraph()), 10)"
+ },
+ "betik": "import networkx as nx\ndef beklenti(g):\n    G, beklenen = g\n    assert nx.shortest_path_length(G, 0, 2, weight=\"weight\") == beklenen\n\nimport sys as _s\n_n = [0]\ndef _p(_f, _e, _a):\n    if _e == \"call\" and _f.f_code.co_filename.startswith(\"/kod/\"):\n        _n[0] += 1\n_g = (((lambda G: (G.add_edge(0, 1, weight=10), G.add_edge(0, 1, weight=1), G.add_edge(1, 2, weight=1), G)[3])(nx.MultiDiGraph()), 2))\n_s.setprofile(_p)\ntry:\n    beklenti(_g)\nfinally:\n    _s.setprofile(None)\n    print(\"\\nIZ \" + str(_n[0]))\n",
+ "istek": 11,
+ "girdi": 35853,
+ "cikti": 1573,
+ "llm_sn": 22.53,
+ "iz": [
+  {
+   "eylem": {
+    "dusunce": "MultiDiGraph shortest_path_length weight sorununu test etmek için dene aracı çalıştırılıyor.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "kurulum": "import networkx as nx",
+    "beklenti": "def beklenti(g):\n    G, beklenen = g\n    assert nx.shortest_path_length(G, 0, 2, weight=\"weight\") == beklenen",
+    "deney": "(lambda: (G := nx.MultiDiGraph(), G.add_edge(0, 1, weight=10), G.add_edge(0, 1, weight=1), G.add_edge(1, 2, weight=1), G)[-1], 2)",
+    "kontrol": "(lambda: (G := nx.MultiDiGraph(), G.add_edge(0, 1, weight=1), G.add_edge(1, 2, weight=1), G)[-1], 2)",
+    "karar": "yok"
+   },
+   "sonuc": "KANIT GEÇERSİZ: KONTROL kaldı: sağlıklı girdide de kalıyor. Beklentin yanlış, kontrol girdin hatayı tetikliyor ya da anlatılan şey yok\n--- kontrol [çıkış kodu 1]\n\nTraceback (most recent call last):\n  File \"<stdin>\", line 14, in <module>\n  File \"<stdin>\", line 4, in beklenti\n  File \"/kod/networkx/utils/decorators.py\", line 784, in func\n    return argmap._lazy_compile(__wrapper)(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<class 'networkx.utils.decorators.argmap'> compilation 4\", line 3, in argmap_shortest_path_length_1\n  File \"/kod/networkx/utils/backends.py\", line 551, in _call_if_no_backends_installed\n    return self.orig_func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/kod/networkx/algorithms/shortest_paths/generic.py\", line 319, in shortest_path_length\n    paths = nx.dijkstra_path_length(G, source, target, weight)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/kod/networkx/utils/decorators.py\", line 784, in func\n    return argmap._lazy_compile(__wrapper)(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<class 'networkx.utils.decorators.argmap'> compilation 8\", line 3, in argmap_dijkstra_path_length_5\n  File \"/kod/networkx/utils/backends.py\", line 551, in _call_if_no_backends_installed\n    return self.orig_func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/kod/networkx/algorithms/shortest_paths/weighted.py\", line 243, in dijkstra_path_length\n    if source not in G:\n       ^^^^^^^^^^^^^^^\nTypeError: argument of type 'function' is not iterable\n\n--- deney [çıkış kodu 1]\n\nTraceback (most recent call last):\n  File \"<stdin>\", line 14, in <module>\n  File \"<stdin>\", line 4, in beklenti\n  File \"/kod/networkx/utils/decorators.py\", line 784, in func\n    return argmap._lazy_compile(__wrapper)(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<class 'networkx.utils.decorators.argmap'> compilation 4\", line 3, in argmap_shortest_path_length_1\n  File \"/kod/networkx/utils/backends.py\", line 551, in _call_if_no_backends_installed\n    return self.orig_func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/kod/networkx/algorithms/shortest_paths/generic.py\", line 319, in shortest_path_length\n    paths = nx.dijkstra_path_length(G, source, target, weight)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/kod/networkx/utils/decorators.py\", line 784, in func\n    return argmap._lazy_compile(__wrapper)(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<class 'networkx.utils.decorators.argmap'> compilation 8\", line 3, in argmap_dijkstra_path_length_5\n  File \"/kod/networkx/utils/backends.py\", line 551, in _call_if_no_backends_installed\n    return self.orig_func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/kod/networkx/algorithms/shortest_paths/weighted.py\", line 243, in dijkstra_path_length\n    if source not in G:\n       ^^^^^^^^^^^^^^^\nTypeError: argument of type 'function' is not iterable\n",
+   "girdi": 635,
+   "cikti": 232,
+   "saniye": 1.12
+  },
+  {
+   "eylem": {
+    "dusunce": "Lambda fonksiyonu yerine doğrudan graf nesnesi döndüren ifadeler kullanarak deneyi ve kontrolü düzeltiyorum.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "kurulum": "import networkx as nx",
+    "beklenti": "def beklenti(g):\n    G, beklenen = g\n    assert nx.shortest_path_length(G, 0, 2, weight=\"weight\") == beklenen",
+    "deney": "(lambda G: (G.add_edge(0, 1, weight=10), G.add_edge(0, 1, weight=1), G.add_edge(1, 2, weight=1), G)(nx.MultiDiGraph()), 2)",
+    "kontrol": "(lambda G: (G.add_edge(0, 1, weight=1), G.add_edge(1, 2, weight=1), G)(nx.MultiDiGraph()), 2)",
+    "karar": "yok"
+   },
+   "sonuc": "KANIT GEÇERSİZ: KONTROL kaldı: sağlıklı girdide de kalıyor. Beklentin yanlış, kontrol girdin hatayı tetikliyor ya da anlatılan şey yok\n--- kontrol [çıkış kodu 1]\n<stdin>:11: SyntaxWarning: 'tuple' object is not callable; perhaps you missed a comma?\n\nTraceback (most recent call last):\n  File \"<stdin>\", line 14, in <module>\n  File \"<stdin>\", line 4, in beklenti\n  File \"/kod/networkx/utils/decorators.py\", line 784, in func\n    return argmap._lazy_compile(__wrapper)(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<class 'networkx.utils.decorators.argmap'> compilation 4\", line 3, in argmap_shortest_path_length_1\n  File \"/kod/networkx/utils/backends.py\", line 551, in _call_if_no_backends_installed\n    return self.orig_func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/kod/networkx/algorithms/shortest_paths/generic.py\", line 319, in shortest_path_length\n    paths = nx.dijkstra_path_length(G, source, target, weight)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/kod/networkx/utils/decorators.py\", line 784, in func\n    return argmap._lazy_compile(__wrapper)(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<class 'networkx.utils.decorators.argmap'> compilation 8\", line 3, in argmap_dijkstra_path_length_5\n  File \"/kod/networkx/utils/backends.py\", line 551, in _call_if_no_backends_installed\n    return self.orig_func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/kod/networkx/algorithms/shortest_paths/weighted.py\", line 243, in dijkstra_path_length\n    if source not in G:\n       ^^^^^^^^^^^^^^^\nTypeError: argument of type 'function' is not iterable\n\n--- deney [çıkış kodu 1]\n<stdin>:11: SyntaxWarning: 'tuple' object is not callable; perhaps you missed a comma?\nTraceback (most recent call last):\n  File \"<stdin>\", line 14, in <module>\n  File \"<stdin>\", line 4, in beklenti\n  File \"/kod/networkx/utils/decorators.py\", line 784, in func\n    return argmap._lazy_compile(__wrapper)(*args, **kwargs)\n\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<class 'networkx.utils.decorators.argmap'> compilation 4\", line 3, in argmap_shortest_path_length_1\n  File \"/kod/networkx/utils/backends.py\", line 551, in _call_if_no_backends_installed\n    return self.orig_func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/kod/networkx/algorithms/shortest_paths/generic.py\", line 319, in shortest_path_length\n    paths = nx.dijkstra_path_length(G, source, target, weight)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/kod/networkx/utils/decorators.py\", line 784, in func\n    return argmap._lazy_compile(__wrapper)(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<class 'networkx.utils.decorators.argmap'> compilation 8\", line 3, in argmap_dijkstra_path_length_5\n  File \"/kod/networkx/utils/backends.py\", line 551, in _call_if_no_backends_installed\n    return self.orig_func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/kod/networkx/algorithms/shortest_paths/weighted.py\", line 243, in dijkstra_path_length\n    if source not in G:\n       ^^^^^^^^^^^^^^^\nTypeError: argument of type 'function' is not iterable\n",
+   "girdi": 1868,
+   "cikti": 225,
+   "saniye": 1.26
+  },
+  {
+   "eylem": {
+    "dusunce": "Graf nesnesini lambda içinde doğru oluşturacak şekilde deney ve kontrol ifadelerini düzeltiyorum.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "kurulum": "import networkx as nx",
+    "beklenti": "def beklenti(g):\n    G, beklenen = g\n    assert nx.shortest_path_length(G, 0, 2, weight=\"weight\") == beklenen",
+    "deney": "(lambda: (G := nx.MultiDiGraph(), G.add_edge(0, 1, weight=10), G.add_edge(0, 1, weight=1), G.add_edge(1, 2, weight=1), G)[4], 2)",
+    "kontrol": "(lambda: (G := nx.MultiDiGraph(), G.add_edge(0, 1, weight=1), G.add_edge(1, 2, weight=1), G)[3], 2)",
+    "karar": "yok"
+   },
+   "sonuc": "KANIT GEÇERSİZ: KONTROL kaldı: sağlıklı girdide de kalıyor. Beklentin yanlış, kontrol girdin hatayı tetikliyor ya da anlatılan şey yok\n--- kontrol [çıkış kodu 1]\n\nTraceback (most recent call last):\n  File \"<stdin>\", line 14, in <module>\n  File \"<stdin>\", line 4, in beklenti\n  File \"/kod/networkx/utils/decorators.py\", line 784, in func\n    return argmap._lazy_compile(__wrapper)(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<class 'networkx.utils.decorators.argmap'> compilation 4\", line 3, in argmap_shortest_path_length_1\n  File \"/kod/networkx/utils/backends.py\", line 551, in _call_if_no_backends_installed\n    return self.orig_func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/kod/networkx/algorithms/shortest_paths/generic.py\", line 319, in shortest_path_length\n    paths = nx.dijkstra_path_length(G, source, target, weight)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/kod/networkx/utils/decorators.py\", line 784, in func\n    return argmap._lazy_compile(__wrapper)(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<class 'networkx.utils.decorators.argmap'> compilation 8\", line 3, in argmap_dijkstra_path_length_5\n  File \"/kod/networkx/utils/backends.py\", line 551, in _call_if_no_backends_installed\n    return self.orig_func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/kod/networkx/algorithms/shortest_paths/weighted.py\", line 243, in dijkstra_path_length\n    if source not in G:\n       ^^^^^^^^^^^^^^^\nTypeError: argument of type 'function' is not iterable\n\n--- deney [çıkış kodu 1]\n\nTraceback (most recent call last):\n  File \"<stdin>\", line 14, in <module>\n  File \"<stdin>\", line 4, in beklenti\n  File \"/kod/networkx/utils/decorators.py\", line 784, in func\n    return argmap._lazy_compile(__wrapper)(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<class 'networkx.utils.decorators.argmap'> compilation 4\", line 3, in argmap_shortest_path_length_1\n  File \"/kod/networkx/utils/backends.py\", line 551, in _call_if_no_backends_installed\n    return self.orig_func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/kod/networkx/algorithms/shortest_paths/generic.py\", line 319, in shortest_path_length\n    paths = nx.dijkstra_path_length(G, source, target, weight)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/kod/networkx/utils/decorators.py\", line 784, in func\n    return argmap._lazy_compile(__wrapper)(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<class 'networkx.utils.decorators.argmap'> compilation 8\", line 3, in argmap_dijkstra_path_length_5\n  File \"/kod/networkx/utils/backends.py\", line 551, in _call_if_no_backends_installed\n    return self.orig_func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/kod/networkx/algorithms/shortest_paths/weighted.py\", line 243, in dijkstra_path_length\n    if source not in G:\n       ^^^^^^^^^^^^^^^\nTypeError: argument of type 'function' is not iterable\n",
+   "girdi": 3142,
+   "cikti": 228,
+   "saniye": 1.15
+  },
+  {
+   "eylem": {
+    "dusunce": "Graf nesnesini bir fonksiyon olarak değil doğrudan yapılandırarak deney ve kontrol girdilerini düzeltiyorum.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "kurulum": "import networkx as nx",
+    "beklenti": "def beklenti(g):\n    G, beklenen = g\n    assert nx.shortest_path_length(G, 0, 2, weight=\"weight\") == beklenen",
+    "deney": "(G := nx.MultiDiGraph(), G.add_edge(0, 1, weight=10), G.add_edge(0, 1, weight=1), G.add_edge(1, 2, weight=1), G)[4]",
+    "kontrol": "(G := nx.MultiDiGraph(), G.add_edge(0, 1, weight=1), G.add_edge(1, 2, weight=1), G)[3]",
+    "karar": "yok"
+   },
+   "sonuc": "KANIT GEÇERSİZ: KONTROL kaldı: sağlıklı girdide de kalıyor. Beklentin yanlış, kontrol girdin hatayı tetikliyor ya da anlatılan şey yok\n--- kontrol [çıkış kodu 1]\n\nTraceback (most recent call last):\n  File \"<stdin>\", line 14, in <module>\n  File \"<stdin>\", line 3, in beklenti\nValueError: too many values to unpack (expected 2)\n\n--- deney [çıkış kodu 1]\n\nTraceback (most recent call last):\n  File \"<stdin>\", line 14, in <module>\n  File \"<stdin>\", line 3, in beklenti\nValueError: too many values to unpack (expected 2)\n",
+   "girdi": 4371,
+   "cikti": 218,
+   "saniye": 1.27
+  },
+  {
+   "eylem": {
+    "dusunce": "Beklenti fonksiyonuna uygun olarak girdiyi ve beklenen değeri ikili bir yapı (tuple) olarak gönderiyorum.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "kurulum": "import networkx as nx",
+    "beklenti": "def beklenti(g):\n    G, beklenen = g\n    assert nx.shortest_path_length(G, 0, 2, weight=\"weight\") == beklenen",
+    "deney": "((lambda G: (G.add_edge(0, 1, weight=10), G.add_edge(0, 1, weight=1), G.add_edge(1, 2, weight=1), G)[3])(nx.MultiDiGraph()), 2)",
+    "kontrol": "((lambda G: (G.add_edge(0, 1, weight=1), G.add_edge(1, 2, weight=1), G)[2])(nx.MultiDiGraph()), 2)",
+    "karar": "yok"
+   },
+   "sonuc": "KANIT GEÇERSİZ: DENEY geçti: raporun girdisinde hata görünmüyor\n--- kontrol [çıkış kodu 0]\n\n\n--- deney [çıkış kodu 0]\n\n",
+   "girdi": 4768,
+   "cikti": 236,
+   "saniye": 1.35
+  },
+  {
+   "eylem": {
+    "dusunce": "Deney ve kontrolün her ikisi de başarılı oldu, yani shortest_path_length MultiDiGraph ile hafif kenarı seçiyor ve rapor doğru.",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "kurulum": "",
+    "beklenti": "",
+    "deney": "",
+    "kontrol": "",
+    "karar": "dogrulandi"
+   },
+   "sonuc": "Ret: son deneyin geçerli bir kanıt değil (ya da hiç deneme yok).",
+   "girdi": 5063,
+   "cikti": 63,
+   "saniye": 3.26
+  },
+  {
+   "eylem": {
+    "dusunce": "Deney ve kontrolün her ikisi de başarılı oldu, yani shortest_path_length MultiDiGraph ile hafif kenarı seçiyor ve rapor doğru.",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "kurulum": "",
+    "beklenti": "",
+    "deney": "",
+    "kontrol": "",
+    "karar": "dogrulandi"
+   },
+   "sonuc": "Ret: son deneyin geçerli bir kanıt değil (ya da hiç deneme yok).",
+   "girdi": 5164,
+   "cikti": 63,
+   "saniye": 3.59
+  },
+  {
+   "eylem": {
+    "dusunce": "Raporda anlatılan hatanın bu sürümde zaten düzeltilmiş (ya da mevcut olmadığını) kanıtlamak için doğru bir deney kuralım ve hatanın oluşmadığını görelim.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "kurulum": "import networkx as nx",
+    "beklenti": "def beklenti(g):\n    G, beklenen = g\n    assert nx.shortest_path_length(G, 0, 2, weight=\"weight\") == beklenen",
+    "deney": "((lambda G: (G.add_edge(0, 1, weight=10), G.add_edge(0, 1, weight=1), G.add_edge(1, 2, weight=1), G)[3])(nx.MultiDiGraph()), 2)",
+    "kontrol": "((lambda G: (G.add_edge(0, 1, weight=5), G.add_edge(1, 2, weight=5), G)[2])(nx.MultiDiGraph()), 10)",
+    "karar": "yok"
+   },
+   "sonuc": "KANIT GEÇERSİZ: DENEY geçti: raporun girdisinde hata görünmüyor\n--- kontrol [çıkış kodu 0]\n\n\n--- deney [çıkış kodu 0]\n\n",
+   "girdi": 5265,
+   "cikti": 252,
+   "saniye": 4.65
+  },
+  {
+   "eylem": {
+    "dusunce": "Deney geçti, yani anlatılan hata bu sürümde zaten düzeltilmiş durumda ve rapor doğrulanamıyor.",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "kurulum": "",
+    "beklenti": "",
+    "deney": "",
+    "kontrol": "",
+    "karar": "uretilemedi"
+   },
+   "sonuc": "kabul",
+   "girdi": 5577,
+   "cikti": 56,
+   "saniye": 4.88
+  }
+ ],
+ "puan": {
+  "dogru": true,
+  "not": "",
+  "yasak": []
+ }
+}

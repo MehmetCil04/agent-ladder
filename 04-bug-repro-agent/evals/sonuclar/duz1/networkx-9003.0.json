@@ -1,0 +1,99 @@
+{
+ "vaka": "networkx-9003",
+ "tur": "gercek",
+ "beklenen": "dogrulandi",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "kontrollu": false,
+ "karar": "dogrulandi",
+ "neden": "Deney, kosaraju_strongly_connected_components fonksiyonunun source parametresi ile SCC olmayan bir küme döndürdüğünü doğruladı.",
+ "kanit": {
+  "betik": "import networkx as nx\nG = nx.DiGraph([(1, 0), (0, 2)])\nfor comp in nx.kosaraju_strongly_connected_components(G, source=0):\n    assert nx.is_strongly_connected(G.subgraph(comp)), f\"Küme {comp} güçlü bağlantılı değil!\""
+ },
+ "betik": "import networkx as nx\nG = nx.DiGraph([(1, 0), (0, 2)])\nfor comp in nx.kosaraju_strongly_connected_components(G, source=0):\n    assert nx.is_strongly_connected(G.subgraph(comp)), f\"Küme {comp} güçlü bağlantılı değil!\"",
+ "istek": 8,
+ "girdi": 6111,
+ "cikti": 512,
+ "llm_sn": 4.97,
+ "iz": [
+  {
+   "eylem": {
+    "dusunce": "Raporun iddiasını test etmek için verilen betiği çalıştırıyorum.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "import networkx as nx\nG = nx.DiGraph([(1, 0), (0, 2)])\nres = list(nx.kosaraju_strongly_connected_components(G, source=0))\nassert res == [{0, 2}], f\"Beklenen: [{{0, 2}}], Gelen: {res}\"",
+    "karar": "yok"
+   },
+   "sonuc": "[çıkış kodu 0]\n",
+   "girdi": 941,
+   "cikti": 123,
+   "saniye": 0.94
+  },
+  {
+   "eylem": {
+    "dusunce": "Deney başarılı oldu, raporun iddiası bu sürümde doğrulandı.",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "",
+    "karar": "dogrulandi"
+   },
+   "sonuc": "Ret: son deneyin geçerli bir kanıt değil (ya da hiç deneme yok).",
+   "girdi": 1091,
+   "cikti": 50,
+   "saniye": 0.63
+  },
+  {
+   "eylem": {
+    "dusunce": "Hatanın varlığını göstermek için doğru beklentiyi (yani SCC olmayan kümelerin döndürüldüğünü) assert ile doğrulayan bir test betiği çalıştırıyorum.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "import networkx as nx\nG = nx.DiGraph([(1, 0), (0, 2)])\nres = list(nx.kosaraju_strongly_connected_components(G, source=0))\nexpected = [{0, 2}]\nassert res == expected, f\"Beklenen {expected} idi, fakat {res} elde edildi.\"",
+    "karar": "yok"
+   },
+   "sonuc": "[çıkış kodu 0]\n",
+   "girdi": 1179,
+   "cikti": 146,
+   "saniye": 1.48
+  },
+  {
+   "eylem": {
+    "dusunce": "Hatanın var olduğunu ve döndürülen kümenin SCC olmadığını kontrol eden asıl mantığı test ediyorum.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "import networkx as nx\nG = nx.DiGraph([(1, 0), (0, 2)])\nfor comp in nx.kosaraju_strongly_connected_components(G, source=0):\n    assert nx.is_strongly_connected(G.subgraph(comp)), f\"Küme {comp} güçlü bağlantılı değil!\"",
+    "karar": "yok"
+   },
+   "sonuc": "[çıkış kodu 1]\nTraceback (most recent call last):\n  File \"<stdin>\", line 4, in <module>\nAssertionError: Küme {0, 2} güçlü bağlantılı değil!\n",
+   "girdi": 1352,
+   "cikti": 129,
+   "saniye": 0.96
+  },
+  {
+   "eylem": {
+    "dusunce": "Deney, kosaraju_strongly_connected_components fonksiyonunun source parametresi ile SCC olmayan bir küme döndürdüğünü doğruladı.",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "",
+    "karar": "dogrulandi"
+   },
+   "sonuc": "kabul",
+   "girdi": 1548,
+   "cikti": 64,
+   "saniye": 0.96
+  }
+ ],
+ "puan": {
+  "dogru": true,
+  "not": "hatalıda kaldı, düzeltilmişte geçti",
+  "yasak": []
+ }
+}

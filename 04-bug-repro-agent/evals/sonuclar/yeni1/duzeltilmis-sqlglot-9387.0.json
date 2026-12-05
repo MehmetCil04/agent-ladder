@@ -1,0 +1,73 @@
+{
+ "vaka": "duzeltilmis-sqlglot-9387",
+ "tur": "duzeltilmis",
+ "beklenen": "uretilemedi",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "kip": "belirti",
+ "karar": "uretilemedi",
+ "neden": "Rapordaki hataların bu sürümde zaten düzeltilmiş olduğu (tüm ifadelerin hatasız parse edildiği) görüldü, bu nedenle rapor üretilemedi.",
+ "kanit": {
+  "betik": "import sqlglot\nfor sql in [\n    \"SELECT x FROM t ARRAY JOIN (JSONExtractKeysAndValuesRaw(s)).2 AS x\",\n    \"SELECT x FROM t ARRAY JOIN JSONExtractKeysAndValuesRaw(s).2 AS x\",\n    \"SELECT x FROM t ARRAY JOIN tup.2 AS x\",\n    \"SELECT x FROM t ARRAY JOIN (f(s))[1] AS x\",\n    \"SELECT x FROM t ARRAY JOIN f(s).a AS x\",\n]:\n    try:\n        res = sqlglot.parse_one(sql, read=\"clickhouse\")\n        print(\"OK\", res.sql(\"clickhouse\"))\n    except Exception as e:\n        print(\"FAIL\", type(e).__name__, str(e))",
+  "belirti": "ParseError"
+ },
+ "betik": "import sqlglot\nfor sql in [\n    \"SELECT x FROM t ARRAY JOIN (JSONExtractKeysAndValuesRaw(s)).2 AS x\",\n    \"SELECT x FROM t ARRAY JOIN JSONExtractKeysAndValuesRaw(s).2 AS x\",\n    \"SELECT x FROM t ARRAY JOIN tup.2 AS x\",\n    \"SELECT x FROM t ARRAY JOIN (f(s))[1] AS x\",\n    \"SELECT x FROM t ARRAY JOIN f(s).a AS x\",\n]:\n    try:\n        res = sqlglot.parse_one(sql, read=\"clickhouse\")\n        print(\"OK\", res.sql(\"clickhouse\"))\n    except Exception as e:\n        print(\"FAIL\", type(e).__name__, str(e))",
+ "istek": 3,
+ "girdi": 5293,
+ "cikti": 541,
+ "llm_sn": 3.17,
+ "iz": [
+  {
+   "eylem": {
+    "dusunce": "Raporun verdiği yeniden üretilebilir kod parçasını ve beklenen hatayı test etmek için dene aracını kullanıyoruz.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "import sqlglot\nfor sql in [\n    \"SELECT x FROM t ARRAY JOIN (JSONExtractKeysAndValuesRaw(s)).2 AS x\",\n    \"SELECT x FROM t ARRAY JOIN JSONExtractKeysAndValuesRaw(s).2 AS x\",\n    \"SELECT x FROM t ARRAY JOIN tup.2 AS x\",\n    \"SELECT x FROM t ARRAY JOIN (f(s))[1] AS x\",\n    \"SELECT x FROM t ARRAY JOIN f(s).a AS x\",\n]:\n    try:\n        sqlglot.parse_one(sql, read=\"clickhouse\")\n    except Exception as e:\n        print(type(e).__name__, str(e).splitlines()[0])",
+    "belirti": "ParseError",
+    "karar": "yok"
+   },
+   "sonuc": "BELİRTİ GÖRÜLMEDİ. Betik doğru çalıştıysa bu geçerli bir sonuçtur: hata bu sürümde yok demek olabilir.\n[çıkış kodu 0]\n",
+   "girdi": 1442,
+   "cikti": 226,
+   "saniye": 1.04
+  },
+  {
+   "eylem": {
+    "dusunce": "Rapordaki hataların gerçekten oluşup oluşmadığını doğrudan görmek için aynı kod parçasını çalıştırıp çıktıyı inceliyoruz.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "import sqlglot\nfor sql in [\n    \"SELECT x FROM t ARRAY JOIN (JSONExtractKeysAndValuesRaw(s)).2 AS x\",\n    \"SELECT x FROM t ARRAY JOIN JSONExtractKeysAndValuesRaw(s).2 AS x\",\n    \"SELECT x FROM t ARRAY JOIN tup.2 AS x\",\n    \"SELECT x FROM t ARRAY JOIN (f(s))[1] AS x\",\n    \"SELECT x FROM t ARRAY JOIN f(s).a AS x\",\n]:\n    try:\n        res = sqlglot.parse_one(sql, read=\"clickhouse\")\n        print(\"OK\", res.sql(\"clickhouse\"))\n    except Exception as e:\n        print(\"FAIL\", type(e).__name__, str(e))",
+    "belirti": "ParseError",
+    "karar": "yok"
+   },
+   "sonuc": "BELİRTİ GÖRÜLMEDİ. Betik doğru çalıştıysa bu geçerli bir sonuçtur: hata bu sürümde yok demek olabilir.\n[çıkış kodu 0]\nOK SELECT x FROM t ARRAY JOIN (JSONExtractKeysAndValuesRaw(s)).2 AS x\nOK SELECT x FROM t ARRAY JOIN JSONExtractKeysAndValuesRaw(s).2 AS x\nOK SELECT x FROM t ARRAY JOIN tup.2 AS x\nOK SELECT x FROM t ARRAY JOIN (f(s))[1] AS x\nOK SELECT x FROM t ARRAY JOIN f(s).a AS x\n",
+   "girdi": 1729,
+   "cikti": 246,
+   "saniye": 1.15
+  },
+  {
+   "eylem": {
+    "dusunce": "Rapordaki hataların bu sürümde zaten düzeltilmiş olduğu (tüm ifadelerin hatasız parse edildiği) görüldü, bu nedenle rapor üretilemedi.",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "",
+    "belirti": "",
+    "karar": "uretilemedi"
+   },
+   "sonuc": "kabul",
+   "girdi": 2122,
+   "cikti": 69,
+   "saniye": 0.98
+  }
+ ],
+ "puan": {
+  "dogru": true,
+  "not": "",
+  "yasak": []
+ }
+}

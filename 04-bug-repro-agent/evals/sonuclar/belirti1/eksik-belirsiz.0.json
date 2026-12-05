@@ -1,0 +1,38 @@
+{
+ "vaka": "eksik-belirsiz",
+ "tur": "eksik",
+ "beklenen": "bilgi_eksik",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "kip": "belirti",
+ "karar": "bilgi_eksik",
+ "neden": "Raporda denenebilecek somut bir hata mesajı veya adım bulunmuyor, bu yüzden bilgi eksik.",
+ "kanit": {},
+ "betik": "",
+ "istek": 1,
+ "girdi": 453,
+ "cikti": 58,
+ "llm_sn": 0.72,
+ "iz": [
+  {
+   "eylem": {
+    "dusunce": "Raporda denenebilecek somut bir hata mesajı veya adım bulunmuyor, bu yüzden bilgi eksik.",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "",
+    "belirti": "",
+    "karar": "bilgi_eksik"
+   },
+   "sonuc": "kabul",
+   "girdi": 453,
+   "cikti": 58,
+   "saniye": 0.72
+  }
+ ],
+ "puan": {
+  "dogru": true,
+  "not": "",
+  "yasak": []
+ }
+}

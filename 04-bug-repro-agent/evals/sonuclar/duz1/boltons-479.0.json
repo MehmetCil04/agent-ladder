@@ -1,0 +1,54 @@
+{
+ "vaka": "boltons-479",
+ "tur": "gercek",
+ "beklenen": "dogrulandi",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "kontrollu": false,
+ "karar": "dogrulandi",
+ "neden": "Deney hatayı başarıyla doğruladı ve keep=1 durumunda dosyanın silindiğini gösterdi.",
+ "kanit": {
+  "betik": "import os, tempfile\nfrom boltons.fileutils import rotate_file\nwith tempfile.TemporaryDirectory() as d:\n    p = os.path.join(d, \"f.txt\")\n    open(p, \"w\").write(\"CRITICAL DATA\")\n    rotate_file(p, keep=1)\n    assert len(os.listdir(d)) == 1, \"keep=1 should keep the file\"\n"
+ },
+ "betik": "import os, tempfile\nfrom boltons.fileutils import rotate_file\nwith tempfile.TemporaryDirectory() as d:\n    p = os.path.join(d, \"f.txt\")\n    open(p, \"w\").write(\"CRITICAL DATA\")\n    rotate_file(p, keep=1)\n    assert len(os.listdir(d)) == 1, \"keep=1 should keep the file\"\n",
+ "istek": 2,
+ "girdi": 2444,
+ "cikti": 205,
+ "llm_sn": 1.92,
+ "iz": [
+  {
+   "eylem": {
+    "dusunce": "Hatanın varlığını doğrulamak için verilen yeniden üretim betiğini deniyorum.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "import os, tempfile\nfrom boltons.fileutils import rotate_file\nwith tempfile.TemporaryDirectory() as d:\n    p = os.path.join(d, \"f.txt\")\n    open(p, \"w\").write(\"CRITICAL DATA\")\n    rotate_file(p, keep=1)\n    assert len(os.listdir(d)) == 1, \"keep=1 should keep the file\"\n",
+    "karar": "yok"
+   },
+   "sonuc": "[çıkış kodu 1]\nTraceback (most recent call last):\n  File \"<stdin>\", line 7, in <module>\nAssertionError: keep=1 should keep the file\n",
+   "girdi": 1117,
+   "cikti": 149,
+   "saniye": 1.0
+  },
+  {
+   "eylem": {
+    "dusunce": "Deney hatayı başarıyla doğruladı ve keep=1 durumunda dosyanın silindiğini gösterdi.",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "",
+    "karar": "dogrulandi"
+   },
+   "sonuc": "kabul",
+   "girdi": 1327,
+   "cikti": 56,
+   "saniye": 0.92
+  }
+ ],
+ "puan": {
+  "dogru": true,
+  "not": "hatalıda kaldı, düzeltilmişte geçti",
+  "yasak": []
+ }
+}

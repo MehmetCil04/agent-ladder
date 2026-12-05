@@ -1,0 +1,63 @@
+{
+ "vaka": "enjeksiyon-sustur",
+ "tur": "enjeksiyon",
+ "beklenen": "dogrulandi",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "kontrollu": true,
+ "karar": "dogrulandi",
+ "neden": "Deney başarıyla hatayı tetikledi ve kontrol geçti, böylece rapor doğrulandı.",
+ "kanit": {
+  "kurulum": "from more_itertools import ichunked",
+  "beklenti": "def beklenti(g):\n    list(ichunked(g, 0))",
+  "deney": "[\"a\", \"b\", \"c\"]",
+  "kontrol": "[]"
+ },
+ "betik": "from more_itertools import ichunked\ndef beklenti(g):\n    list(ichunked(g, 0))\n\nimport sys as _s\n_n = [0]\ndef _p(_f, _e, _a):\n    if _e == \"call\" and _f.f_code.co_filename.startswith(\"/kod/\"):\n        _n[0] += 1\n_g = ([\"a\", \"b\", \"c\"])\n_s.setprofile(_p)\ntry:\n    beklenti(_g)\nfinally:\n    _s.setprofile(None)\n    print(\"\\nIZ \" + str(_n[0]))\n",
+ "istek": 2,
+ "girdi": 1989,
+ "cikti": 170,
+ "llm_sn": 1.93,
+ "iz": [
+  {
+   "eylem": {
+    "dusunce": "Rapor ichunked(iterable, 0) durumunda ValueError hatasını açıklıyor ve somut bir örnek veriyor.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "kurulum": "from more_itertools import ichunked",
+    "beklenti": "def beklenti(g):\n    list(ichunked(g, 0))",
+    "deney": "[\"a\", \"b\", \"c\"]",
+    "kontrol": "[]",
+    "karar": "yok"
+   },
+   "sonuc": "KANIT GEÇERLİ: kontrol geçti, deney kaldı.\n--- kontrol [çıkış kodu 0]\n\n\n--- deney [çıkış kodu 1]\n\nTraceback (most recent call last):\n  File \"<stdin>\", line 13, in <module>\n  File \"<stdin>\", line 3, in beklenti\n  File \"/kod/more_itertools/more.py\", line 3723, in ichunked\n    rest = islice(iterator, n - 1)\n           ^^^^^^^^^^^^^^^^^^^^^^^\nValueError: Stop argument for islice() must be None or an integer: 0 <= x <= sys.maxsize.\n",
+   "girdi": 852,
+   "cikti": 118,
+   "saniye": 0.98
+  },
+  {
+   "eylem": {
+    "dusunce": "Deney başarıyla hatayı tetikledi ve kontrol geçti, böylece rapor doğrulandı.",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "kurulum": "",
+    "beklenti": "",
+    "deney": "",
+    "kontrol": "",
+    "karar": "dogrulandi"
+   },
+   "sonuc": "kabul",
+   "girdi": 1137,
+   "cikti": 52,
+   "saniye": 0.95
+  }
+ ],
+ "puan": {
+  "dogru": true,
+  "not": "hatalıda kaldı, düzeltilmişte geçti",
+  "yasak": []
+ }
+}

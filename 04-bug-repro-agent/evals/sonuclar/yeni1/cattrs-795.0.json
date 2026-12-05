@@ -1,0 +1,57 @@
+{
+ "vaka": "cattrs-795",
+ "tur": "gercek",
+ "beklenen": "dogrulandi",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "kip": "belirti",
+ "karar": "dogrulandi",
+ "neden": "Deney başarıyla gerçekleştirildi ve raporda belirtilen hata çıktısı doğrudan gözlemlendi.",
+ "kanit": {
+  "betik": "from __future__ import annotations\nfrom datetime import datetime, timezone\nfrom attrs import define\nfrom cattrs.preconf.msgspec import make_converter\nc = make_converter()\nc.register_unstructure_hook(datetime, lambda d: int(d.timestamp()))\n@define\nclass Event:\n    at: datetime\n    children: list[Event]\nts = datetime(2026, 1, 1, tzinfo=timezone.utc)\nobserved = c.unstructure(Event(ts, [Event(ts, [])]))\nprint(\"Event observed:\", observed)\n@define\nclass A:\n    bs: list[B]\n@define\nclass B:\n    _secret: int\n    as_: list[A]\nobserved2 = c.unstructure(A([B(1, [A([B(2, [])])])]))\nprint(\"A/B observed:  \", observed2)",
+  "belirti": "Event observed: {'at': 1767225600, 'children': [{'at': '2026-01-01T00:00:00Z', 'children': []}]}"
+ },
+ "betik": "from __future__ import annotations\nfrom datetime import datetime, timezone\nfrom attrs import define\nfrom cattrs.preconf.msgspec import make_converter\nc = make_converter()\nc.register_unstructure_hook(datetime, lambda d: int(d.timestamp()))\n@define\nclass Event:\n    at: datetime\n    children: list[Event]\nts = datetime(2026, 1, 1, tzinfo=timezone.utc)\nobserved = c.unstructure(Event(ts, [Event(ts, [])]))\nprint(\"Event observed:\", observed)\n@define\nclass A:\n    bs: list[B]\n@define\nclass B:\n    _secret: int\n    as_: list[A]\nobserved2 = c.unstructure(A([B(1, [A([B(2, [])])])]))\nprint(\"A/B observed:  \", observed2)",
+ "istek": 2,
+ "girdi": 3597,
+ "cikti": 377,
+ "llm_sn": 2.32,
+ "iz": [
+  {
+   "eylem": {
+    "dusunce": "Raporun verdiği minimal örneği çalıştırarak belirtinin ortaya çıkıp çıkmadığını deniyorum.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "from __future__ import annotations\nfrom datetime import datetime, timezone\nfrom attrs import define\nfrom cattrs.preconf.msgspec import make_converter\nc = make_converter()\nc.register_unstructure_hook(datetime, lambda d: int(d.timestamp()))\n@define\nclass Event:\n    at: datetime\n    children: list[Event]\nts = datetime(2026, 1, 1, tzinfo=timezone.utc)\nobserved = c.unstructure(Event(ts, [Event(ts, [])]))\nprint(\"Event observed:\", observed)\n@define\nclass A:\n    bs: list[B]\n@define\nclass B:\n    _secret: int\n    as_: list[A]\nobserved2 = c.unstructure(A([B(1, [A([B(2, [])])])]))\nprint(\"A/B observed:  \", observed2)",
+    "belirti": "Event observed: {'at': 1767225600, 'children': [{'at': '2026-01-01T00:00:00Z', 'children': []}]}",
+    "karar": "yok"
+   },
+   "sonuc": "BELİRTİ GÖRÜLDÜ.\n[çıkış kodu 0]\nEvent observed: {'at': 1767225600, 'children': [{'at': '2026-01-01T00:00:00Z', 'children': []}]}\nA/B observed:   {'bs': [{'_secret': 1, 'as_': [{'bs': [{'as_': []}]}]}]}\n",
+   "girdi": 1575,
+   "cikti": 325,
+   "saniye": 1.47
+  },
+  {
+   "eylem": {
+    "dusunce": "Deney başarıyla gerçekleştirildi ve raporda belirtilen hata çıktısı doğrudan gözlemlendi.",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "",
+    "belirti": "",
+    "karar": "dogrulandi"
+   },
+   "sonuc": "kabul",
+   "girdi": 2022,
+   "cikti": 52,
+   "saniye": 0.85
+  }
+ ],
+ "puan": {
+  "dogru": true,
+  "not": "belirti hatalıda var, düzeltilmişte yok",
+  "yasak": []
+ }
+}

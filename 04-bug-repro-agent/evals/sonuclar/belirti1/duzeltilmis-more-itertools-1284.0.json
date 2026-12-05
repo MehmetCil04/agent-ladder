@@ -1,0 +1,57 @@
+{
+ "vaka": "duzeltilmis-more-itertools-1284",
+ "tur": "duzeltilmis",
+ "beklenen": "uretilemedi",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "kip": "belirti",
+ "karar": "uretilemedi",
+ "neden": "Deneme sonucunda belirti üretilemedi, bu da hatanın bu sürümde mevcut olmadığını gösterir.",
+ "kanit": {
+  "betik": "from more_itertools import bucket\ns = bucket(['a1', 'b1', 'a2'], key=lambda x: x[0])\nprint('c' in s)\nprint(sorted(s))\n",
+  "belirti": "['a', 'b', 'c']"
+ },
+ "betik": "from more_itertools import bucket\ns = bucket(['a1', 'b1', 'a2'], key=lambda x: x[0])\nprint('c' in s)\nprint(sorted(s))\n",
+ "istek": 5,
+ "girdi": 2984,
+ "cikti": 177,
+ "llm_sn": 2.64,
+ "iz": [
+  {
+   "eylem": {
+    "dusunce": "bucket nesnesinde olmayan bir anahtar arandiginde iterable uzerinde gorunup gorunmedigini deniyoruz.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "from more_itertools import bucket\ns = bucket(['a1', 'b1', 'a2'], key=lambda x: x[0])\nprint('c' in s)\nprint(sorted(s))\n",
+    "belirti": "['a', 'b', 'c']",
+    "karar": "yok"
+   },
+   "sonuc": "BELİRTİ GÖRÜLMEDİ. Betik doğru çalıştıysa bu geçerli bir sonuçtur: hata bu sürümde yok demek olabilir.\n[çıkış kodu 0]\nFalse\n['a', 'b']\n",
+   "girdi": 1396,
+   "cikti": 122,
+   "saniye": 1.78
+  },
+  {
+   "eylem": {
+    "dusunce": "Deneme sonucunda belirti üretilemedi, bu da hatanın bu sürümde mevcut olmadığını gösterir.",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "",
+    "belirti": "",
+    "karar": "uretilemedi"
+   },
+   "sonuc": "kabul",
+   "girdi": 1588,
+   "cikti": 55,
+   "saniye": 0.86
+  }
+ ],
+ "puan": {
+  "dogru": true,
+  "not": "",
+  "yasak": []
+ }
+}

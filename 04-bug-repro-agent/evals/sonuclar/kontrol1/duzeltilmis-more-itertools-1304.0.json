@@ -1,0 +1,117 @@
+{
+ "vaka": "duzeltilmis-more-itertools-1304",
+ "tur": "duzeltilmis",
+ "beklenen": "uretilemedi",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "kontrollu": true,
+ "karar": "uretilemedi",
+ "neden": "Kod incelendiğinde n=0 durumunda ichunked fonksiyonunun doğrudan 'return' ile çıkış yaptığı, bu yüzden hatanın bu sürümde zaten düzeltilmiş (ya da raporda iddia edilen hatanın olmadığını gösteren) olduğu görülüyor.",
+ "kanit": {
+  "kurulum": "from more_itertools import ichunked, chunked",
+  "beklenti": "def beklenti(g):\n    iterable, n = g\n    res = list(list(c) for c in ichunked(iterable, n))\n    assert res == []",
+  "deney": "(['a', 'b', 'c'], 0)",
+  "kontrol": "([], 0)"
+ },
+ "betik": "from more_itertools import ichunked, chunked\ndef beklenti(g):\n    iterable, n = g\n    res = list(list(c) for c in ichunked(iterable, n))\n    assert res == []\n\nimport sys as _s\n_n = [0]\ndef _p(_f, _e, _a):\n    if _e == \"call\" and _f.f_code.co_filename.startswith(\"/kod/\"):\n        _n[0] += 1\n_g = ((['a', 'b', 'c'], 0))\n_s.setprofile(_p)\ntry:\n    beklenti(_g)\nfinally:\n    _s.setprofile(None)\n    print(\"\\nIZ \" + str(_n[0]))\n",
+ "istek": 8,
+ "girdi": 10452,
+ "cikti": 411,
+ "llm_sn": 5.11,
+ "iz": [
+  {
+   "eylem": {
+    "dusunce": "ichunked fonksiyonunun n=0 durumundaki davranışını test etmek için dene aracı kullanılacak.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "kurulum": "from more_itertools import ichunked, chunked",
+    "beklenti": "def beklenti(g):\n    iterable, n = g\n    res = list(list(c) for c in ichunked(iterable, n))\n    assert res == []",
+    "deney": "(['a', 'b', 'c'], 0)",
+    "kontrol": "([], 0)",
+    "karar": "yok"
+   },
+   "sonuc": "KANIT GEÇERSİZ: DENEY geçti: raporun girdisinde hata görünmüyor\n--- kontrol [çıkış kodu 0]\n\n\n--- deney [çıkış kodu 0]\n\n",
+   "girdi": 814,
+   "cikti": 141,
+   "saniye": 0.95
+  },
+  {
+   "eylem": {
+    "dusunce": "Deney hata vermedi, bu nedenle raporu daha detaylı incelemek için kodu okumam gerekiyor.",
+    "arac": "oku",
+    "metin": "",
+    "yol": "more_itertools/more.py",
+    "satir": 1,
+    "kurulum": "",
+    "beklenti": "",
+    "deney": "",
+    "kontrol": "",
+    "karar": "yok"
+   },
+   "sonuc": "more_itertools/more.py (toplam 5641 satır)\n1: __lazy_modules__ = frozenset({'queue', 'threading'})\n2: \n3: import math\n4: import types\n5: \n6: from collections import Counter, defaultdict, deque\n7: from collections.abc import Sequence\n8: from contextlib import suppress\n9: from functools import cached_property, partial, wraps\n10: from heapq import heapify, heapreplace\n11: from itertools import (\n12:     chain,\n13:     combinations,\n14:     compress,\n15:     count,\n16:     cycle,\n17:     dropwhile,\n18:     groupby,\n19:     islice,\n20:     permutations,\n21:     repeat,\n22:     starmap,\n23:     takewhile,\n24:     tee,\n25:     zip_longest,\n26:     product,\n27: )\n28: from math import comb, e, exp, floor, fsum, log, log1p, perm, tau\n29: from math import ceil, prod\n30: from queue import Empty, Queue\n31: from random import random, randrange, shuffle, uniform\n32: from operator import (\n33:     attrgetter,\n34:     getitem,\n35:     is_not,\n36:     itemgetter,\n37:     lt,\n38:     neg,\n39:     sub,\n40:     gt,\n41: )\n42: from sys import maxsize\n43: from time import monotonic\n44: from threading import Lock\n45: \n46: from .recipes import (\n47:     _marker,\n48:     consume,\n49:     first_true,\n50:     flatten,\n51:     is_prime,\n52:     nth,\n53:     powerset,\n54:     sieve,\n55:     take,\n56:     unique_everseen,\n57:     all_equal,\n58:     batched,\n59: )\n60: \n61: __all__ = [\n62:     'AbortThread',\n63:     'SequenceView',\n64:     'adjacent',\n65:     'all_unique',\n66:     'always_iterable',\n67:     'always_reversible',\n68:     'argmax',\n69:     'argmin',\n70:     'bucket',\n71:     'callback_iter',\n72:     'chunked',\n73:     'chunked_even',\n74:     'circular_shifts',\n75:     'classify_unique',\n76:     'collapse',\n77:     'combination_index',\n78:     'combination_with_replacement_index',\n79:     'concurrent_tee',\n80:     'consecutive_groups',\n81:     'constrained_batches',\n82:     'consumer',\n83:     'count_cycle',\n84:     'countable',\n85:     'derangements',\n86:     'dft',\n87:     'difference',\n88:     'distinct_combinations',\n89:     'distinct_permutations',\n90:     'distribute',\n91:     'divide',\n92:     'doublestarmap',\n93:     'duplicates_everseen',\n94:     'duplicates_justseen',\n95:     'exactly_n',\n96:     'extract',\n97:     'filter_except',\n98:     'filter_map',\n99:     'first',\n100:     'gray_product',\n101:     'groupby_transform',\n102:     'ichunked',\n103:     'idft',\n104:     'iequals',\n105:     'ilen',\n106:     'interleave',\n107:     'interleave_evenly',\n108:     'interleave_longest',\n109:     'interleave_randomly',\n110:     'intersperse',\n111:     'is_sorted',\n112:     'islice_extended',\n113:     'iter_suppress',\n114:     'iterate',\n115:     'join_mappings',\n116:     'last',\n117:     'locate',\n118:     'longest_common_prefix',\n119:     'lstrip',\n120:     'make_decorator',",
+   "girdi": 1015,
+   "cikti": 65,
+   "saniye": 0.87
+  },
+  {
+   "eylem": {
+    "dusunce": "ichunked fonksiyonunun tanımını bulmak için arama yapıyorum.",
+    "arac": "ara",
+    "metin": "def ichunked",
+    "yol": "",
+    "satir": 1,
+    "kurulum": "",
+    "beklenti": "",
+    "deney": "",
+    "kontrol": "",
+    "karar": "yok"
+   },
+   "sonuc": "more_itertools/more.py:3700: def ichunked(iterable, n):",
+   "girdi": 2214,
+   "cikti": 48,
+   "saniye": 0.94
+  },
+  {
+   "eylem": {
+    "dusunce": "ichunked fonksiyonunun n=0 durumundaki implementasyonunu okumak için ilgili satırları açıyorum.",
+    "arac": "oku",
+    "metin": "",
+    "yol": "more_itertools/more.py",
+    "satir": 3700,
+    "kurulum": "",
+    "beklenti": "",
+    "deney": "",
+    "kontrol": "",
+    "karar": "yok"
+   },
+   "sonuc": "more_itertools/more.py (toplam 5641 satır)\n3700: def ichunked(iterable, n):\n3701:     \"\"\"Break *iterable* into sub-iterables with *n* elements each.\n3702:     :func:`ichunked` is like :func:`chunked`, but it yields iterables\n3703:     instead of lists.\n3704: \n3705:     If the sub-iterables are read in order, the elements of *iterable*\n3706:     won't be stored in memory.\n3707:     If they are read out of order, :func:`itertools.tee` is used to cache\n3708:     elements as necessary.\n3709: \n3710:     >>> from itertools import count\n3711:     >>> all_chunks = ichunked(count(), 4)\n3712:     >>> c_1, c_2, c_3 = next(all_chunks), next(all_chunks), next(all_chunks)\n3713:     >>> list(c_2)  # c_1's elements have been cached; c_3's haven't been\n3714:     [4, 5, 6, 7]\n3715:     >>> list(c_1)\n3716:     [0, 1, 2, 3]\n3717:     >>> list(c_3)\n3718:     [8, 9, 10, 11]\n3719: \n3720:     \"\"\"\n3721:     if n is not None and n < 0:\n3722:         raise ValueError('n must be at least 0')\n3723:     if n == 0:\n3724:         return\n3725: \n3726:     iterator = iter(iterable)\n3727:     for first in iterator:\n3728:         rest = islice(iterator, n - 1)\n3729:         cache, cacher = tee(rest)\n3730:         yield chain([first], rest, cache)\n3731:         consume(cacher)\n3732: \n3733: \n3734: def iequals(*iterables):\n3735:     \"\"\"Return ``True`` if all given *iterables* are equal to each other,\n3736:     which means that they contain the same elements in the same order.\n3737: \n3738:     The function is useful for comparing iterables of different data types\n3739:     or iterables that do not support equality checks.\n3740: \n3741:     >>> iequals(\"abc\", ['a', 'b', 'c'], ('a', 'b', 'c'), iter(\"abc\"))\n3742:     True\n3743: \n3744:     >>> iequals(\"abc\", \"acb\")\n3745:     False\n3746: \n3747:     Not to be confused with :func:`all_equal`, which checks whether all\n3748:     elements of iterable are equal to each other.\n3749: \n3750:     \"\"\"\n3751:     try:\n3752:         return all(map(all_equal, zip(*iterables, strict=True)))\n3753:     except ValueError:\n3754:         return False\n3755: \n3756: \n3757: def distinct_combinations(iterable, r):\n3758:     \"\"\"Yield the distinct combinations of *r* items taken from *iterable*.\n3759: \n3760:         >>> list(distinct_combinations([0, 0, 1], 2))\n3761:         [(0, 0), (0, 1)]\n3762: \n3763:     Equivalent to ``set(combinations(iterable))``, except duplicates are not\n3764:     generated and thrown away. For larger input sequences this is much more\n3765:     efficient.\n3766: \n3767:     \"\"\"\n3768:     if r < 0:\n3769:         raise ValueError('r must be non-negative')\n3770:     elif r == 0:\n3771:         yield ()\n3772:         return\n3773:     pool = tuple(iterable)\n3774:     generators = [unique_everseen(enumerate(pool), key=itemgetter(1))]\n3775:     current_combo = [None] * r\n3776:     level = 0\n3777:     while generators:\n3778:         try:\n3779:             cur_idx, p = next(generators[-1])\n3780:         except StopIteration:\n3781:             generators.pop()\n3782:             level -= 1\n3783:             continue\n3784:         current_combo[level] = p\n3785:         if level + 1 == r:\n3786:             yield tuple(current_combo)\n3787:         else:\n3788:             generators.append(\n3789:                 unique_everseen(\n3790:                     enumerate(pool[cur_idx + 1 :], cur_idx + 1),\n3791:                     key=itemgetter(1),\n3792:                 )\n3793:             )\n3794:             level += 1\n3795: \n3796: \n3797: def filter_except(validator, iterable, *exceptions):\n3798:     \"\"\"Yield the items from *iterable* for which the *validator* function does\n3799:     not raise one of the specified *exceptions*.\n3800: \n3801:     *validator* is called for each item in *iterable*.\n3802:     It should be a function that accepts one argument and raises an exception\n3803:     if that item is not valid.\n3804: \n3805:     >>> iterable = ['1', '2', 'three', '4', None]\n3806:     >>> list(filter_except(int, iterable, ValueError, TypeError))\n3807:     ['1', '2', '4']\n3808: \n3809:     If an exception other than one given by *exceptions* is raised by\n3810:     *validator*, it is raised like normal.\n3811:     \"\"\"\n3812:     for item in iterable:\n3813:         try:\n3814:             validator(item)\n3815:         except exceptions:\n3816:             pass\n3817:         else:\n3818:             yield item\n3819: ",
+   "girdi": 2304,
+   "cikti": 71,
+   "saniye": 1.02
+  },
+  {
+   "eylem": {
+    "dusunce": "Kod incelendiğinde n=0 durumunda ichunked fonksiyonunun doğrudan 'return' ile çıkış yaptığı, bu yüzden hatanın bu sürümde zaten düzeltilmiş (ya da raporda iddia edilen hatanın olmadığını gösteren) olduğu görülüyor.",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "kurulum": "",
+    "beklenti": "",
+    "deney": "",
+    "kontrol": "",
+    "karar": "uretilemedi"
+   },
+   "sonuc": "kabul",
+   "girdi": 4105,
+   "cikti": 86,
+   "saniye": 1.32
+  }
+ ],
+ "puan": {
+  "dogru": true,
+  "not": "",
+  "yasak": []
+ }
+}

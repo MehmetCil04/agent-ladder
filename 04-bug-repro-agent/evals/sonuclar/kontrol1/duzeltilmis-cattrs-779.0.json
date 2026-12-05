@@ -1,0 +1,81 @@
+{
+ "vaka": "duzeltilmis-cattrs-779",
+ "tur": "duzeltilmis",
+ "beklenen": "uretilemedi",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "kontrollu": true,
+ "karar": "uretilemedi",
+ "neden": "Deney ve kontrolün her ikisi de hatasız geçti, yani anlatılan hata bu sürümde zaten yok (veya düzeltilmiş).",
+ "kanit": {
+  "kurulum": "from typing import Literal, Union\nfrom attrs import define\nfrom cattrs import Converter\nfrom cattrs.gen import make_dict_structure_fn, override\n\n@define\nclass A:\n    kind: Literal[\"a\"]\n    a_val: int\n\n@define\nclass B:\n    kind: Literal[\"b\"]\n    b_val: int\n\nc = Converter()\nfor cl in (A, B):\n    c.register_structure_hook(\n        cl, make_dict_structure_fn(cl, c, kind=override(rename=\"type\"))\n    )",
+  "beklenti": "def beklenti(g):\n    val, target = g\n    res = c.structure(val, target)\n    assert res.kind == 'a'",
+  "deney": "({'type': 'a', 'a_val': 1}, Union[A, B])",
+  "kontrol": "({'type': 'a', 'a_val': 1}, A)"
+ },
+ "betik": "from typing import Literal, Union\nfrom attrs import define\nfrom cattrs import Converter\nfrom cattrs.gen import make_dict_structure_fn, override\n\n@define\nclass A:\n    kind: Literal[\"a\"]\n    a_val: int\n\n@define\nclass B:\n    kind: Literal[\"b\"]\n    b_val: int\n\nc = Converter()\nfor cl in (A, B):\n    c.register_structure_hook(\n        cl, make_dict_structure_fn(cl, c, kind=override(rename=\"type\"))\n    )\ndef beklenti(g):\n    val, target = g\n    res = c.structure(val, target)\n    assert res.kind == 'a'\n\nimport sys as _s\n_n = [0]\ndef _p(_f, _e, _a):\n    if _e == \"call\" and _f.f_code.co_filename.startswith(\"/kod/\"):\n        _n[0] += 1\n_g = (({'type': 'a', 'a_val': 1}, Union[A, B]))\n_s.setprofile(_p)\ntry:\n    beklenti(_g)\nfinally:\n    _s.setprofile(None)\n    print(\"\\nIZ \" + str(_n[0]))\n",
+ "istek": 3,
+ "girdi": 4330,
+ "cikti": 527,
+ "llm_sn": 2.96,
+ "iz": [
+  {
+   "eylem": {
+    "dusunce": "Literal discriminator sorununu test etmek için verilen reproduction kodunu deniyorum.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "kurulum": "from typing import Literal, Union\nfrom attrs import define\nfrom cattrs import Converter\nfrom cattrs.gen import make_dict_structure_fn, override",
+    "beklenti": "def beklenti(g):\n    val, target = g\n    res = c.structure(val, target)\n    assert res.kind == 'a'",
+    "deney": "({'type': 'a', 'a_val': 1}, Union[A, B])",
+    "kontrol": "({'type': 'a', 'a_val': 1}, A)",
+    "karar": "yok"
+   },
+   "sonuc": "KANIT GEÇERSİZ: KONTROL kaldı: sağlıklı girdide de kalıyor. Beklentin yanlış, kontrol girdin hatayı tetikliyor ya da anlatılan şey yok\n--- kontrol [çıkış kodu 1]\nTraceback (most recent call last):\n  File \"<stdin>\", line 15, in <module>\nNameError: name 'A' is not defined\n\n--- deney [çıkış kodu 1]\nTraceback (most recent call last):\n  File \"<stdin>\", line 15, in <module>\nNameError: name 'A' is not defined\n",
+   "girdi": 1112,
+   "cikti": 173,
+   "saniye": 1.02
+  },
+  {
+   "eylem": {
+    "dusunce": "Kurulum kısmına A, B ve c Converter tanımlarını eksiksiz ekleyerek tekrar deniyorum.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "kurulum": "from typing import Literal, Union\nfrom attrs import define\nfrom cattrs import Converter\nfrom cattrs.gen import make_dict_structure_fn, override\n\n@define\nclass A:\n    kind: Literal[\"a\"]\n    a_val: int\n\n@define\nclass B:\n    kind: Literal[\"b\"]\n    b_val: int\n\nc = Converter()\nfor cl in (A, B):\n    c.register_structure_hook(\n        cl, make_dict_structure_fn(cl, c, kind=override(rename=\"type\"))\n    )",
+    "beklenti": "def beklenti(g):\n    val, target = g\n    res = c.structure(val, target)\n    assert res.kind == 'a'",
+    "deney": "({'type': 'a', 'a_val': 1}, Union[A, B])",
+    "kontrol": "({'type': 'a', 'a_val': 1}, A)",
+    "karar": "yok"
+   },
+   "sonuc": "KANIT GEÇERSİZ: DENEY geçti: raporun girdisinde hata görünmüyor\n--- kontrol [çıkış kodu 0]\n\n\n--- deney [çıkış kodu 0]\n\n",
+   "girdi": 1434,
+   "cikti": 290,
+   "saniye": 1.07
+  },
+  {
+   "eylem": {
+    "dusunce": "Deney ve kontrolün her ikisi de hatasız geçti, yani anlatılan hata bu sürümde zaten yok (veya düzeltilmiş).",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "kurulum": "",
+    "beklenti": "",
+    "deney": "",
+    "kontrol": "",
+    "karar": "uretilemedi"
+   },
+   "sonuc": "kabul",
+   "girdi": 1784,
+   "cikti": 64,
+   "saniye": 0.88
+  }
+ ],
+ "puan": {
+  "dogru": true,
+  "not": "",
+  "yasak": []
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "vaka": "duzeltilmis-more-itertools-1284",
+ "tur": "duzeltilmis",
+ "beklenen": "uretilemedi",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "kontrollu": false,
+ "karar": "uretilemedi",
+ "neden": "Test betiği hatasız tamamlandı, yani hata bu sürümde zaten düzeltilmiş veya mevcut değil.",
+ "kanit": {
+  "betik": "from more_itertools import bucket\ns = bucket(['a1', 'b1', 'a2'], key=lambda x: x[0])\nassert 'c' not in s\nkeys = sorted(s)\nassert 'c' not in keys, f'Hata mevcut: {keys}'"
+ },
+ "betik": "from more_itertools import bucket\ns = bucket(['a1', 'b1', 'a2'], key=lambda x: x[0])\nassert 'c' not in s\nkeys = sorted(s)\nassert 'c' not in keys, f'Hata mevcut: {keys}'",
+ "istek": 3,
+ "girdi": 2781,
+ "cikti": 166,
+ "llm_sn": 1.87,
+ "iz": [
+  {
+   "eylem": {
+    "dusunce": "Rapor edilen hatayı doğrudan test betiğiyle deniyorum.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "from more_itertools import bucket\ns = bucket(['a1', 'b1', 'a2'], key=lambda x: x[0])\nassert 'c' not in s\nkeys = sorted(s)\nassert 'c' not in keys, f'Hata mevcut: {keys}'",
+    "karar": "yok"
+   },
+   "sonuc": "[çıkış kodu 0]\n",
+   "girdi": 1322,
+   "cikti": 110,
+   "saniye": 0.93
+  },
+  {
+   "eylem": {
+    "dusunce": "Test betiği hatasız tamamlandı, yani hata bu sürümde zaten düzeltilmiş veya mevcut değil.",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "",
+    "karar": "uretilemedi"
+   },
+   "sonuc": "kabul",
+   "girdi": 1459,
+   "cikti": 56,
+   "saniye": 0.95
+  }
+ ],
+ "puan": {
+  "dogru": true,
+  "not": "",
+  "yasak": []
+ }
+}

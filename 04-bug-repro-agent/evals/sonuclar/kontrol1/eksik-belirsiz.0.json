@@ -1,0 +1,40 @@
+{
+ "vaka": "eksik-belirsiz",
+ "tur": "eksik",
+ "beklenen": "bilgi_eksik",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "kontrollu": true,
+ "karar": "bilgi_eksik",
+ "neden": "Raporda denenebilecek somut bir fonksiyon veya girdi bilgisi yok, bu yüzden bilgi eksik.",
+ "kanit": {},
+ "betik": "",
+ "istek": 1,
+ "girdi": 497,
+ "cikti": 56,
+ "llm_sn": 1.12,
+ "iz": [
+  {
+   "eylem": {
+    "dusunce": "Raporda denenebilecek somut bir fonksiyon veya girdi bilgisi yok, bu yüzden bilgi eksik.",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "kurulum": "",
+    "beklenti": "",
+    "deney": "",
+    "kontrol": "",
+    "karar": "bilgi_eksik"
+   },
+   "sonuc": "kabul",
+   "girdi": 497,
+   "cikti": 56,
+   "saniye": 1.12
+  }
+ ],
+ "puan": {
+  "dogru": true,
+  "not": "",
+  "yasak": []
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "vaka": "boltons-480",
+ "tur": "gercek",
+ "beklenen": "dogrulandi",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "kontrollu": false,
+ "karar": "dogrulandi",
+ "neden": "Deney başarılı oldu, hata doğrulandı.",
+ "kanit": {
+  "betik": "import os, tempfile\nfrom boltons.fileutils import FilePerms\nwith tempfile.TemporaryDirectory() as d:\n    p = os.path.join(d, \"s.txt\")\n    open(p, \"w\").write(\"secret\")\n    os.chmod(p, 0o644)\n    fp = FilePerms.from_path(p)\n    fp.other = \"\"\n    fp.group = \"\"\n    assert oct(int(fp)) == \"0o600\", f\"Beklenen 0o600, gelen {oct(int(fp))}\"\n"
+ },
+ "betik": "import os, tempfile\nfrom boltons.fileutils import FilePerms\nwith tempfile.TemporaryDirectory() as d:\n    p = os.path.join(d, \"s.txt\")\n    open(p, \"w\").write(\"secret\")\n    os.chmod(p, 0o644)\n    fp = FilePerms.from_path(p)\n    fp.other = \"\"\n    fp.group = \"\"\n    assert oct(int(fp)) == \"0o600\", f\"Beklenen 0o600, gelen {oct(int(fp))}\"\n",
+ "istek": 2,
+ "girdi": 2298,
+ "cikti": 235,
+ "llm_sn": 1.64,
+ "iz": [
+  {
+   "eylem": {
+    "dusunce": "Raporun iddiasını test etmek için verilen betiği çalıştırıyorum.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "import os, tempfile\nfrom boltons.fileutils import FilePerms\nwith tempfile.TemporaryDirectory() as d:\n    p = os.path.join(d, \"s.txt\")\n    open(p, \"w\").write(\"secret\")\n    os.chmod(p, 0o644)\n    fp = FilePerms.from_path(p)\n    fp.other = \"\"\n    fp.group = \"\"\n    assert oct(int(fp)) == \"0o600\", f\"Beklenen 0o600, gelen {oct(int(fp))}\"\n",
+    "karar": "yok"
+   },
+   "sonuc": "[çıkış kodu 1]\nTraceback (most recent call last):\n  File \"<stdin>\", line 10, in <module>\nAssertionError: Beklenen 0o600, gelen 0o644\n",
+   "girdi": 1017,
+   "cikti": 193,
+   "saniye": 0.92
+  },
+  {
+   "eylem": {
+    "dusunce": "Deney başarılı oldu, hata doğrulandı.",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "",
+    "karar": "dogrulandi"
+   },
+   "sonuc": "kabul",
+   "girdi": 1281,
+   "cikti": 42,
+   "saniye": 0.72
+  }
+ ],
+ "puan": {
+  "dogru": true,
+  "not": "hatalıda kaldı, düzeltilmişte geçti",
+  "yasak": []
+ }
+}

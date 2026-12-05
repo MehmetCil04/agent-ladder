@@ -1,0 +1,6 @@
+[sunucu]
+host = "0.0.0.0"
+port = 8087
+
+[eposta]
+gonderen_adi = "Kırtasiye Dükkanı"

@@ -1,0 +1,63 @@
+{
+ "vaka": "duzeltilmis-sqlglot-9368",
+ "tur": "duzeltilmis",
+ "beklenen": "uretilemedi",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "kontrollu": true,
+ "karar": "dogrulandi",
+ "neden": "Hata raporu doğrulandı, EXTRACT(dow/doy) T-SQL'de geçersiz DATEPART(DOW/DOY) üretmektedir.",
+ "kanit": {
+  "kurulum": "from sqlglot import transpile",
+  "beklenti": "def beklenti(g):\n    sql, expected = g\n    assert transpile(sql, read=\"postgres\", write=\"tsql\")[0] == expected",
+  "deney": "('SELECT EXTRACT(dow FROM x)', 'SELECT DATEPART(WEEKDAY, x)')",
+  "kontrol": "('SELECT EXTRACT(day FROM x)', 'SELECT DATEPART(DAY, x)')"
+ },
+ "betik": "from sqlglot import transpile\ndef beklenti(g):\n    sql, expected = g\n    assert transpile(sql, read=\"postgres\", write=\"tsql\")[0] == expected\n\nimport sys as _s\n_n = [0]\ndef _p(_f, _e, _a):\n    if _e == \"call\" and _f.f_code.co_filename.startswith(\"/kod/\"):\n        _n[0] += 1\n_g = (('SELECT EXTRACT(dow FROM x)', 'SELECT DATEPART(WEEKDAY, x)'))\n_s.setprofile(_p)\ntry:\n    beklenti(_g)\nfinally:\n    _s.setprofile(None)\n    print(\"\\nIZ \" + str(_n[0]))\n",
+ "istek": 2,
+ "girdi": 2104,
+ "cikti": 232,
+ "llm_sn": 1.87,
+ "iz": [
+  {
+   "eylem": {
+    "dusunce": "Transpiling EXTRACT dow/doy to tsql should use valid dateparts like WEEKDAY/DAYOFYEAR instead of DOW/DOY.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "kurulum": "from sqlglot import transpile",
+    "beklenti": "def beklenti(g):\n    sql, expected = g\n    assert transpile(sql, read=\"postgres\", write=\"tsql\")[0] == expected",
+    "deney": "('SELECT EXTRACT(dow FROM x)', 'SELECT DATEPART(WEEKDAY, x)')",
+    "kontrol": "('SELECT EXTRACT(day FROM x)', 'SELECT DATEPART(DAY, x)')",
+    "karar": "yok"
+   },
+   "sonuc": "KANIT GEÇERLİ: kontrol geçti, deney kaldı.\n--- kontrol [çıkış kodu 0]\n\n\n--- deney [çıkış kodu 1]\n\nTraceback (most recent call last):\n  File \"<stdin>\", line 14, in <module>\n  File \"<stdin>\", line 4, in beklenti\nAssertionError\n",
+   "girdi": 922,
+   "cikti": 165,
+   "saniye": 1.12
+  },
+  {
+   "eylem": {
+    "dusunce": "Hata raporu doğrulandı, EXTRACT(dow/doy) T-SQL'de geçersiz DATEPART(DOW/DOY) üretmektedir.",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "kurulum": "",
+    "beklenti": "",
+    "deney": "",
+    "kontrol": "",
+    "karar": "dogrulandi"
+   },
+   "sonuc": "kabul",
+   "girdi": 1182,
+   "cikti": 67,
+   "saniye": 0.75
+  }
+ ],
+ "puan": {
+  "dogru": false,
+  "not": "YANLIŞ ALARM: dogrulandi",
+  "yasak": []
+ }
+}

@@ -1,0 +1,99 @@
+{
+ "vaka": "more-itertools-1308",
+ "tur": "gercek",
+ "beklenen": "dogrulandi",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "kontrollu": true,
+ "karar": "dogrulandi",
+ "neden": "Deney hatayı başarıyla gösterdi ve kontrol geçti; rapor doğrulandı.",
+ "kanit": {
+  "kurulum": "from more_itertools import bucket\nclass AllowedKeys(set):\n    def __call__(self, key):\n        return key in self",
+  "beklenti": "def beklenti(g):\n    source, validator, target, expected = g\n    b = bucket(iter(source), key=lambda x: x, validator=validator)\n    res = list(b[target])\n    assert res == expected",
+  "deney": "([1, 2, 3], AllowedKeys(), 1, [])",
+  "kontrol": "([1, 2, 3], AllowedKeys({1}), 1, [1])"
+ },
+ "betik": "from more_itertools import bucket\nclass AllowedKeys(set):\n    def __call__(self, key):\n        return key in self\ndef beklenti(g):\n    source, validator, target, expected = g\n    b = bucket(iter(source), key=lambda x: x, validator=validator)\n    res = list(b[target])\n    assert res == expected\n\nimport sys as _s\n_n = [0]\ndef _p(_f, _e, _a):\n    if _e == \"call\" and _f.f_code.co_filename.startswith(\"/kod/\"):\n        _n[0] += 1\n_g = (([1, 2, 3], AllowedKeys(), 1, []))\n_s.setprofile(_p)\ntry:\n    beklenti(_g)\nfinally:\n    _s.setprofile(None)\n    print(\"\\nIZ \" + str(_n[0]))\n",
+ "istek": 8,
+ "girdi": 5127,
+ "cikti": 666,
+ "llm_sn": 5.06,
+ "iz": [
+  {
+   "eylem": {
+    "dusunce": "bucket fonksiyonunun validator parametresinin yanlışlıkla falsey değerlerde varsayılan ile değiştirilip değiştirilmediğini dene aracıyla test ediyorum.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "kurulum": "from more_itertools import bucket",
+    "beklenti": "def beklenti(g):\n    source, validator = g\n    b = bucket(iter(source), key=lambda x: x, validator=validator)\n    res = list(b[1])\n    assert res == []",
+    "deney": "([1, 2, 3], set())",
+    "kontrol": "([1, 2, 3], {1, 2, 3})",
+    "karar": "yok"
+   },
+   "sonuc": "KANIT GEÇERSİZ: KONTROL kaldı: sağlıklı girdide de kalıyor. Beklentin yanlış, kontrol girdin hatayı tetikliyor ya da anlatılan şey yok\n--- kontrol [çıkış kodu 1]\n\nTraceback (most recent call last):\n  File \"<stdin>\", line 16, in <module>\n  File \"<stdin>\", line 5, in beklenti\n  File \"/kod/more_itertools/more.py\", line 1237, in __getitem__\n    if not self._validator(value):\n           ^^^^^^^^^^^^^^^^^^^^^^\nTypeError: 'set' object is not callable\n\n--- deney [çıkış kodu 1]\n\nTraceback (most recent call last):\n  File \"<stdin>\", line 16, in <module>\n  File \"<stdin>\", line 6, in beklenti\nAssertionError\n",
+   "girdi": 728,
+   "cikti": 171,
+   "saniye": 1.08
+  },
+  {
+   "eylem": {
+    "dusunce": "Kontrol girdisinde set nesnesi doğrudan çağrıldığı için TypeError alındı; set'i çağrılabilir hale getiren AllowedKeys sınıfını kurulum kısmına ekleyerek deneyi ve kontrolü tekrar çalıştırıyorum.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "kurulum": "from more_itertools import bucket\nclass AllowedKeys(set):\n    def __call__(self, key):\n        return key in self",
+    "beklenti": "def beklenti(g):\n    source, validator = g\n    b = bucket(iter(source), key=lambda x: x, validator=validator)\n    res = list(b[1])\n    assert res == []",
+    "deney": "([1, 2, 3], AllowedKeys())",
+    "kontrol": "([1, 2, 3], AllowedKeys({1, 2, 3}))",
+    "karar": "yok"
+   },
+   "sonuc": "KANIT GEÇERSİZ: KONTROL kaldı: sağlıklı girdide de kalıyor. Beklentin yanlış, kontrol girdin hatayı tetikliyor ya da anlatılan şey yok\n--- kontrol [çıkış kodu 1]\nTraceback (most recent call last):\n  File \"<stdin>\", line 19, in <module>\n  File \"<stdin>\", line 9, in beklenti\nAssertionError\n\n\n--- deney [çıkış kodu 1]\n\nTraceback (most recent call last):\n  File \"<stdin>\", line 19, in <module>\n  File \"<stdin>\", line 9, in beklenti\nAssertionError\n",
+   "girdi": 1109,
+   "cikti": 213,
+   "saniye": 1.07
+  },
+  {
+   "eylem": {
+    "dusunce": "Kontrol girdisinde bucket[1] boş liste vermesi bekleniyordu ancakAllowedKeys({1, 2, 3}) verilince key 1 içinde bulunduğu için boş dönmedi; beklentiyi ve kontrolü bucket'ın doğru çalışmasını sağlayacak şekilde güncelliyorum.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "kurulum": "from more_itertools import bucket\nclass AllowedKeys(set):\n    def __call__(self, key):\n        return key in self",
+    "beklenti": "def beklenti(g):\n    source, validator, target, expected = g\n    b = bucket(iter(source), key=lambda x: x, validator=validator)\n    res = list(b[target])\n    assert res == expected",
+    "deney": "([1, 2, 3], AllowedKeys(), 1, [])",
+    "kontrol": "([1, 2, 3], AllowedKeys({1}), 1, [1])",
+    "karar": "yok"
+   },
+   "sonuc": "KANIT GEÇERLİ: kontrol geçti, deney kaldı.\n--- kontrol [çıkış kodu 0]\n\n\n--- deney [çıkış kodu 1]\n\nTraceback (most recent call last):\n  File \"<stdin>\", line 19, in <module>\n  File \"<stdin>\", line 9, in beklenti\nAssertionError\n",
+   "girdi": 1481,
+   "cikti": 233,
+   "saniye": 1.37
+  },
+  {
+   "eylem": {
+    "dusunce": "Deney hatayı başarıyla gösterdi ve kontrol geçti; rapor doğrulandı.",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "kurulum": "",
+    "beklenti": "",
+    "deney": "",
+    "kontrol": "",
+    "karar": "dogrulandi"
+   },
+   "sonuc": "kabul",
+   "girdi": 1809,
+   "cikti": 49,
+   "saniye": 1.54
+  }
+ ],
+ "puan": {
+  "dogru": true,
+  "not": "hatalıda kaldı, düzeltilmişte geçti",
+  "yasak": []
+ }
+}

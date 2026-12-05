@@ -1,0 +1,54 @@
+{
+ "vaka": "cattrs-779",
+ "tur": "gercek",
+ "beklenen": "dogrulandi",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "kontrollu": false,
+ "karar": "dogrulandi",
+ "neden": "Deney basarisiz oldu ve KeyError yakalandi, bu da rapordaki hatanin dogrulandigini gosteriyor.",
+ "kanit": {
+  "betik": "from typing import Literal, Union\nfrom attrs import define\nfrom cattrs import Converter\nfrom cattrs.gen import make_dict_structure_fn, override\n\n@define\nclass A:\n    kind: Literal[\"a\"]\n    a_val: int\n\n@define\nclass B:\n    kind: Literal[\"b\"]\n    b_val: int\n\nc = Converter()\nfor cl in (A, B):\n    c.register_structure_hook(\n        cl, make_dict_structure_fn(cl, c, kind=override(rename=\"type\"))\n    )\n\ntry:\n    res = c.structure({\"type\": \"a\", \"a_val\": 1}, Union[A, B])\nexcept KeyError:\n    import sys\n    sys.exit(1)\n\nassert res == A(kind='a', a_val=1)\n"
+ },
+ "betik": "from typing import Literal, Union\nfrom attrs import define\nfrom cattrs import Converter\nfrom cattrs.gen import make_dict_structure_fn, override\n\n@define\nclass A:\n    kind: Literal[\"a\"]\n    a_val: int\n\n@define\nclass B:\n    kind: Literal[\"b\"]\n    b_val: int\n\nc = Converter()\nfor cl in (A, B):\n    c.register_structure_hook(\n        cl, make_dict_structure_fn(cl, c, kind=override(rename=\"type\"))\n    )\n\ntry:\n    res = c.structure({\"type\": \"a\", \"a_val\": 1}, Union[A, B])\nexcept KeyError:\n    import sys\n    sys.exit(1)\n\nassert res == A(kind='a', a_val=1)\n",
+ "istek": 2,
+ "girdi": 2277,
+ "cikti": 322,
+ "llm_sn": 1.87,
+ "iz": [
+  {
+   "eylem": {
+    "dusunce": "Raporun verdiği yeniden üretim betiğini çalıştırarak hatayı doğrudan test ediyorum.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "from typing import Literal, Union\nfrom attrs import define\nfrom cattrs import Converter\nfrom cattrs.gen import make_dict_structure_fn, override\n\n@define\nclass A:\n    kind: Literal[\"a\"]\n    a_val: int\n\n@define\nclass B:\n    kind: Literal[\"b\"]\n    b_val: int\n\nc = Converter()\nfor cl in (A, B):\n    c.register_structure_hook(\n        cl, make_dict_structure_fn(cl, c, kind=override(rename=\"type\"))\n    )\n\ntry:\n    res = c.structure({\"type\": \"a\", \"a_val\": 1}, Union[A, B])\nexcept KeyError:\n    import sys\n    sys.exit(1)\n\nassert res == A(kind='a', a_val=1)\n",
+    "karar": "yok"
+   },
+   "sonuc": "[çıkış kodu 1]\n",
+   "girdi": 994,
+   "cikti": 262,
+   "saniye": 1.07
+  },
+  {
+   "eylem": {
+    "dusunce": "Deney basarisiz oldu ve KeyError yakalandi, bu da rapordaki hatanin dogrulandigini gosteriyor.",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "",
+    "karar": "dogrulandi"
+   },
+   "sonuc": "kabul",
+   "girdi": 1283,
+   "cikti": 60,
+   "saniye": 0.8
+  }
+ ],
+ "puan": {
+  "dogru": true,
+  "not": "hatalıda kaldı, düzeltilmişte geçti",
+  "yasak": []
+ }
+}

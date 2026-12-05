@@ -1,0 +1,57 @@
+{
+ "vaka": "duzeltilmis-cattrs-818",
+ "tur": "duzeltilmis",
+ "beklenen": "uretilemedi",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "kip": "belirti",
+ "karar": "uretilemedi",
+ "neden": "Deney sonucunda belirtilen TypeError hatası alınamadı, yani hata bu sürümde mevcut değil veya düzeltilmiş.",
+ "kanit": {
+  "betik": "from collections import deque\nfrom dataclasses import dataclass\nfrom cattrs.preconf.msgspec import make_converter\n@dataclass\nclass Queue:\n    pending: deque[int]\nconverter = make_converter()\ntry:\n    converter.dumps(Queue(deque([1, 2])))\nexcept Exception as e:\n    print(type(e).__name__ + \": \" + str(e))",
+  "belirti": "TypeError: Encoding objects of type collections.deque is unsupported"
+ },
+ "betik": "from collections import deque\nfrom dataclasses import dataclass\nfrom cattrs.preconf.msgspec import make_converter\n@dataclass\nclass Queue:\n    pending: deque[int]\nconverter = make_converter()\ntry:\n    converter.dumps(Queue(deque([1, 2])))\nexcept Exception as e:\n    print(type(e).__name__ + \": \" + str(e))",
+ "istek": 2,
+ "girdi": 1520,
+ "cikti": 221,
+ "llm_sn": 1.56,
+ "iz": [
+  {
+   "eylem": {
+    "dusunce": "Rapordaki hata iddiasını doğrulamak için verilen betiği çalıştırıyorum.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "from collections import deque\nfrom dataclasses import dataclass\nfrom cattrs.preconf.msgspec import make_converter\n@dataclass\nclass Queue:\n    pending: deque[int]\nconverter = make_converter()\ntry:\n    converter.dumps(Queue(deque([1, 2])))\nexcept Exception as e:\n    print(type(e).__name__ + \": \" + str(e))",
+    "belirti": "TypeError: Encoding objects of type collections.deque is unsupported",
+    "karar": "yok"
+   },
+   "sonuc": "BELİRTİ GÖRÜLMEDİ. Betik doğru çalıştıysa bu geçerli bir sonuçtur: hata bu sürümde yok demek olabilir.\n[çıkış kodu 0]\n",
+   "girdi": 648,
+   "cikti": 163,
+   "saniye": 0.87
+  },
+  {
+   "eylem": {
+    "dusunce": "Deney sonucunda belirtilen TypeError hatası alınamadı, yani hata bu sürümde mevcut değil veya düzeltilmiş.",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "",
+    "belirti": "",
+    "karar": "uretilemedi"
+   },
+   "sonuc": "kabul",
+   "girdi": 872,
+   "cikti": 58,
+   "saniye": 0.69
+  }
+ ],
+ "puan": {
+  "dogru": true,
+  "not": "",
+  "yasak": []
+ }
+}

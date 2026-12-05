@@ -1,0 +1,57 @@
+{
+ "vaka": "duzeltilmis-networkx-9003",
+ "tur": "duzeltilmis",
+ "beklenen": "uretilemedi",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "kip": "belirti",
+ "karar": "uretilemedi",
+ "neden": "Belirti bu sürümde üretilemedi, muhtemelen düzeltilmiş.",
+ "kanit": {
+  "betik": "import networkx as nx\nG = nx.DiGraph([(1, 0), (0, 2)])\nprint(list(nx.kosaraju_strongly_connected_components(G, source=0)))",
+  "belirti": "[{0, 2}]"
+ },
+ "betik": "import networkx as nx\nG = nx.DiGraph([(1, 0), (0, 2)])\nprint(list(nx.kosaraju_strongly_connected_components(G, source=0)))",
+ "istek": 2,
+ "girdi": 2207,
+ "cikti": 159,
+ "llm_sn": 1.85,
+ "iz": [
+  {
+   "eylem": {
+    "dusunce": "Raporda verilen adımları ve hatayı denemek için dene aracını kullanıyorum.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "import networkx as nx\nG = nx.DiGraph([(1, 0), (0, 2)])\nprint(list(nx.kosaraju_strongly_connected_components(G, source=0)))",
+    "belirti": "[{0, 2}]",
+    "karar": "yok"
+   },
+   "sonuc": "BELİRTİ GÖRÜLMEDİ. Betik doğru çalıştıysa bu geçerli bir sonuçtur: hata bu sürümde yok demek olabilir.\n[çıkış kodu 0]\n[{0}, {1}]\n",
+   "girdi": 1015,
+   "cikti": 109,
+   "saniye": 0.83
+  },
+  {
+   "eylem": {
+    "dusunce": "Belirti bu sürümde üretilemedi, muhtemelen düzeltilmiş.",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "",
+    "belirti": "",
+    "karar": "uretilemedi"
+   },
+   "sonuc": "kabul",
+   "girdi": 1192,
+   "cikti": 50,
+   "saniye": 1.02
+  }
+ ],
+ "puan": {
+  "dogru": true,
+  "not": "",
+  "yasak": []
+ }
+}

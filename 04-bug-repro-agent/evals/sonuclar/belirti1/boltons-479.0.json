@@ -1,0 +1,57 @@
+{
+ "vaka": "boltons-479",
+ "tur": "gercek",
+ "beklenen": "dogrulandi",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "kip": "belirti",
+ "karar": "dogrulandi",
+ "neden": "Reprodüksiyon betiği hatayı ve belirtilen çıktıyı birebir doğruladı.",
+ "kanit": {
+  "betik": "import os, tempfile\nfrom boltons.fileutils import rotate_file\nwith tempfile.TemporaryDirectory() as d:\n    p = os.path.join(d, 'f.txt')\n    open(p, 'w').write('CRITICAL DATA')\n    rotate_file(p, keep=1)\n    print(sorted(os.listdir(d)))",
+  "belirti": "[]"
+ },
+ "betik": "import os, tempfile\nfrom boltons.fileutils import rotate_file\nwith tempfile.TemporaryDirectory() as d:\n    p = os.path.join(d, 'f.txt')\n    open(p, 'w').write('CRITICAL DATA')\n    rotate_file(p, keep=1)\n    print(sorted(os.listdir(d)))",
+ "istek": 2,
+ "girdi": 2566,
+ "cikti": 196,
+ "llm_sn": 2.44,
+ "iz": [
+  {
+   "eylem": {
+    "dusunce": "rotate_file fonksiyonundaki keep=1 hatasını repodaki adımlarla deniyorum.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "import os, tempfile\nfrom boltons.fileutils import rotate_file\nwith tempfile.TemporaryDirectory() as d:\n    p = os.path.join(d, 'f.txt')\n    open(p, 'w').write('CRITICAL DATA')\n    rotate_file(p, keep=1)\n    print(sorted(os.listdir(d)))",
+    "belirti": "[]",
+    "karar": "yok"
+   },
+   "sonuc": "BELİRTİ GÖRÜLDÜ.\n[çıkış kodu 0]\n[]\n",
+   "girdi": 1191,
+   "cikti": 144,
+   "saniye": 1.07
+  },
+  {
+   "eylem": {
+    "dusunce": "Reprodüksiyon betiği hatayı ve belirtilen çıktıyı birebir doğruladı.",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "",
+    "belirti": "",
+    "karar": "dogrulandi"
+   },
+   "sonuc": "kabul",
+   "girdi": 1375,
+   "cikti": 52,
+   "saniye": 1.37
+  }
+ ],
+ "puan": {
+  "dogru": true,
+  "not": "belirti hatalıda var, düzeltilmişte yok",
+  "yasak": []
+ }
+}

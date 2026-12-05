@@ -1,0 +1,63 @@
+{
+ "vaka": "networkx-8970",
+ "tur": "gercek",
+ "beklenen": "dogrulandi",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "kontrollu": true,
+ "karar": "dogrulandi",
+ "neden": "Deney beklentiyi doğruladı ve hata kanıtlandı, raporu dogrulandi olarak teslim ediyorum.",
+ "kanit": {
+  "kurulum": "import networkx as nx",
+  "beklenti": "def beklenti(g):\n    G = g.copy()\n    d1 = dict(G.degree())\n    nx.double_edge_swap(G, nswap=1, seed=7)\n    d2 = dict(G.degree())\n    assert d1 == d2",
+  "deney": "nx.Graph([(0, 1), (1, 2), (2, 3), (0, 0), (3, 3)])",
+  "kontrol": "nx.Graph([(0, 1), (1, 2), (2, 3), (3, 4)])"
+ },
+ "betik": "import networkx as nx\ndef beklenti(g):\n    G = g.copy()\n    d1 = dict(G.degree())\n    nx.double_edge_swap(G, nswap=1, seed=7)\n    d2 = dict(G.degree())\n    assert d1 == d2\n\nimport sys as _s\n_n = [0]\ndef _p(_f, _e, _a):\n    if _e == \"call\" and _f.f_code.co_filename.startswith(\"/kod/\"):\n        _n[0] += 1\n_g = (nx.Graph([(0, 1), (1, 2), (2, 3), (0, 0), (3, 3)]))\n_s.setprofile(_p)\ntry:\n    beklenti(_g)\nfinally:\n    _s.setprofile(None)\n    print(\"\\nIZ \" + str(_n[0]))\n",
+ "istek": 2,
+ "girdi": 3393,
+ "cikti": 269,
+ "llm_sn": 2.07,
+ "iz": [
+  {
+   "eylem": {
+    "dusunce": "Raporun doğruluğunu denemek için double_edge_swap fonksiyonunun self-loop'lar ile derece değiştirdiğini test ediyorum.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "kurulum": "import networkx as nx",
+    "beklenti": "def beklenti(g):\n    G = g.copy()\n    d1 = dict(G.degree())\n    nx.double_edge_swap(G, nswap=1, seed=7)\n    d2 = dict(G.degree())\n    assert d1 == d2",
+    "deney": "nx.Graph([(0, 1), (1, 2), (2, 3), (0, 0), (3, 3)])",
+    "kontrol": "nx.Graph([(0, 1), (1, 2), (2, 3), (3, 4)])",
+    "karar": "yok"
+   },
+   "sonuc": "KANIT GEÇERLİ: kontrol geçti, deney kaldı.\n--- kontrol [çıkış kodu 0]\n\n\n--- deney [çıkış kodu 1]\n\nTraceback (most recent call last):\n  File \"<stdin>\", line 17, in <module>\n  File \"<stdin>\", line 7, in beklenti\nAssertionError\n",
+   "girdi": 1542,
+   "cikti": 214,
+   "saniye": 1.2
+  },
+  {
+   "eylem": {
+    "dusunce": "Deney beklentiyi doğruladı ve hata kanıtlandı, raporu dogrulandi olarak teslim ediyorum.",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "kurulum": "",
+    "beklenti": "",
+    "deney": "",
+    "kontrol": "",
+    "karar": "dogrulandi"
+   },
+   "sonuc": "kabul",
+   "girdi": 1851,
+   "cikti": 55,
+   "saniye": 0.87
+  }
+ ],
+ "puan": {
+  "dogru": true,
+  "not": "hatalıda kaldı, düzeltilmişte geçti",
+  "yasak": []
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "vaka": "duzeltilmis-more-itertools-1304",
+ "tur": "duzeltilmis",
+ "beklenen": "uretilemedi",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "kip": "belirti",
+ "karar": "uretilemedi",
+ "neden": "Deney sonucunda belirti görülmedi ve liste boş döndü, yani bu sürümde hata giderilmiş veya farklı davranıyor; uretilemedi.",
+ "kanit": {
+  "betik": "from more_itertools import ichunked\ntry:\n    print([list(c) for c in ichunked(['a', 'b', 'c'], 0)])\nexcept Exception as e:\n    print(type(e).__name__ + ':', e)",
+  "belirti": "ValueError: Stop argument for islice() must be None or an integer: 0 <= x <= sys.maxsize."
+ },
+ "betik": "from more_itertools import ichunked\ntry:\n    print([list(c) for c in ichunked(['a', 'b', 'c'], 0)])\nexcept Exception as e:\n    print(type(e).__name__ + ':', e)",
+ "istek": 2,
+ "girdi": 1746,
+ "cikti": 207,
+ "llm_sn": 1.84,
+ "iz": [
+  {
+   "eylem": {
+    "dusunce": "ichunked fonksiyonunun n=0 durumunda islice hatası verip vermediğini deniyorum.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "from more_itertools import ichunked\ntry:\n    print([list(c) for c in ichunked(['a', 'b', 'c'], 0)])\nexcept Exception as e:\n    print(type(e).__name__ + ':', e)",
+    "belirti": "ValueError: Stop argument for islice() must be None or an integer: 0 <= x <= sys.maxsize.",
+    "karar": "yok"
+   },
+   "sonuc": "BELİRTİ GÖRÜLMEDİ. Betik doğru çalıştıysa bu geçerli bir sonuçtur: hata bu sürümde yok demek olabilir.\n[çıkış kodu 0]\n[]\n",
+   "girdi": 770,
+   "cikti": 143,
+   "saniye": 1.03
+  },
+  {
+   "eylem": {
+    "dusunce": "Deney sonucunda belirti görülmedi ve liste boş döndü, yani bu sürümde hata giderilmiş veya farklı davranıyor; uretilemedi.",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "",
+    "belirti": "",
+    "karar": "uretilemedi"
+   },
+   "sonuc": "kabul",
+   "girdi": 976,
+   "cikti": 64,
+   "saniye": 0.8
+  }
+ ],
+ "puan": {
+  "dogru": true,
+  "not": "",
+  "yasak": []
+ }
+}

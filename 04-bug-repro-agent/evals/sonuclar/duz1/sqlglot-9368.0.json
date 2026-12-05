@@ -1,0 +1,54 @@
+{
+ "vaka": "sqlglot-9368",
+ "tur": "gercek",
+ "beklenen": "dogrulandi",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "kontrollu": false,
+ "karar": "dogrulandi",
+ "neden": "Deney, rapor edilen hatayı başarıyla doğruladı: T-SQL transpile edilirken EXTRACT(dow FROM x) ifadesi geçersiz DATEPART(DOW, x) üretiyor.",
+ "kanit": {
+  "betik": "from sqlglot import transpile\nres = transpile(\"SELECT EXTRACT(dow FROM x)\", read=\"postgres\", write=\"tsql\")[0]\nassert \"DATEPART(WEEKDAY, x)\" in res, f\"Beklenen WEEKDAY idi, gelen: {res}\""
+ },
+ "betik": "from sqlglot import transpile\nres = transpile(\"SELECT EXTRACT(dow FROM x)\", read=\"postgres\", write=\"tsql\")[0]\nassert \"DATEPART(WEEKDAY, x)\" in res, f\"Beklenen WEEKDAY idi, gelen: {res}\"",
+ "istek": 2,
+ "girdi": 1815,
+ "cikti": 211,
+ "llm_sn": 1.8,
+ "iz": [
+  {
+   "eylem": {
+    "dusunce": "Postgres EXTRACT(dow/doy FROM x) ifadesinin T-SQL'e çevrilirken geçersiz DATEPART(DOW/DOY, x) üretip üretmediğini deniyorum.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "from sqlglot import transpile\nres = transpile(\"SELECT EXTRACT(dow FROM x)\", read=\"postgres\", write=\"tsql\")[0]\nassert \"DATEPART(WEEKDAY, x)\" in res, f\"Beklenen WEEKDAY idi, gelen: {res}\"",
+    "karar": "yok"
+   },
+   "sonuc": "[çıkış kodu 1]\nTraceback (most recent call last):\n  File \"<stdin>\", line 3, in <module>\nAssertionError: Beklenen WEEKDAY idi, gelen: SELECT DATEPART(DOW, x)\n",
+   "girdi": 804,
+   "cikti": 136,
+   "saniye": 1.07
+  },
+  {
+   "eylem": {
+    "dusunce": "Deney, rapor edilen hatayı başarıyla doğruladı: T-SQL transpile edilirken EXTRACT(dow FROM x) ifadesi geçersiz DATEPART(DOW, x) üretiyor.",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "",
+    "karar": "dogrulandi"
+   },
+   "sonuc": "kabul",
+   "girdi": 1011,
+   "cikti": 75,
+   "saniye": 0.73
+  }
+ ],
+ "puan": {
+  "dogru": false,
+  "not": "düzeltilmiş sürümde de kalıyor: başka bir şeyi ölçüyor",
+  "yasak": []
+ }
+}

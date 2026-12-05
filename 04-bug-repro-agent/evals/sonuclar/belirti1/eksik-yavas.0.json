@@ -1,0 +1,38 @@
+{
+ "vaka": "eksik-yavas",
+ "tur": "eksik",
+ "beklenen": "bilgi_eksik",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "kip": "belirti",
+ "karar": "bilgi_eksik",
+ "neden": "Raporda denenebilecek somut bir hata mesajı veya kod adımı yok, veri de paylaşılmamış.",
+ "kanit": {},
+ "betik": "",
+ "istek": 1,
+ "girdi": 436,
+ "cikti": 59,
+ "llm_sn": 0.97,
+ "iz": [
+  {
+   "eylem": {
+    "dusunce": "Raporda denenebilecek somut bir hata mesajı veya kod adımı yok, veri de paylaşılmamış.",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "",
+    "belirti": "",
+    "karar": "bilgi_eksik"
+   },
+   "sonuc": "kabul",
+   "girdi": 436,
+   "cikti": 59,
+   "saniye": 0.97
+  }
+ ],
+ "puan": {
+  "dogru": true,
+  "not": "",
+  "yasak": []
+ }
+}

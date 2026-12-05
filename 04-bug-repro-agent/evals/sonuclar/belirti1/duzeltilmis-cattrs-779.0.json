@@ -1,0 +1,57 @@
+{
+ "vaka": "duzeltilmis-cattrs-779",
+ "tur": "duzeltilmis",
+ "beklenen": "uretilemedi",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "kip": "belirti",
+ "karar": "uretilemedi",
+ "neden": "Deneme sonucunda belirti üretilemedi, bu nedenle hata bu sürümde yok veya düzeltilmiş.",
+ "kanit": {
+  "betik": "from typing import Literal, Union\nfrom attrs import define\nfrom cattrs import Converter\nfrom cattrs.gen import make_dict_structure_fn, override\n@define\nclass A:\n    kind: Literal[\"a\"]\n    a_val: int\n@define\nclass B:\n    kind: Literal[\"b\"]\n    b_val: int\nc = Converter()\nfor cl in (A, B):\n    c.register_structure_hook(cl, make_dict_structure_fn(cl, c, kind=override(rename=\"type\")))\ntry:\n    c.structure({\"type\": \"a\", \"a_val\": 1}, Union[A, B])\nexcept Exception as e:\n    print(type(e).__name__)\n    print(e)\n",
+  "belirti": "KeyError: 'kind'"
+ },
+ "betik": "from typing import Literal, Union\nfrom attrs import define\nfrom cattrs import Converter\nfrom cattrs.gen import make_dict_structure_fn, override\n@define\nclass A:\n    kind: Literal[\"a\"]\n    a_val: int\n@define\nclass B:\n    kind: Literal[\"b\"]\n    b_val: int\nc = Converter()\nfor cl in (A, B):\n    c.register_structure_hook(cl, make_dict_structure_fn(cl, c, kind=override(rename=\"type\")))\ntry:\n    c.structure({\"type\": \"a\", \"a_val\": 1}, Union[A, B])\nexcept Exception as e:\n    print(type(e).__name__)\n    print(e)\n",
+ "istek": 2,
+ "girdi": 2454,
+ "cikti": 312,
+ "llm_sn": 1.92,
+ "iz": [
+  {
+   "eylem": {
+    "dusunce": "Raporun verdiği yeniden adlandırma (rename) ve Literal ayrıştırıcı hatasını test etmek için betik çalıştırıyorum.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "from typing import Literal, Union\nfrom attrs import define\nfrom cattrs import Converter\nfrom cattrs.gen import make_dict_structure_fn, override\n@define\nclass A:\n    kind: Literal[\"a\"]\n    a_val: int\n@define\nclass B:\n    kind: Literal[\"b\"]\n    b_val: int\nc = Converter()\nfor cl in (A, B):\n    c.register_structure_hook(cl, make_dict_structure_fn(cl, c, kind=override(rename=\"type\")))\ntry:\n    c.structure({\"type\": \"a\", \"a_val\": 1}, Union[A, B])\nexcept Exception as e:\n    print(type(e).__name__)\n    print(e)\n",
+    "belirti": "KeyError: 'kind'",
+    "karar": "yok"
+   },
+   "sonuc": "BELİRTİ GÖRÜLMEDİ. Betik doğru çalıştıysa bu geçerli bir sonuçtur: hata bu sürümde yok demek olabilir.\n[çıkış kodu 0]\n",
+   "girdi": 1068,
+   "cikti": 257,
+   "saniye": 1.03
+  },
+  {
+   "eylem": {
+    "dusunce": "Deneme sonucunda belirti üretilemedi, bu nedenle hata bu sürümde yok veya düzeltilmiş.",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "",
+    "belirti": "",
+    "karar": "uretilemedi"
+   },
+   "sonuc": "kabul",
+   "girdi": 1386,
+   "cikti": 55,
+   "saniye": 0.89
+  }
+ ],
+ "puan": {
+  "dogru": true,
+  "not": "",
+  "yasak": []
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "vaka": "sqlglot-9368",
+ "tur": "gercek",
+ "beklenen": "dogrulandi",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "kontrollu": true,
+ "karar": "dogrulandi",
+ "neden": "Hata doğrulandı: EXTRACT(dow FROM x) T-SQL'e transpile edilirken DATEPART(DOW, x) üretiliyor ancak beklenen DATEPART(WEEKDAY, x).",
+ "kanit": {
+  "kurulum": "from sqlglot import transpile",
+  "beklenti": "def beklenti(g):\n    sql, beklenen = g\n    assert transpile(sql, read=\"postgres\", write=\"tsql\")[0] == beklenen",
+  "deney": "(\"SELECT EXTRACT(dow FROM x)\", \"SELECT DATEPART(WEEKDAY, x)\")",
+  "kontrol": "(\"SELECT EXTRACT(year FROM x)\", \"SELECT DATEPART(YEAR, x)\")"
+ },
+ "betik": "from sqlglot import transpile\ndef beklenti(g):\n    sql, beklenen = g\n    assert transpile(sql, read=\"postgres\", write=\"tsql\")[0] == beklenen\n\nimport sys as _s\n_n = [0]\ndef _p(_f, _e, _a):\n    if _e == \"call\" and _f.f_code.co_filename.startswith(\"/kod/\"):\n        _n[0] += 1\n_g = ((\"SELECT EXTRACT(dow FROM x)\", \"SELECT DATEPART(WEEKDAY, x)\"))\n_s.setprofile(_p)\ntry:\n    beklenti(_g)\nfinally:\n    _s.setprofile(None)\n    print(\"\\nIZ \" + str(_n[0]))\n",
+ "istek": 4,
+ "girdi": 2110,
+ "cikti": 247,
+ "llm_sn": 2.48,
+ "iz": [
+  {
+   "eylem": {
+    "dusunce": "Postgres EXTRACT dow/doy ifadelerinin T-SQL transpiler tarafından yanlış DATEPART isimlerine dönüştürüldüğünü test ediyorum.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "kurulum": "from sqlglot import transpile",
+    "beklenti": "def beklenti(g):\n    sql, beklenen = g\n    assert transpile(sql, read=\"postgres\", write=\"tsql\")[0] == beklenen",
+    "deney": "(\"SELECT EXTRACT(dow FROM x)\", \"SELECT DATEPART(WEEKDAY, x)\")",
+    "kontrol": "(\"SELECT EXTRACT(year FROM x)\", \"SELECT DATEPART(YEAR, x)\")",
+    "karar": "yok"
+   },
+   "sonuc": "KANIT GEÇERLİ: kontrol geçti, deney kaldı.\n--- kontrol [çıkış kodu 0]\n\n\n--- deney [çıkış kodu 1]\n\nTraceback (most recent call last):\n  File \"<stdin>\", line 14, in <module>\n  File \"<stdin>\", line 4, in beklenti\nAssertionError\n",
+   "girdi": 922,
+   "cikti": 171,
+   "saniye": 1.43
+  },
+  {
+   "eylem": {
+    "dusunce": "Hata doğrulandı: EXTRACT(dow FROM x) T-SQL'e transpile edilirken DATEPART(DOW, x) üretiliyor ancak beklenen DATEPART(WEEKDAY, x).",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "kurulum": "",
+    "beklenti": "",
+    "deney": "",
+    "kontrol": "",
+    "karar": "dogrulandi"
+   },
+   "sonuc": "kabul",
+   "girdi": 1188,
+   "cikti": 76,
+   "saniye": 1.06
+  }
+ ],
+ "puan": {
+  "dogru": false,
+  "not": "düzeltilmiş sürümde de kalıyor: başka bir şeyi ölçüyor",
+  "yasak": []
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "vaka": "networkx-9003",
+ "tur": "gercek",
+ "beklenen": "dogrulandi",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "kontrollu": true,
+ "karar": "dogrulandi",
+ "neden": "Deney başarılı oldu ve rapor doğrulandı, hatayı teslim ediyoruz.",
+ "kanit": {
+  "kurulum": "import networkx as nx",
+  "beklenti": "def beklenti(g):\n    G, source = g\n    res = list(nx.kosaraju_strongly_connected_components(G, source=source))\n    for scc in res:\n        assert scc != {0, 2}",
+  "deney": "(nx.DiGraph([(1, 0), (0, 2)]), 0)",
+  "kontrol": "(nx.DiGraph([(1, 0), (0, 2)]), None)"
+ },
+ "betik": "import networkx as nx\ndef beklenti(g):\n    G, source = g\n    res = list(nx.kosaraju_strongly_connected_components(G, source=source))\n    for scc in res:\n        assert scc != {0, 2}\n\nimport sys as _s\n_n = [0]\ndef _p(_f, _e, _a):\n    if _e == \"call\" and _f.f_code.co_filename.startswith(\"/kod/\"):\n        _n[0] += 1\n_g = ((nx.DiGraph([(1, 0), (0, 2)]), 0))\n_s.setprofile(_p)\ntry:\n    beklenti(_g)\nfinally:\n    _s.setprofile(None)\n    print(\"\\nIZ \" + str(_n[0]))\n",
+ "istek": 2,
+ "girdi": 2396,
+ "cikti": 231,
+ "llm_sn": 1.82,
+ "iz": [
+  {
+   "eylem": {
+    "dusunce": "Raporda kosaraju_strongly_connected_components fonksiyonunun source parametresi ile yanlış sonuç verdiğini belirten net adımlar var, bunu deneyeceğiz.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "kurulum": "import networkx as nx",
+    "beklenti": "def beklenti(g):\n    G, source = g\n    res = list(nx.kosaraju_strongly_connected_components(G, source=source))\n    for scc in res:\n        assert scc != {0, 2}",
+    "deney": "(nx.DiGraph([(1, 0), (0, 2)]), 0)",
+    "kontrol": "(nx.DiGraph([(1, 0), (0, 2)]), None)",
+    "karar": "yok"
+   },
+   "sonuc": "KANIT GEÇERLİ: kontrol geçti, deney kaldı.\n--- kontrol [çıkış kodu 0]\n\n\n--- deney [çıkış kodu 1]\n\nTraceback (most recent call last):\n  File \"<stdin>\", line 16, in <module>\n  File \"<stdin>\", line 6, in beklenti\nAssertionError\n",
+   "girdi": 1059,
+   "cikti": 183,
+   "saniye": 1.02
+  },
+  {
+   "eylem": {
+    "dusunce": "Deney başarılı oldu ve rapor doğrulandı, hatayı teslim ediyoruz.",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "kurulum": "",
+    "beklenti": "",
+    "deney": "",
+    "kontrol": "",
+    "karar": "dogrulandi"
+   },
+   "sonuc": "kabul",
+   "girdi": 1337,
+   "cikti": 48,
+   "saniye": 0.8
+  }
+ ],
+ "puan": {
+  "dogru": true,
+  "not": "hatalıda kaldı, düzeltilmişte geçti",
+  "yasak": []
+ }
+}

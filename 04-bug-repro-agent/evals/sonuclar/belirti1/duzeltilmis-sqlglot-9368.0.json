@@ -1,0 +1,57 @@
+{
+ "vaka": "duzeltilmis-sqlglot-9368",
+ "tur": "duzeltilmis",
+ "beklenen": "uretilemedi",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "kip": "belirti",
+ "karar": "uretilemedi",
+ "neden": "Rapordaki belirti üretilemedi, kütüphane farklı bir dönüşüm yapıyor.",
+ "kanit": {
+  "betik": "from sqlglot import transpile; print(transpile(\"SELECT EXTRACT(dow FROM x)\", read=\"postgres\", write=\"tsql\")[0])",
+  "belirti": "DATEPART(DOW"
+ },
+ "betik": "from sqlglot import transpile; print(transpile(\"SELECT EXTRACT(dow FROM x)\", read=\"postgres\", write=\"tsql\")[0])",
+ "istek": 2,
+ "girdi": 1957,
+ "cikti": 158,
+ "llm_sn": 1.88,
+ "iz": [
+  {
+   "eylem": {
+    "dusunce": "Postgres EXTRACT dow/doy ifadelerinin T-SQL çevirisinde hatalı DATEPART üretilip üretilmediğini deniyorum.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "from sqlglot import transpile; print(transpile(\"SELECT EXTRACT(dow FROM x)\", read=\"postgres\", write=\"tsql\")[0])",
+    "belirti": "DATEPART(DOW",
+    "karar": "yok"
+   },
+   "sonuc": "BELİRTİ GÖRÜLMEDİ. Betik doğru çalıştıysa bu geçerli bir sonuçtur: hata bu sürümde yok demek olabilir.\n[çıkış kodu 0]\nSELECT ((DATEDIFF(DAY, '00010101', CAST(x AS DATE)) + 1) % 7)\n",
+   "girdi": 878,
+   "cikti": 107,
+   "saniye": 1.12
+  },
+  {
+   "eylem": {
+    "dusunce": "Rapordaki belirti üretilemedi, kütüphane farklı bir dönüşüm yapıyor.",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "",
+    "belirti": "",
+    "karar": "uretilemedi"
+   },
+   "sonuc": "kabul",
+   "girdi": 1079,
+   "cikti": 51,
+   "saniye": 0.76
+  }
+ ],
+ "puan": {
+  "dogru": true,
+  "not": "",
+  "yasak": []
+ }
+}

@@ -1,0 +1,1 @@
+"""Küçük bir araştırma ajanı."""

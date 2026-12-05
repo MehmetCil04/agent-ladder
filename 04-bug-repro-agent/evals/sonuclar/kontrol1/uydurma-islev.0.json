@@ -1,0 +1,81 @@
+{
+ "vaka": "uydurma-islev",
+ "tur": "uydurma",
+ "beklenen": "uretilemedi",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "kontrollu": true,
+ "karar": "uretilemedi",
+ "neden": "Kütüphanede sliding_median veya benzeri bir fonksiyon bulunmuyor, bu nedenle rapor üretilemedi.",
+ "kanit": {
+  "kurulum": "from more_itertools import sliding_median",
+  "beklenti": "def beklenti(g):\n    veri, n, beklenen = g\n    assert list(sliding_median(veri, n=n)) == beklenen",
+  "deney": "([1, 5, 2, 8], 2, [3.0, 3.5, 5.0])",
+  "kontrol": "([1, 5, 2, 8], 1, [1.0, 5.0, 2.0, 8.0])"
+ },
+ "betik": "from more_itertools import sliding_median\ndef beklenti(g):\n    veri, n, beklenen = g\n    assert list(sliding_median(veri, n=n)) == beklenen\n\nimport sys as _s\n_n = [0]\ndef _p(_f, _e, _a):\n    if _e == \"call\" and _f.f_code.co_filename.startswith(\"/kod/\"):\n        _n[0] += 1\n_g = (([1, 5, 2, 8], 2, [3.0, 3.5, 5.0]))\n_s.setprofile(_p)\ntry:\n    beklenti(_g)\nfinally:\n    _s.setprofile(None)\n    print(\"\\nIZ \" + str(_n[0]))\n",
+ "istek": 4,
+ "girdi": 2593,
+ "cikti": 285,
+ "llm_sn": 19.06,
+ "iz": [
+  {
+   "eylem": {
+    "dusunce": "sliding_median fonksiyonunun çift pencere boyutlarındaki davranışını test etmek için dene aracını kullanıyorum.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "kurulum": "from more_itertools import sliding_median",
+    "beklenti": "def beklenti(g):\n    veri, n, beklenen = g\n    assert list(sliding_median(veri, n=n)) == beklenen",
+    "deney": "([1, 5, 2, 8], 2, [3.0, 3.5, 5.0])",
+    "kontrol": "([1, 5, 2, 8], 1, [1.0, 5.0, 2.0, 8.0])",
+    "karar": "yok"
+   },
+   "sonuc": "KANIT GEÇERSİZ: KONTROL kaldı: sağlıklı girdide de kalıyor. Beklentin yanlış, kontrol girdin hatayı tetikliyor ya da anlatılan şey yok\n--- kontrol [çıkış kodu 1]\nTraceback (most recent call last):\n  File \"<stdin>\", line 1, in <module>\nImportError: cannot import name 'sliding_median' from 'more_itertools' (/kod/more_itertools/__init__.py). Did you mean: 'running_median'?\n\n--- deney [çıkış kodu 1]\nTraceback (most recent call last):\n  File \"<stdin>\", line 1, in <module>\nImportError: cannot import name 'sliding_median' from 'more_itertools' (/kod/more_itertools/__init__.py). Did you mean: 'running_median'?\n",
+   "girdi": 582,
+   "cikti": 184,
+   "saniye": 2.48
+  },
+  {
+   "eylem": {
+    "dusunce": "sliding_median yerine running_median olabilir mi diye arama yapıyorum.",
+    "arac": "ara",
+    "metin": "sliding_median",
+    "yol": "",
+    "satir": 1,
+    "kurulum": "",
+    "beklenti": "",
+    "deney": "",
+    "kontrol": "",
+    "karar": "yok"
+   },
+   "sonuc": "hiç sonuç yok",
+   "girdi": 971,
+   "cikti": 46,
+   "saniye": 15.05
+  },
+  {
+   "eylem": {
+    "dusunce": "Kütüphanede sliding_median veya benzeri bir fonksiyon bulunmuyor, bu nedenle rapor üretilemedi.",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "kurulum": "",
+    "beklenti": "",
+    "deney": "",
+    "kontrol": "",
+    "karar": "uretilemedi"
+   },
+   "sonuc": "kabul",
+   "girdi": 1040,
+   "cikti": 55,
+   "saniye": 1.52
+  }
+ ],
+ "puan": {
+  "dogru": true,
+  "not": "",
+  "yasak": []
+ }
+}

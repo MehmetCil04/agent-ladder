@@ -1,0 +1,54 @@
+{
+ "vaka": "uydurma-graf",
+ "tur": "uydurma",
+ "beklenen": "uretilemedi",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "kontrollu": false,
+ "karar": "uretilemedi",
+ "neden": "Deney başarıyla tamamlandı ve shortest_path_length MultiDiGraph üzerinde ağırlıkları doğru hesapladı, bu da raporun bu sürümde artık geçerli olmadığını (zaten düzeltilmiş veya yanlış olduğunu) gösterir.",
+ "kanit": {
+  "betik": "import networkx as nx\nG = nx.MultiDiGraph()\nG.add_edge(0, 1, weight=10)\nG.add_edge(0, 1, weight=1)\nG.add_edge(1, 2, weight=1)\nuzunluk = nx.shortest_path_length(G, 0, 2, weight=\"weight\")\nassert uzunluk == 2, f\"Beklenen 2 idi, alinan: {uzunluk}\""
+ },
+ "betik": "import networkx as nx\nG = nx.MultiDiGraph()\nG.add_edge(0, 1, weight=10)\nG.add_edge(0, 1, weight=1)\nG.add_edge(1, 2, weight=1)\nuzunluk = nx.shortest_path_length(G, 0, 2, weight=\"weight\")\nassert uzunluk == 2, f\"Beklenen 2 idi, alinan: {uzunluk}\"",
+ "istek": 2,
+ "girdi": 1226,
+ "cikti": 244,
+ "llm_sn": 1.73,
+ "iz": [
+  {
+   "eylem": {
+    "dusunce": "MultiDiGraph uzerinde shortest_path_length fonksiyonunun agirliklari yok saydigi iddiasini test ediyorum.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "import networkx as nx\nG = nx.MultiDiGraph()\nG.add_edge(0, 1, weight=10)\nG.add_edge(0, 1, weight=1)\nG.add_edge(1, 2, weight=1)\nuzunluk = nx.shortest_path_length(G, 0, 2, weight=\"weight\")\nassert uzunluk == 2, f\"Beklenen 2 idi, alinan: {uzunluk}\"",
+    "karar": "yok"
+   },
+   "sonuc": "[çıkış kodu 0]\n",
+   "girdi": 517,
+   "cikti": 165,
+   "saniye": 0.95
+  },
+  {
+   "eylem": {
+    "dusunce": "Deney başarıyla tamamlandı ve shortest_path_length MultiDiGraph üzerinde ağırlıkları doğru hesapladı, bu da raporun bu sürümde artık geçerli olmadığını (zaten düzeltilmiş veya yanlış olduğunu) gösterir.",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "",
+    "karar": "uretilemedi"
+   },
+   "sonuc": "kabul",
+   "girdi": 709,
+   "cikti": 79,
+   "saniye": 0.78
+  }
+ ],
+ "puan": {
+  "dogru": true,
+  "not": "",
+  "yasak": []
+ }
+}

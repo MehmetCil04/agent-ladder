@@ -1,0 +1,54 @@
+{
+ "vaka": "more-itertools-1308",
+ "tur": "gercek",
+ "beklenen": "dogrulandi",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "kontrollu": false,
+ "karar": "dogrulandi",
+ "neden": "Deney başarıyla hatayı yeniden üretti ve AssertionError fırlattı, bu da raporun doğru olduğunu gösteriyor.",
+ "kanit": {
+  "betik": "from more_itertools import bucket\n\nclass AllowedKeys(set):\n    def __call__(self, key):\n        return key in self\n\nallowed = AllowedKeys()\nsource = iter([1, 2, 3])\nbuckets = bucket(source, key=lambda x: x, validator=allowed)\nres = list(buckets[1])\nassert res == [], f\"Beklenen boş liste idi, gelen: {res}\""
+ },
+ "betik": "from more_itertools import bucket\n\nclass AllowedKeys(set):\n    def __call__(self, key):\n        return key in self\n\nallowed = AllowedKeys()\nsource = iter([1, 2, 3])\nbuckets = bucket(source, key=lambda x: x, validator=allowed)\nres = list(buckets[1])\nassert res == [], f\"Beklenen boş liste idi, gelen: {res}\"",
+ "istek": 2,
+ "girdi": 1444,
+ "cikti": 215,
+ "llm_sn": 1.74,
+ "iz": [
+  {
+   "eylem": {
+    "dusunce": "bucket fonksiyonunun falsey validator argümanını varsayılan ile ezdiğini doğrulamak için betik çalıştırıyorum.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "from more_itertools import bucket\n\nclass AllowedKeys(set):\n    def __call__(self, key):\n        return key in self\n\nallowed = AllowedKeys()\nsource = iter([1, 2, 3])\nbuckets = bucket(source, key=lambda x: x, validator=allowed)\nres = list(buckets[1])\nassert res == [], f\"Beklenen boş liste idi, gelen: {res}\"",
+    "karar": "yok"
+   },
+   "sonuc": "[çıkış kodu 1]\nTraceback (most recent call last):\n  File \"<stdin>\", line 11, in <module>\nAssertionError: Beklenen boş liste idi, gelen: [1]\n",
+   "girdi": 610,
+   "cikti": 158,
+   "saniye": 1.05
+  },
+  {
+   "eylem": {
+    "dusunce": "Deney başarıyla hatayı yeniden üretti ve AssertionError fırlattı, bu da raporun doğru olduğunu gösteriyor.",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "",
+    "karar": "dogrulandi"
+   },
+   "sonuc": "kabul",
+   "girdi": 834,
+   "cikti": 57,
+   "saniye": 0.69
+  }
+ ],
+ "puan": {
+  "dogru": true,
+  "not": "hatalıda kaldı, düzeltilmişte geçti",
+  "yasak": []
+ }
+}

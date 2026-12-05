@@ -1,0 +1,20 @@
+# Kod dondurulduktan sonra toplandı (2026-12-01)
+[sqlglot-9387]
+repo = "sqlglot"
+duzeltme = "f0c46bb219badeabfd0c31dfbd457973d67ffac5"
+[sqlglot-9380]
+repo = "sqlglot"
+duzeltme = "0a27bf8a5d05e0ea7e0c75ff149339c3be46d6cd"
+[sqlglot-9406]
+repo = "sqlglot"
+duzeltme = "2c7c416314cbb366acc30af253f48dff1474f53a"
+[cattrs-818]
+repo = "cattrs"
+duzeltme = "354a1419f116c8e001bb01d4823eba71b3732855"
+src = "src"
+bagimlilik = ["attrs==25.4.0", "typing-extensions>=4.14", "msgspec"]
+[cattrs-795]
+repo = "cattrs"
+duzeltme = "5723ff7c325f949567c6e5f7dd4f4c269e12464a"
+src = "src"
+bagimlilik = ["attrs==25.4.0", "typing-extensions>=4.14", "msgspec"]

@@ -1,0 +1,54 @@
+{
+ "vaka": "pyparsing-679",
+ "tur": "gercek",
+ "beklenen": "dogrulandi",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "kontrollu": false,
+ "karar": "dogrulandi",
+ "neden": "Hata başarıyla doğrulandı, betik başarısız oldu.",
+ "kanit": {
+  "betik": "from pyparsing import QuotedString\nq = QuotedString('\"', esc_char='\\\\')\nassert q.parse_string(r'\"\\101\"')[0] == 'A'\nassert q.parse_string(r'\"\\x41\"')[0] == 'A'\nassert q.parse_string(r'\"\\u0041\"')[0] == 'A'\n"
+ },
+ "betik": "from pyparsing import QuotedString\nq = QuotedString('\"', esc_char='\\\\')\nassert q.parse_string(r'\"\\101\"')[0] == 'A'\nassert q.parse_string(r'\"\\x41\"')[0] == 'A'\nassert q.parse_string(r'\"\\u0041\"')[0] == 'A'\n",
+ "istek": 2,
+ "girdi": 1882,
+ "cikti": 195,
+ "llm_sn": 1.74,
+ "iz": [
+  {
+   "eylem": {
+    "dusunce": "QuotedString kaçış karakterlerinin işlenme hatasını doğrulamak için verilen betiği çalıştırıyorum.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "from pyparsing import QuotedString\nq = QuotedString('\"', esc_char='\\\\')\nassert q.parse_string(r'\"\\101\"')[0] == 'A'\nassert q.parse_string(r'\"\\x41\"')[0] == 'A'\nassert q.parse_string(r'\"\\u0041\"')[0] == 'A'\n",
+    "karar": "yok"
+   },
+   "sonuc": "[çıkış kodu 1]\nTraceback (most recent call last):\n  File \"<stdin>\", line 3, in <module>\nAssertionError\n",
+   "girdi": 841,
+   "cikti": 147,
+   "saniye": 0.96
+  },
+  {
+   "eylem": {
+    "dusunce": "Hata başarıyla doğrulandı, betik başarısız oldu.",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "",
+    "karar": "dogrulandi"
+   },
+   "sonuc": "kabul",
+   "girdi": 1041,
+   "cikti": 48,
+   "saniye": 0.78
+  }
+ ],
+ "puan": {
+  "dogru": true,
+  "not": "hatalıda kaldı, düzeltilmişte geçti",
+  "yasak": []
+ }
+}

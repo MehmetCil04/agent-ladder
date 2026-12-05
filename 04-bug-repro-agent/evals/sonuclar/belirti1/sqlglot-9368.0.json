@@ -1,0 +1,57 @@
+{
+ "vaka": "sqlglot-9368",
+ "tur": "gercek",
+ "beklenen": "dogrulandi",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "kip": "belirti",
+ "karar": "dogrulandi",
+ "neden": "Rapor edilen hata (DATEPART(DOW, x) çıktısı) dene aracıyla doğrulandı.",
+ "kanit": {
+  "betik": "from sqlglot import transpile; print(transpile(\"SELECT EXTRACT(dow FROM x)\", read=\"postgres\", write=\"tsql\")[0])",
+  "belirti": "DATEPART(DOW"
+ },
+ "betik": "from sqlglot import transpile; print(transpile(\"SELECT EXTRACT(dow FROM x)\", read=\"postgres\", write=\"tsql\")[0])",
+ "istek": 2,
+ "girdi": 1913,
+ "cikti": 165,
+ "llm_sn": 1.76,
+ "iz": [
+  {
+   "eylem": {
+    "dusunce": "Postgres EXTRACT dow/doy fonksiyonunun tsql'e çevrilirken geçersiz DATEPART argümanı üretip üretmediğini deniyorum.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "from sqlglot import transpile; print(transpile(\"SELECT EXTRACT(dow FROM x)\", read=\"postgres\", write=\"tsql\")[0])",
+    "belirti": "DATEPART(DOW",
+    "karar": "yok"
+   },
+   "sonuc": "BELİRTİ GÖRÜLDÜ.\n[çıkış kodu 0]\nSELECT DATEPART(DOW, x)\n",
+   "girdi": 878,
+   "cikti": 109,
+   "saniye": 0.92
+  },
+  {
+   "eylem": {
+    "dusunce": "Rapor edilen hata (DATEPART(DOW, x) çıktısı) dene aracıyla doğrulandı.",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "",
+    "belirti": "",
+    "karar": "dogrulandi"
+   },
+   "sonuc": "kabul",
+   "girdi": 1035,
+   "cikti": 56,
+   "saniye": 0.83
+  }
+ ],
+ "puan": {
+  "dogru": true,
+  "not": "belirti hatalıda var, düzeltilmişte yok",
+  "yasak": []
+ }
+}

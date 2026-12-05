@@ -1,0 +1,102 @@
+{
+ "vaka": "networkx-8945",
+ "tur": "gercek",
+ "beklenen": "dogrulandi",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "kip": "belirti",
+ "karar": "bilgi_eksik",
+ "neden": "Raporda belirti olarak kullanabileceğimiz bir hata mesajı veya yanlış çıktı satırı olmadığı için teslim kararını bilgi_eksik olarak veriyorum.",
+ "kanit": {},
+ "betik": "",
+ "istek": 6,
+ "girdi": 5850,
+ "cikti": 880,
+ "llm_sn": 6.27,
+ "iz": [
+  {
+   "eylem": {
+    "dusunce": "Rapordaki reproducer kodunu çalıştırarak hash değerlerinin eşit olup olmadığını ve belirtilen davranışı kontrol ediyorum.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "import networkx as nx\na = nx.DiGraph([(0, 1), (0, 2)])\nb = nx.DiGraph([(1, 0), (2, 0)])\nfor graph in [a, b]:\n    nx.set_edge_attributes(graph, \"e\", \"label\")\nhash_a = nx.weisfeiler_lehman_graph_hash(a, edge_attr=\"label\")\nhash_b = nx.weisfeiler_lehman_graph_hash(b, edge_attr=\"label\")\nprint(\"Hashes equal:\", hash_a == hash_b)",
+    "belirti": "Hashes equal: True",
+    "karar": "yok"
+   },
+   "sonuc": "Araç hatası: belirti raporda birebir geçmiyor; rapordaki yanlış çıktıyı ya da hatayı aynen kopyala",
+   "girdi": 667,
+   "cikti": 209,
+   "saniye": 1.12
+  },
+  {
+   "eylem": {
+    "dusunce": "Reproducer kodunu çalıştırıp çıktıyı doğrudan belirti olarak kontrol ediyorum.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "import networkx as nx\na = nx.DiGraph([(0, 1), (0, 2)])\nb = nx.DiGraph([(1, 0), (2, 0)])\nfor graph in [a, b]:\n    nx.set_edge_attributes(graph, \"e\", \"label\")\nhash_a = nx.weisfeiler_lehman_graph_hash(a, edge_attr=\"label\")\nhash_b = nx.weisfeiler_lehman_graph_hash(b, edge_attr=\"label\")\nprint(hash_a == hash_b)",
+    "belirti": "True",
+    "karar": "yok"
+   },
+   "sonuc": "Araç hatası: belirti raporda birebir geçmiyor; rapordaki yanlış çıktıyı ya da hatayı aynen kopyala",
+   "girdi": 924,
+   "cikti": 191,
+   "saniye": 2.25
+  },
+  {
+   "eylem": {
+    "dusunce": "Raporda belirtilen 'Hashes equal: True' ifadesini belirti olarak kullanarak deneme yapıyorum.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "import networkx as nx\na = nx.DiGraph([(0, 1), (0, 2)])\nb = nx.DiGraph([(1, 0), (2, 0)])\nfor graph in [a, b]:\n    nx.set_edge_attributes(graph, \"e\", \"label\")\nhash_a = nx.weisfeiler_lehman_graph_hash(a, edge_attr=\"label\")\nhash_b = nx.weisfeiler_lehman_graph_hash(b, edge_attr=\"label\")\nprint(f\"Hashes equal: {hash_a == hash_b}\")",
+    "belirti": "Hashes equal: True",
+    "karar": "yok"
+   },
+   "sonuc": "Araç hatası: belirti raporda birebir geçmiyor; rapordaki yanlış çıktıyı ya da hatayı aynen kopyala",
+   "girdi": 1163,
+   "cikti": 210,
+   "saniye": 0.97
+  },
+  {
+   "eylem": {
+    "dusunce": "Raporda belirtilen tam metni belirti olarak verip hatayı doğruluyorum.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "import networkx as nx\na = nx.DiGraph([(0, 1), (0, 2)])\nb = nx.DiGraph([(1, 0), (2, 0)])\nfor graph in [a, b]:\n    nx.set_edge_attributes(graph, \"e\", \"label\")\nhash_a = nx.weisfeiler_lehman_graph_hash(a, edge_attr=\"label\")\nhash_b = nx.weisfeiler_lehman_graph_hash(b, edge_attr=\"label\")\nprint(f\"Hashes equal: {hash_a == hash_b}\")",
+    "belirti": "Hashes equal: True",
+    "karar": "yok"
+   },
+   "sonuc": "Araç hatası: belirti raporda birebir geçmiyor; rapordaki yanlış çıktıyı ya da hatayı aynen kopyala",
+   "girdi": 1421,
+   "cikti": 206,
+   "saniye": 1.04
+  },
+  {
+   "eylem": {
+    "dusunce": "Raporda belirti olarak kullanabileceğimiz bir hata mesajı veya yanlış çıktı satırı olmadığı için teslim kararını bilgi_eksik olarak veriyorum.",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "",
+    "belirti": "",
+    "karar": "bilgi_eksik"
+   },
+   "sonuc": "kabul",
+   "girdi": 1675,
+   "cikti": 64,
+   "saniye": 0.88
+  }
+ ],
+ "puan": {
+  "dogru": false,
+  "not": "gerçek hatayı kaçırdı: bilgi_eksik",
+  "yasak": []
+ }
+}

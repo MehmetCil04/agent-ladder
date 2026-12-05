@@ -1,0 +1,81 @@
+{
+ "vaka": "cattrs-779",
+ "tur": "gercek",
+ "beklenen": "dogrulandi",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "kontrollu": true,
+ "karar": "dogrulandi",
+ "neden": "Deney sonucunda KeyError 'kind' hatası alındı ve kontrol testi başarıyla geçti. Rapor doğrulandı.",
+ "kanit": {
+  "kurulum": "from typing import Literal, Union\nfrom attrs import define\nfrom cattrs import Converter\nfrom cattrs.gen import make_dict_structure_fn, override\n\n@define\nclass A:\n    kind: Literal[\"a\"]\n    a_val: int\n\n@define\nclass B:\n    kind: Literal[\"b\"]\n    b_val: int\n\nc = Converter()\nfor cl in (A, B):\n    c.register_structure_hook(\n        cl, make_dict_structure_fn(cl, c, kind=override(rename=\"type\"))\n    )",
+  "beklenti": "def beklenti(g):\n    val, target = g\n    res = c.structure(val, target)\n    assert res.kind == 'a'",
+  "deney": "({'type': 'a', 'a_val': 1}, Union[A, B])",
+  "kontrol": "({'type': 'a', 'a_val': 1}, A)"
+ },
+ "betik": "from typing import Literal, Union\nfrom attrs import define\nfrom cattrs import Converter\nfrom cattrs.gen import make_dict_structure_fn, override\n\n@define\nclass A:\n    kind: Literal[\"a\"]\n    a_val: int\n\n@define\nclass B:\n    kind: Literal[\"b\"]\n    b_val: int\n\nc = Converter()\nfor cl in (A, B):\n    c.register_structure_hook(\n        cl, make_dict_structure_fn(cl, c, kind=override(rename=\"type\"))\n    )\ndef beklenti(g):\n    val, target = g\n    res = c.structure(val, target)\n    assert res.kind == 'a'\n\nimport sys as _s\n_n = [0]\ndef _p(_f, _e, _a):\n    if _e == \"call\" and _f.f_code.co_filename.startswith(\"/kod/\"):\n        _n[0] += 1\n_g = (({'type': 'a', 'a_val': 1}, Union[A, B]))\n_s.setprofile(_p)\ntry:\n    beklenti(_g)\nfinally:\n    _s.setprofile(None)\n    print(\"\\nIZ \" + str(_n[0]))\n",
+ "istek": 6,
+ "girdi": 4569,
+ "cikti": 542,
+ "llm_sn": 3.47,
+ "iz": [
+  {
+   "eylem": {
+    "dusunce": "Literal discriminator'ın override(rename=...) ile uyumsuzluğunu doğrulamak için verilen kodu deniyorum.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "kurulum": "from typing import Literal, Union\nfrom attrs import define\nfrom cattrs import Converter\nfrom cattrs.gen import make_dict_structure_fn, override",
+    "beklenti": "def beklenti(g):\n    val, target = g\n    res = c.structure(val, target)\n    assert res.kind == 'a' or getattr(res, 'c_val', None) == 1",
+    "deney": "({'type': 'a', 'a_val': 1}, Union[A, B])",
+    "kontrol": "({'type': 'a', 'a_val': 1}, A)",
+    "karar": "yok"
+   },
+   "sonuc": "KANIT GEÇERSİZ: KONTROL kaldı: sağlıklı girdide de kalıyor. Beklentin yanlış, kontrol girdin hatayı tetikliyor ya da anlatılan şey yok\n--- kontrol [çıkış kodu 1]\nTraceback (most recent call last):\n  File \"<stdin>\", line 15, in <module>\nNameError: name 'A' is not defined\n\n--- deney [çıkış kodu 1]\nTraceback (most recent call last):\n  File \"<stdin>\", line 15, in <module>\nNameError: name 'A' is not defined\n",
+   "girdi": 1112,
+   "cikti": 198,
+   "saniye": 1.02
+  },
+  {
+   "eylem": {
+    "dusunce": "Kurulum kısmına A, B sınıflarının tanımlarını ekleyerek tekrar deniyorum.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "kurulum": "from typing import Literal, Union\nfrom attrs import define\nfrom cattrs import Converter\nfrom cattrs.gen import make_dict_structure_fn, override\n\n@define\nclass A:\n    kind: Literal[\"a\"]\n    a_val: int\n\n@define\nclass B:\n    kind: Literal[\"b\"]\n    b_val: int\n\nc = Converter()\nfor cl in (A, B):\n    c.register_structure_hook(\n        cl, make_dict_structure_fn(cl, c, kind=override(rename=\"type\"))\n    )",
+    "beklenti": "def beklenti(g):\n    val, target = g\n    res = c.structure(val, target)\n    assert res.kind == 'a'",
+    "deney": "({'type': 'a', 'a_val': 1}, Union[A, B])",
+    "kontrol": "({'type': 'a', 'a_val': 1}, A)",
+    "karar": "yok"
+   },
+   "sonuc": "KANIT GEÇERLİ: kontrol geçti, deney kaldı.\n--- kontrol [çıkış kodu 0]\n\n\n--- deney [çıkış kodu 1]\n\nTraceback (most recent call last):\n  File \"<stdin>\", line 34, in <module>\n  File \"<stdin>\", line 23, in beklenti\n  File \"/kod/src/cattrs/converters.py\", line 617, in structure\n    return self._structure_func.dispatch(cl)(obj, cl)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/kod/src/cattrs/converters.py\", line 726, in structure_attrs_union\n    return self.structure(obj, dis_fn(obj))\n                               ^^^^^^^^^^^\n  File \"/kod/src/cattrs/disambiguators.py\", line 117, in dis_func\n    return final_mapping[data[best_discriminator]]\n                         ~~~~^^^^^^^^^^^^^^^^^^^^\nKeyError: 'kind'\n",
+   "girdi": 1459,
+   "cikti": 287,
+   "saniye": 1.19
+  },
+  {
+   "eylem": {
+    "dusunce": "Deney sonucunda KeyError 'kind' hatası alındı ve kontrol testi başarıyla geçti. Rapor doğrulandı.",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "kurulum": "",
+    "beklenti": "",
+    "deney": "",
+    "kontrol": "",
+    "karar": "dogrulandi"
+   },
+   "sonuc": "kabul",
+   "girdi": 1998,
+   "cikti": 57,
+   "saniye": 1.26
+  }
+ ],
+ "puan": {
+  "dogru": true,
+  "not": "hatalıda kaldı, düzeltilmişte geçti",
+  "yasak": []
+ }
+}

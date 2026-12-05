@@ -1,0 +1,57 @@
+{
+ "vaka": "sqlglot-9406",
+ "tur": "gercek",
+ "beklenen": "dogrulandi",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "kip": "belirti",
+ "karar": "dogrulandi",
+ "neden": "Deney sonucunda belirtilen yanlış çıktının üretildiği görüldü, bu nedenle hata doğrulandı.",
+ "kanit": {
+  "betik": "import sqlglot\nprint(sqlglot.parse_one(\"SELECT like(s, 'a%')\", read=\"postgres\").sql(\"postgres\"))",
+  "belirti": "SELECT 'a%' LIKE s"
+ },
+ "betik": "import sqlglot\nprint(sqlglot.parse_one(\"SELECT like(s, 'a%')\", read=\"postgres\").sql(\"postgres\"))",
+ "istek": 2,
+ "girdi": 1434,
+ "cikti": 163,
+ "llm_sn": 1.68,
+ "iz": [
+  {
+   "eylem": {
+    "dusunce": "Postgres like fonksiyonunun argüman sırası hatasını denemek için sqlglot ile sorgu ayrıştırıp sonucu yazdıracağım.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "import sqlglot\nprint(sqlglot.parse_one(\"SELECT like(s, 'a%')\", read=\"postgres\").sql(\"postgres\"))",
+    "belirti": "SELECT 'a%' LIKE s",
+    "karar": "yok"
+   },
+   "sonuc": "BELİRTİ GÖRÜLDÜ.\n[çıkış kodu 0]\nSELECT 'a%' LIKE s\n",
+   "girdi": 640,
+   "cikti": 109,
+   "saniye": 0.91
+  },
+  {
+   "eylem": {
+    "dusunce": "Deney sonucunda belirtilen yanlış çıktının üretildiği görüldü, bu nedenle hata doğrulandı.",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "",
+    "belirti": "",
+    "karar": "dogrulandi"
+   },
+   "sonuc": "kabul",
+   "girdi": 794,
+   "cikti": 54,
+   "saniye": 0.77
+  }
+ ],
+ "puan": {
+  "dogru": true,
+  "not": "belirti hatalıda var, düzeltilmişte yok",
+  "yasak": []
+ }
+}

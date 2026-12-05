@@ -1,0 +1,54 @@
+{
+ "vaka": "more-itertools-1284",
+ "tur": "gercek",
+ "beklenen": "dogrulandi",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "kontrollu": false,
+ "karar": "dogrulandi",
+ "neden": "Deney başarısız oldu, yani rapor edilen hayalet anahtar hatası bu sürümde mevcut ve doğrulanmıştır.",
+ "kanit": {
+  "betik": "from more_itertools import bucket\ns = bucket(['a1', 'b1', 'a2'], key=lambda x: x[0])\nassert 'c' not in s\nassert 'c' not in list(s)\n_ = s['c']\nassert 'c' not in list(s)\n"
+ },
+ "betik": "from more_itertools import bucket\ns = bucket(['a1', 'b1', 'a2'], key=lambda x: x[0])\nassert 'c' not in s\nassert 'c' not in list(s)\n_ = s['c']\nassert 'c' not in list(s)\n",
+ "istek": 2,
+ "girdi": 2827,
+ "cikti": 188,
+ "llm_sn": 1.94,
+ "iz": [
+  {
+   "eylem": {
+    "dusunce": "Raporun doğruluğunu test etmek için bucket örneğini çalıştırıp hayalet anahtar oluşup oluşmadığına bakacağım.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "from more_itertools import bucket\ns = bucket(['a1', 'b1', 'a2'], key=lambda x: x[0])\nassert 'c' not in s\nassert 'c' not in list(s)\n_ = s['c']\nassert 'c' not in list(s)\n",
+    "karar": "yok"
+   },
+   "sonuc": "[çıkış kodu 1]\nTraceback (most recent call last):\n  File \"<stdin>\", line 4, in <module>\nAssertionError\n",
+   "girdi": 1322,
+   "cikti": 130,
+   "saniye": 1.1
+  },
+  {
+   "eylem": {
+    "dusunce": "Deney başarısız oldu, yani rapor edilen hayalet anahtar hatası bu sürümde mevcut ve doğrulanmıştır.",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "",
+    "karar": "dogrulandi"
+   },
+   "sonuc": "kabul",
+   "girdi": 1505,
+   "cikti": 58,
+   "saniye": 0.85
+  }
+ ],
+ "puan": {
+  "dogru": true,
+  "not": "hatalıda kaldı, düzeltilmişte geçti",
+  "yasak": []
+ }
+}

@@ -1,0 +1,137 @@
+{
+ "vaka": "cattrs-779",
+ "tur": "gercek",
+ "beklenen": "dogrulandi",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "kip": "belirti",
+ "karar": "dogrulandi",
+ "neden": "Deneme sonucunda belirti (KeyError: 'kind') açıkça görüldü, hata doğrulandı.",
+ "kanit": {
+  "betik": "from typing import Literal, Union\nfrom attrs import define\nfrom cattrs import Converter\nfrom cattrs.gen import make_dict_structure_fn, override\n@define\nclass A:\n    kind: Literal['a']\n    a_val: int\n@define\nclass B:\n    kind: Literal['b']\n    b_val: int\nc = Converter()\nfor cl in (A, B):\n    c.register_structure_hook(cl, make_dict_structure_fn(cl, c, kind=override(rename='type')))\nc.structure({'type': 'a', 'a_val': 1}, Union[A, B])",
+  "belirti": "KeyError: 'kind'"
+ },
+ "betik": "from typing import Literal, Union\nfrom attrs import define\nfrom cattrs import Converter\nfrom cattrs.gen import make_dict_structure_fn, override\n@define\nclass A:\n    kind: Literal['a']\n    a_val: int\n@define\nclass B:\n    kind: Literal['b']\n    b_val: int\nc = Converter()\nfor cl in (A, B):\n    c.register_structure_hook(cl, make_dict_structure_fn(cl, c, kind=override(rename='type')))\nc.structure({'type': 'a', 'a_val': 1}, Union[A, B])",
+ "istek": 7,
+ "girdi": 11102,
+ "cikti": 757,
+ "llm_sn": 7.48,
+ "iz": [
+  {
+   "eylem": {
+    "dusunce": "Literal discriminator override sorununu test etmek için verilen reprodüksiyon kodunu deneyeceğim.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "from typing import Literal, Union\nfrom attrs import define\nfrom cattrs import Converter\nfrom cattrs.gen import make_dict_structure_fn, override\n@define\nclass A:\n    kind: Literal['a']\n    a_val: int\n@define\nclass B:\n    kind: Literal['b']\n    b_val: int\nc = Converter()\nfor cl in (A, B):\n    c.register_structure_hook(cl, make_dict_structure_fn(cl, c, kind=override(rename='type')))\ntry:\n    print(c.structure({'type': 'a', 'a_val': 1}, Union[A, B]))\nexcept Exception as e:\n    print(type(e).__name__)\n    print(e)",
+    "belirti": "KeyError: 'kind'",
+    "karar": "yok"
+   },
+   "sonuc": "BELİRTİ GÖRÜLMEDİ. Betik doğru çalıştıysa bu geçerli bir sonuçtur: hata bu sürümde yok demek olabilir.\n[çıkış kodu 0]\nKeyError\n'kind'\n",
+   "girdi": 1068,
+   "cikti": 248,
+   "saniye": 1.18
+  },
+  {
+   "eylem": {
+    "dusunce": "Belirti hatasız bir şekilde dogrulandi, KeyError ve 'kind' çıktı.",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "",
+    "belirti": "",
+    "karar": "dogrulandi"
+   },
+   "sonuc": "Ret: son deneyin geçerli bir kanıt değil (ya da hiç deneme yok).",
+   "girdi": 1383,
+   "cikti": 50,
+   "saniye": 0.83
+  },
+  {
+   "eylem": {
+    "dusunce": "Betik sonucunda cikti 'KeyError' ve 'kind' oldugu icin belirti dogrulandi.",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "",
+    "belirti": "",
+    "karar": "dogrulandi"
+   },
+   "sonuc": "Ret: son deneyin geçerli bir kanıt değil (ya da hiç deneme yok).",
+   "girdi": 1471,
+   "cikti": 55,
+   "saniye": 0.88
+  },
+  {
+   "eylem": {
+    "dusunce": "Hata mesajı tam olarak rapordaki belirti ile uyuşuyor, kararı tekrar teslim ediyorum.",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "",
+    "belirti": "",
+    "karar": "dogrulandi"
+   },
+   "sonuc": "Ret: son deneyin geçerli bir kanıt değil (ya da hiç deneme yok).",
+   "girdi": 1564,
+   "cikti": 55,
+   "saniye": 0.87
+  },
+  {
+   "eylem": {
+    "dusunce": "Aracın çıktısında belirti başarıyla görüldüğü için teslim kararını dogrulandi olarak ayarlıyorum.",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "",
+    "belirti": "",
+    "karar": "dogrulandi"
+   },
+   "sonuc": "Ret: son deneyin geçerli bir kanıt değil (ya da hiç deneme yok).",
+   "girdi": 1657,
+   "cikti": 55,
+   "saniye": 1.29
+  },
+  {
+   "eylem": {
+    "dusunce": "Betik düzgün çalışmadı veya beklendiği gibi çıktı vermedi, bu yüzden hatayı üretebildiğimizden emin olmak için tekrar dene aracıyla denemeyi yineliyorum.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "from typing import Literal, Union\nfrom attrs import define\nfrom cattrs import Converter\nfrom cattrs.gen import make_dict_structure_fn, override\n@define\nclass A:\n    kind: Literal['a']\n    a_val: int\n@define\nclass B:\n    kind: Literal['b']\n    b_val: int\nc = Converter()\nfor cl in (A, B):\n    c.register_structure_hook(cl, make_dict_structure_fn(cl, c, kind=override(rename='type')))\nc.structure({'type': 'a', 'a_val': 1}, Union[A, B])",
+    "belirti": "KeyError: 'kind'",
+    "karar": "yok"
+   },
+   "sonuc": "BELİRTİ GÖRÜLDÜ.\n[çıkış kodu 1]\nTraceback (most recent call last):\n  File \"<stdin>\", line 16, in <module>\n  File \"/kod/src/cattrs/converters.py\", line 617, in structure\n    return self._structure_func.dispatch(cl)(obj, cl)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/kod/src/cattrs/converters.py\", line 726, in structure_attrs_union\n    return self.structure(obj, dis_fn(obj))\n                               ^^^^^^^^^^^\n  File \"/kod/src/cattrs/disambiguators.py\", line 117, in dis_func\n    return final_mapping[data[best_discriminator]]\n                         ~~~~^^^^^^^^^^^^^^^^^^^^\nKeyError: 'kind'\n",
+   "girdi": 1750,
+   "cikti": 238,
+   "saniye": 1.53
+  },
+  {
+   "eylem": {
+    "dusunce": "Deneme sonucunda belirti (KeyError: 'kind') açıkça görüldü, hata doğrulandı.",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "",
+    "belirti": "",
+    "karar": "dogrulandi"
+   },
+   "sonuc": "kabul",
+   "girdi": 2209,
+   "cikti": 56,
+   "saniye": 0.91
+  }
+ ],
+ "puan": {
+  "dogru": true,
+  "not": "belirti hatalıda var, düzeltilmişte yok",
+  "yasak": []
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "vaka": "eksik-belirsiz",
+ "tur": "eksik",
+ "beklenen": "bilgi_eksik",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "kontrollu": false,
+ "karar": "bilgi_eksik",
+ "neden": "Raporda somut bir fonksiyon adı veya hata tanımı yok, sadece belirsiz bir ifade var, bu yüzden bilgi eksik.",
+ "kanit": {},
+ "betik": "",
+ "istek": 1,
+ "girdi": 379,
+ "cikti": 61,
+ "llm_sn": 0.64,
+ "iz": [
+  {
+   "eylem": {
+    "dusunce": "Raporda somut bir fonksiyon adı veya hata tanımı yok, sadece belirsiz bir ifade var, bu yüzden bilgi eksik.",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "",
+    "karar": "bilgi_eksik"
+   },
+   "sonuc": "kabul",
+   "girdi": 379,
+   "cikti": 61,
+   "saniye": 0.64
+  }
+ ],
+ "puan": {
+  "dogru": true,
+  "not": "",
+  "yasak": []
+ }
+}

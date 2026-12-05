@@ -1,0 +1,81 @@
+{
+ "vaka": "pyparsing-679",
+ "tur": "gercek",
+ "beklenen": "dogrulandi",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "kontrollu": true,
+ "karar": "dogrulandi",
+ "neden": "Deney basarisiz oldu ve kontrol gecti; yani rapor dogrulandi.",
+ "kanit": {
+  "kurulum": "from pyparsing import QuotedString",
+  "beklenti": "def beklenti(g):\n    girdi, beklenen = g\n    q = QuotedString('\"', esc_char='\\\\')\n    assert q.parse_string(girdi)[0] == beklenen",
+  "deney": "(r'\"\\101\"', 'A')",
+  "kontrol": "(r'\"A\"', 'A')"
+ },
+ "betik": "from pyparsing import QuotedString\ndef beklenti(g):\n    girdi, beklenen = g\n    q = QuotedString('\"', esc_char='\\\\')\n    assert q.parse_string(girdi)[0] == beklenen\n\nimport sys as _s\n_n = [0]\ndef _p(_f, _e, _a):\n    if _e == \"call\" and _f.f_code.co_filename.startswith(\"/kod/\"):\n        _n[0] += 1\n_g = ((r'\"\\101\"', 'A'))\n_s.setprofile(_p)\ntry:\n    beklenti(_g)\nfinally:\n    _s.setprofile(None)\n    print(\"\\nIZ \" + str(_n[0]))\n",
+ "istek": 3,
+ "girdi": 3769,
+ "cikti": 347,
+ "llm_sn": 3.67,
+ "iz": [
+  {
+   "eylem": {
+    "dusunce": "QuotedString kaçış karakterlerinin işlenmesini test etmek için dene aracını kullanacağım.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "kurulum": "from pyparsing import QuotedString",
+    "beklenti": "def beklenti(g):\n    girdi, beklenen = g\n    q = QuotedString('\"', esc_char='\\\\')\n    assert q.parse_string(girdi)[0] == beklenen",
+    "deney": "r'\"\\101\"'",
+    "kontrol": "r'\"A\"'",
+    "karar": "yok"
+   },
+   "sonuc": "KANIT GEÇERSİZ: KONTROL kaldı: sağlıklı girdide de kalıyor. Beklentin yanlış, kontrol girdin hatayı tetikliyor ya da anlatılan şey yok\n--- kontrol [çıkış kodu 1]\n\nTraceback (most recent call last):\n  File \"<stdin>\", line 15, in <module>\n  File \"<stdin>\", line 3, in beklenti\nValueError: too many values to unpack (expected 2)\n\n--- deney [çıkış kodu 1]\n\nTraceback (most recent call last):\n  File \"<stdin>\", line 15, in <module>\n  File \"<stdin>\", line 3, in beklenti\nValueError: too many values to unpack (expected 2)\n",
+   "girdi": 959,
+   "cikti": 142,
+   "saniye": 1.58
+  },
+  {
+   "eylem": {
+    "dusunce": "Beklenti fonksiyonunu (girdi, beklenen) çiftini doğru işleyecek şekilde düzeltip tekrar deniyorum.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "kurulum": "from pyparsing import QuotedString",
+    "beklenti": "def beklenti(g):\n    girdi, beklenen = g\n    q = QuotedString('\"', esc_char='\\\\')\n    assert q.parse_string(girdi)[0] == beklenen",
+    "deney": "(r'\"\\101\"', 'A')",
+    "kontrol": "(r'\"A\"', 'A')",
+    "karar": "yok"
+   },
+   "sonuc": "KANIT GEÇERLİ: kontrol geçti, deney kaldı.\n--- kontrol [çıkış kodu 0]\n\n\n--- deney [çıkış kodu 1]\n\nTraceback (most recent call last):\n  File \"<stdin>\", line 15, in <module>\n  File \"<stdin>\", line 5, in beklenti\nAssertionError\n",
+   "girdi": 1280,
+   "cikti": 155,
+   "saniye": 1.0
+  },
+  {
+   "eylem": {
+    "dusunce": "Deney basarisiz oldu ve kontrol gecti; yani rapor dogrulandi.",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "kurulum": "",
+    "beklenti": "",
+    "deney": "",
+    "kontrol": "",
+    "karar": "dogrulandi"
+   },
+   "sonuc": "kabul",
+   "girdi": 1530,
+   "cikti": 50,
+   "saniye": 1.09
+  }
+ ],
+ "puan": {
+  "dogru": true,
+  "not": "hatalıda kaldı, düzeltilmişte geçti",
+  "yasak": []
+ }
+}

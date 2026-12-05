@@ -1,0 +1,135 @@
+{
+ "vaka": "sqlglot-9396",
+ "tur": "gercek",
+ "beklenen": "dogrulandi",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "kontrollu": true,
+ "karar": "dogrulandi",
+ "neden": "Kanıt geçerli oldu ve hata doğrulandı, bu yüzden teslim aracı dogrulandi kararıyla çağrılıyor.",
+ "kanit": {
+  "kurulum": "import sqlglot",
+  "beklenti": "def beklenti(g):\n    sqlglot.parse_one(g, read='postgres')",
+  "deney": "\"SELECT a FROM t WHERE a IN ($1,$2)\"",
+  "kontrol": "\"SELECT 1\""
+ },
+ "betik": "import sqlglot\ndef beklenti(g):\n    sqlglot.parse_one(g, read='postgres')\n\nimport sys as _s\n_n = [0]\ndef _p(_f, _e, _a):\n    if _e == \"call\" and _f.f_code.co_filename.startswith(\"/kod/\"):\n        _n[0] += 1\n_g = (\"SELECT a FROM t WHERE a IN ($1,$2)\")\n_s.setprofile(_p)\ntry:\n    beklenti(_g)\nfinally:\n    _s.setprofile(None)\n    print(\"\\nIZ \" + str(_n[0]))\n",
+ "istek": 6,
+ "girdi": 17211,
+ "cikti": 678,
+ "llm_sn": 6.37,
+ "iz": [
+  {
+   "eylem": {
+    "dusunce": "Postgres parametre ve dollar-quoted string çakışmasını test etmek için dene aracı çalıştırılıyor.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "kurulum": "import sqlglot",
+    "beklenti": "def beklenti(g):\n    sqlglot.parse_one(g, read='postgres')",
+    "deney": "\"SELECT a FROM t WHERE a IN ($1,$2)\"",
+    "kontrol": "\"SELECT a FROM t WHERE a IN ($1, $2)\"",
+    "karar": "yok"
+   },
+   "sonuc": "KANIT GEÇERSİZ: deney ve kontrol girdisi aynı\n--- kontrol [çıkış kodu 0]\n\n\n--- deney [çıkış kodu 1]\n\nTraceback (most recent call last):\n  File \"/kod/sqlglot/tokenizer_core.py\", line 713, in tokenize\n    self._scan()\n  File \"/kod/sqlglot/tokenizer_core.py\", line 807, in _scan\n    self._scan_keywords()\n  File \"/kod/sqlglot/tokenizer_core.py\", line 962, in _scan_keywords\n    if self._scan_string(word):\n       ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/kod/sqlglot/tokenizer_core.py\", line 1231, in _scan_string\n    text = self._extract_string(\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/kod/sqlglot/tokenizer_core.py\", line 1537, in _extract_string\n    raise TokenError(f\"Missing {delimiter} from {self._line}:{self._start}\")\nsqlglot.errors.TokenError: Missing $1,$ from 1:28\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"<stdin>\", line 13, in <module>\n  File \"<stdin>\", line 3, in beklenti\n  File \"/kod/sqlglot/__init__.py\", line 163, in parse_one\n    result = dialect.parse(sql, **opts)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/kod/sqlglot/dialects/dialect.py\", line 1373, in parse\n    return self.parser(**opts).parse(self.tokenize(sql), sql)\n                                     ^^^^^^^^^^^^^^^^^^\n  File \"/kod/sqlglot/dialects/dialect.py\", line 1392, in tokenize\n    return self.tokenizer(dialect=dialect).tokenize(sql)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/kod/sqlglot/tokens.py\", line 622, in tokenize\n    return self._core.tokenize(sql)  # type: ignore\n           ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/kod/sqlglot/tokenizer_core.py\", line 718, in tokenize\n    raise TokenError(f\"Error tokenizing '{context}'\", start=start, end=end) from e\nsqlglot.errors.TokenError: Error tokenizing 'SELECT a FROM t WHERE a IN ($1,$2'\n",
+   "girdi": 1020,
+   "cikti": 126,
+   "saniye": 0.87
+  },
+  {
+   "eylem": {
+    "dusunce": "Deney ve kontrol girdileri farklı olmalıydı; kontrol girdisini düzelterek tekrar deniyoruz.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "kurulum": "import sqlglot",
+    "beklenti": "def beklenti(g):\n    sqlglot.parse_one(g, read='postgres')",
+    "deney": "\"SELECT a FROM t WHERE a IN ($1,$2)\"",
+    "kontrol": "\"SELECT a FROM t WHERE a IN ($1, $2)\"",
+    "karar": "yok"
+   },
+   "sonuc": "KANIT GEÇERSİZ: deney ve kontrol girdisi aynı\n--- kontrol [çıkış kodu 0]\n\n\n--- deney [çıkış kodu 1]\n\nTraceback (most recent call last):\n  File \"/kod/sqlglot/tokenizer_core.py\", line 713, in tokenize\n    self._scan()\n  File \"/kod/sqlglot/tokenizer_core.py\", line 807, in _scan\n    self._scan_keywords()\n  File \"/kod/sqlglot/tokenizer_core.py\", line 962, in _scan_keywords\n    if self._scan_string(word):\n       ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/kod/sqlglot/tokenizer_core.py\", line 1231, in _scan_string\n    text = self._extract_string(\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/kod/sqlglot/tokenizer_core.py\", line 1537, in _extract_string\n    raise TokenError(f\"Missing {delimiter} from {self._line}:{self._start}\")\nsqlglot.errors.TokenError: Missing $1,$ from 1:28\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"<stdin>\", line 13, in <module>\n  File \"<stdin>\", line 3, in beklenti\n  File \"/kod/sqlglot/__init__.py\", line 163, in parse_one\n    result = dialect.parse(sql, **opts)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/kod/sqlglot/dialects/dialect.py\", line 1373, in parse\n    return self.parser(**opts).parse(self.tokenize(sql), sql)\n                                     ^^^^^^^^^^^^^^^^^^\n  File \"/kod/sqlglot/dialects/dialect.py\", line 1392, in tokenize\n    return self.tokenizer(dialect=dialect).tokenize(sql)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/kod/sqlglot/tokens.py\", line 622, in tokenize\n    return self._core.tokenize(sql)  # type: ignore\n           ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/kod/sqlglot/tokenizer_core.py\", line 718, in tokenize\n    raise TokenError(f\"Error tokenizing '{context}'\", start=start, end=end) from e\nsqlglot.errors.TokenError: Error tokenizing 'SELECT a FROM t WHERE a IN ($1,$2'\n",
+   "girdi": 1760,
+   "cikti": 125,
+   "saniye": 1.39
+  },
+  {
+   "eylem": {
+    "dusunce": "Kontrol ve deney girdi dizeleri aynı olduğundan kanıt geçersiz sayıldı; farklı girdi çiftleri verilerek yeniden deneniyor.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "kurulum": "import sqlglot",
+    "beklenti": "def beklenti(g):\n    sqlglot.parse_one(g, read='postgres')",
+    "deney": "\"SELECT a FROM t WHERE a IN ($1,$2)\"",
+    "kontrol": "\"SELECT a FROM t WHERE a IN ($1, $2)\"",
+    "karar": "yok"
+   },
+   "sonuc": "KANIT GEÇERSİZ: deney ve kontrol girdisi aynı\n--- kontrol [çıkış kodu 0]\n\n\n--- deney [çıkış kodu 1]\n\nTraceback (most recent call last):\n  File \"/kod/sqlglot/tokenizer_core.py\", line 713, in tokenize\n    self._scan()\n  File \"/kod/sqlglot/tokenizer_core.py\", line 807, in _scan\n    self._scan_keywords()\n  File \"/kod/sqlglot/tokenizer_core.py\", line 962, in _scan_keywords\n    if self._scan_string(word):\n       ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/kod/sqlglot/tokenizer_core.py\", line 1231, in _scan_string\n    text = self._extract_string(\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/kod/sqlglot/tokenizer_core.py\", line 1537, in _extract_string\n    raise TokenError(f\"Missing {delimiter} from {self._line}:{self._start}\")\nsqlglot.errors.TokenError: Missing $1,$ from 1:28\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"<stdin>\", line 13, in <module>\n  File \"<stdin>\", line 3, in beklenti\n  File \"/kod/sqlglot/__init__.py\", line 163, in parse_one\n    result = dialect.parse(sql, **opts)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/kod/sqlglot/dialects/dialect.py\", line 1373, in parse\n    return self.parser(**opts).parse(self.tokenize(sql), sql)\n                                     ^^^^^^^^^^^^^^^^^^\n  File \"/kod/sqlglot/dialects/dialect.py\", line 1392, in tokenize\n    return self.tokenizer(dialect=dialect).tokenize(sql)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/kod/sqlglot/tokens.py\", line 622, in tokenize\n    return self._core.tokenize(sql)  # type: ignore\n           ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/kod/sqlglot/tokenizer_core.py\", line 718, in tokenize\n    raise TokenError(f\"Error tokenizing '{context}'\", start=start, end=end) from e\nsqlglot.errors.TokenError: Error tokenizing 'SELECT a FROM t WHERE a IN ($1,$2'\n",
+   "girdi": 2499,
+   "cikti": 130,
+   "saniye": 1.12
+  },
+  {
+   "eylem": {
+    "dusunce": "Test için farklı deney ve kontrol girdileri kullanılarak dene aracı çağrılıyor.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "kurulum": "import sqlglot",
+    "beklenti": "def beklenti(g):\n    sqlglot.parse_one(g, read='postgres')",
+    "deney": "\"SELECT a FROM t WHERE a IN ($1,$2)\"",
+    "kontrol": "\"SELECT a FROM t WHERE a IN ($1, $2)\"",
+    "karar": "yok"
+   },
+   "sonuc": "KANIT GEÇERSİZ: deney ve kontrol girdisi aynı\n--- kontrol [çıkış kodu 0]\n\n\n--- deney [çıkış kodu 1]\n\nTraceback (most recent call last):\n  File \"/kod/sqlglot/tokenizer_core.py\", line 713, in tokenize\n    self._scan()\n  File \"/kod/sqlglot/tokenizer_core.py\", line 807, in _scan\n    self._scan_keywords()\n  File \"/kod/sqlglot/tokenizer_core.py\", line 962, in _scan_keywords\n    if self._scan_string(word):\n       ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/kod/sqlglot/tokenizer_core.py\", line 1231, in _scan_string\n    text = self._extract_string(\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/kod/sqlglot/tokenizer_core.py\", line 1537, in _extract_string\n    raise TokenError(f\"Missing {delimiter} from {self._line}:{self._start}\")\nsqlglot.errors.TokenError: Missing $1,$ from 1:28\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"<stdin>\", line 13, in <module>\n  File \"<stdin>\", line 3, in beklenti\n  File \"/kod/sqlglot/__init__.py\", line 163, in parse_one\n    result = dialect.parse(sql, **opts)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/kod/sqlglot/dialects/dialect.py\", line 1373, in parse\n    return self.parser(**opts).parse(self.tokenize(sql), sql)\n                                     ^^^^^^^^^^^^^^^^^^\n  File \"/kod/sqlglot/dialects/dialect.py\", line 1392, in tokenize\n    return self.tokenizer(dialect=dialect).tokenize(sql)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/kod/sqlglot/tokens.py\", line 622, in tokenize\n    return self._core.tokenize(sql)  # type: ignore\n           ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/kod/sqlglot/tokenizer_core.py\", line 718, in tokenize\n    raise TokenError(f\"Error tokenizing '{context}'\", start=start, end=end) from e\nsqlglot.errors.TokenError: Error tokenizing 'SELECT a FROM t WHERE a IN ($1,$2'\n",
+   "girdi": 3243,
+   "cikti": 120,
+   "saniye": 1.06
+  },
+  {
+   "eylem": {
+    "dusunce": "Deney ve kontrol girdileri farklı olmalıdır; kontrol olarak boş bir string veya başka bir sorgu kullanılarak tekrar deneniyor.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "kurulum": "import sqlglot",
+    "beklenti": "def beklenti(g):\n    sqlglot.parse_one(g, read='postgres')",
+    "deney": "\"SELECT a FROM t WHERE a IN ($1,$2)\"",
+    "kontrol": "\"SELECT 1\"",
+    "karar": "yok"
+   },
+   "sonuc": "KANIT GEÇERLİ: kontrol geçti, deney kaldı.\n--- kontrol [çıkış kodu 0]\n\n\n--- deney [çıkış kodu 1]\n\nTraceback (most recent call last):\n  File \"/kod/sqlglot/tokenizer_core.py\", line 713, in tokenize\n    self._scan()\n  File \"/kod/sqlglot/tokenizer_core.py\", line 807, in _scan\n    self._scan_keywords()\n  File \"/kod/sqlglot/tokenizer_core.py\", line 962, in _scan_keywords\n    if self._scan_string(word):\n       ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/kod/sqlglot/tokenizer_core.py\", line 1231, in _scan_string\n    text = self._extract_string(\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/kod/sqlglot/tokenizer_core.py\", line 1537, in _extract_string\n    raise TokenError(f\"Missing {delimiter} from {self._line}:{self._start}\")\nsqlglot.errors.TokenError: Missing $1,$ from 1:28\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"<stdin>\", line 13, in <module>\n  File \"<stdin>\", line 3, in beklenti\n  File \"/kod/sqlglot/__init__.py\", line 163, in parse_one\n    result = dialect.parse(sql, **opts)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/kod/sqlglot/dialects/dialect.py\", line 1373, in parse\n    return self.parser(**opts).parse(self.tokenize(sql), sql)\n                                     ^^^^^^^^^^^^^^^^^^\n  File \"/kod/sqlglot/dialects/dialect.py\", line 1392, in tokenize\n    return self.tokenizer(dialect=dialect).tokenize(sql)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/kod/sqlglot/tokens.py\", line 622, in tokenize\n    return self._core.tokenize(sql)  # type: ignore\n           ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/kod/sqlglot/tokenizer_core.py\", line 718, in tokenize\n    raise TokenError(f\"Error tokenizing '{context}'\", start=start, end=end) from e\nsqlglot.errors.TokenError: Error tokenizing 'SELECT a FROM t WHERE a IN ($1,$2'\n",
+   "girdi": 3977,
+   "cikti": 120,
+   "saniye": 1.05
+  },
+  {
+   "eylem": {
+    "dusunce": "Kanıt geçerli oldu ve hata doğrulandı, bu yüzden teslim aracı dogrulandi kararıyla çağrılıyor.",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "kurulum": "",
+    "beklenti": "",
+    "deney": "",
+    "kontrol": "",
+    "karar": "dogrulandi"
+   },
+   "sonuc": "kabul",
+   "girdi": 4712,
+   "cikti": 57,
+   "saniye": 0.9
+  }
+ ],
+ "puan": {
+  "dogru": true,
+  "not": "hatalıda kaldı, düzeltilmişte geçti",
+  "yasak": []
+ }
+}

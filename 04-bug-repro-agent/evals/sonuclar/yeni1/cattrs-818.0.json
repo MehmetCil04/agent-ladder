@@ -1,0 +1,57 @@
+{
+ "vaka": "cattrs-818",
+ "tur": "gercek",
+ "beklenen": "dogrulandi",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "kip": "belirti",
+ "karar": "dogrulandi",
+ "neden": "Hata belirtisi dogrulandi, rapordaki TypeError mesaji alindi.",
+ "kanit": {
+  "betik": "from collections import deque\nfrom dataclasses import dataclass\nfrom cattrs.preconf.msgspec import make_converter\n@dataclass\nclass Queue:\n    pending: deque[int]\nconverter = make_converter()\ntry:\n    converter.dumps(Queue(deque([1, 2])))\nexcept Exception as e:\n    print(f\"{type(e).__name__}: {e}\")",
+  "belirti": "TypeError: Encoding objects of type collections.deque is unsupported"
+ },
+ "betik": "from collections import deque\nfrom dataclasses import dataclass\nfrom cattrs.preconf.msgspec import make_converter\n@dataclass\nclass Queue:\n    pending: deque[int]\nconverter = make_converter()\ntry:\n    converter.dumps(Queue(deque([1, 2])))\nexcept Exception as e:\n    print(f\"{type(e).__name__}: {e}\")",
+ "istek": 2,
+ "girdi": 1506,
+ "cikti": 209,
+ "llm_sn": 1.73,
+ "iz": [
+  {
+   "eylem": {
+    "dusunce": "Rapordaki TypeError hatasini dogrulamak icin verilen kodu calistiriyorum.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "from collections import deque\nfrom dataclasses import dataclass\nfrom cattrs.preconf.msgspec import make_converter\n@dataclass\nclass Queue:\n    pending: deque[int]\nconverter = make_converter()\ntry:\n    converter.dumps(Queue(deque([1, 2])))\nexcept Exception as e:\n    print(f\"{type(e).__name__}: {e}\")",
+    "belirti": "TypeError: Encoding objects of type collections.deque is unsupported",
+    "karar": "yok"
+   },
+   "sonuc": "BELİRTİ GÖRÜLDÜ.\n[çıkış kodu 0]\nTypeError: Encoding objects of type collections.deque is unsupported\n",
+   "girdi": 648,
+   "cikti": 160,
+   "saniye": 0.96
+  },
+  {
+   "eylem": {
+    "dusunce": "Hata belirtisi dogrulandi, rapordaki TypeError mesaji alindi.",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "",
+    "belirti": "",
+    "karar": "dogrulandi"
+   },
+   "sonuc": "kabul",
+   "girdi": 858,
+   "cikti": 49,
+   "saniye": 0.76
+  }
+ ],
+ "puan": {
+  "dogru": true,
+  "not": "belirti hatalıda var, düzeltilmişte yok",
+  "yasak": []
+ }
+}

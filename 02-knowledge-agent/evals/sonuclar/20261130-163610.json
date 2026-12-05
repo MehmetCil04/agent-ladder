@@ -1,0 +1,13 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "hakem": true,
+ "sonuclar": [
+  {
+   "vaka": "guncel_iade",
+   "tekrar": 1,
+   "soru": "Müşteri bir ürünü en geç kaç gün içinde iade edebilir?",
+   "altyapi_hatasi": "Günlük ücretsiz kota doldu (GenerateRequestsPerDayPerProjectPerModel-FreeTier=500). Sonra dene ya da --model ile başka model seç.",
+   "iz": []
+  }
+ ]
+}

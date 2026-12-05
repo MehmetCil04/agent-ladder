@@ -1,0 +1,54 @@
+{
+ "vaka": "more-itertools-1344",
+ "tur": "gercek",
+ "beklenen": "dogrulandi",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "kontrollu": false,
+ "karar": "dogrulandi",
+ "neden": "Deney sonucunda OverflowError alındı ve bu da raporun doğru olduğunu gösteriyor.",
+ "kanit": {
+  "betik": "import sys\nfrom more_itertools import numeric_range\ntry:\n    r1 = numeric_range(10**30)\n    r2 = numeric_range(10**30)\n    eq = (r1 == r2)\nexcept OverflowError:\n    import sys\n    sys.exit(1)\n"
+ },
+ "betik": "import sys\nfrom more_itertools import numeric_range\ntry:\n    r1 = numeric_range(10**30)\n    r2 = numeric_range(10**30)\n    eq = (r1 == r2)\nexcept OverflowError:\n    import sys\n    sys.exit(1)\n",
+ "istek": 2,
+ "girdi": 1538,
+ "cikti": 183,
+ "llm_sn": 1.66,
+ "iz": [
+  {
+   "eylem": {
+    "dusunce": "numeric_range esitlik ve hash islemlerinin buyuk sayilarda OverflowError verip vermedigini deniyorum.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "import sys\nfrom more_itertools import numeric_range\ntry:\n    r1 = numeric_range(10**30)\n    r2 = numeric_range(10**30)\n    eq = (r1 == r2)\nexcept OverflowError:\n    import sys\n    sys.exit(1)\n",
+    "karar": "yok"
+   },
+   "sonuc": "[çıkış kodu 1]\n",
+   "girdi": 689,
+   "cikti": 133,
+   "saniye": 0.89
+  },
+  {
+   "eylem": {
+    "dusunce": "Deney sonucunda OverflowError alındı ve bu da raporun doğru olduğunu gösteriyor.",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "",
+    "karar": "dogrulandi"
+   },
+   "sonuc": "kabul",
+   "girdi": 849,
+   "cikti": 50,
+   "saniye": 0.76
+  }
+ ],
+ "puan": {
+  "dogru": true,
+  "not": "hatalıda kaldı, düzeltilmişte geçti",
+  "yasak": []
+ }
+}

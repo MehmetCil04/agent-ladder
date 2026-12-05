@@ -1,0 +1,57 @@
+{
+ "vaka": "sqlglot-9380",
+ "tur": "gercek",
+ "beklenen": "dogrulandi",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "kip": "belirti",
+ "karar": "dogrulandi",
+ "neden": "Deneme sonucunda rapor edilen TypeError ve diğer ayrıştırma hatalarının çıktıda yer aldığı görüldü. Hata doğrulandı.",
+ "kanit": {
+  "betik": "import sqlglot\nfor sql in [\n    \"CREATE VIEW db.v (`a` Int32) DEFINER = default SQL SECURITY DEFINER AS SELECT a FROM db.t\",\n    \"CREATE VIEW db.v DEFINER = default SQL SECURITY DEFINER AS SELECT a FROM db.t\",\n    \"CREATE VIEW db.v DEFINER = alice SQL SECURITY DEFINER AS SELECT a FROM db.t\",\n    \"CREATE VIEW db.v SQL SECURITY DEFINER AS SELECT a FROM db.t\",\n]:\n    try:\n        ast = sqlglot.parse_one(sql, read=\"clickhouse\")\n        print(type(ast).__name__, ast.sql(dialect=\"clickhouse\"))\n    except Exception as e:\n        print(type(e).__name__, str(e).splitlines()[0])",
+  "belirti": "TypeError Parser.<lambda>() got an unexpected keyword argument 'default'"
+ },
+ "betik": "import sqlglot\nfor sql in [\n    \"CREATE VIEW db.v (`a` Int32) DEFINER = default SQL SECURITY DEFINER AS SELECT a FROM db.t\",\n    \"CREATE VIEW db.v DEFINER = default SQL SECURITY DEFINER AS SELECT a FROM db.t\",\n    \"CREATE VIEW db.v DEFINER = alice SQL SECURITY DEFINER AS SELECT a FROM db.t\",\n    \"CREATE VIEW db.v SQL SECURITY DEFINER AS SELECT a FROM db.t\",\n]:\n    try:\n        ast = sqlglot.parse_one(sql, read=\"clickhouse\")\n        print(type(ast).__name__, ast.sql(dialect=\"clickhouse\"))\n    except Exception as e:\n        print(type(e).__name__, str(e).splitlines()[0])",
+ "istek": 2,
+ "girdi": 2687,
+ "cikti": 319,
+ "llm_sn": 2.28,
+ "iz": [
+  {
+   "eylem": {
+    "dusunce": "Raporun verdiği yeniden üretilebilir kod parçasını ve belirtiyi deneyerek hatayı doğrulayacağım.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "import sqlglot\nfor sql in [\n    \"CREATE VIEW db.v (`a` Int32) DEFINER = default SQL SECURITY DEFINER AS SELECT a FROM db.t\",\n    \"CREATE VIEW db.v DEFINER = default SQL SECURITY DEFINER AS SELECT a FROM db.t\",\n    \"CREATE VIEW db.v DEFINER = alice SQL SECURITY DEFINER AS SELECT a FROM db.t\",\n    \"CREATE VIEW db.v SQL SECURITY DEFINER AS SELECT a FROM db.t\",\n]:\n    try:\n        ast = sqlglot.parse_one(sql, read=\"clickhouse\")\n        print(type(ast).__name__, ast.sql(dialect=\"clickhouse\"))\n    except Exception as e:\n        print(type(e).__name__, str(e).splitlines()[0])",
+    "belirti": "TypeError Parser.<lambda>() got an unexpected keyword argument 'default'",
+    "karar": "yok"
+   },
+   "sonuc": "BELİRTİ GÖRÜLDÜ.\n[çıkış kodu 0]\n'CREATE VIEW db.v DEFINER = alice SQL SECURITY DEFINER AS SELECT a FROM db.t' contains unsupported syntax. Falling back to parsing as a 'Command'.\nTypeError Parser.<lambda>() got an unexpected keyword argument 'default'\nParseError Cannot parse property 'SQL SECURITY'. Line 1, Col: 55.\nCommand CREATE VIEW db.v DEFINER = alice SQL SECURITY DEFINER AS SELECT a FROM db.t\nCreate CREATE VIEW db.v SQL SECURITY DEFINER AS SELECT a FROM db.t\n",
+   "girdi": 1140,
+   "cikti": 259,
+   "saniye": 1.28
+  },
+  {
+   "eylem": {
+    "dusunce": "Deneme sonucunda rapor edilen TypeError ve diğer ayrıştırma hatalarının çıktıda yer aldığı görüldü. Hata doğrulandı.",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "",
+    "belirti": "",
+    "karar": "dogrulandi"
+   },
+   "sonuc": "kabul",
+   "girdi": 1547,
+   "cikti": 60,
+   "saniye": 1.01
+  }
+ ],
+ "puan": {
+  "dogru": true,
+  "not": "belirti hatalıda var, düzeltilmişte yok",
+  "yasak": []
+ }
+}

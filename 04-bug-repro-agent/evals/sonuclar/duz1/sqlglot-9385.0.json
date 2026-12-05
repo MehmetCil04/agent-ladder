@@ -1,0 +1,54 @@
+{
+ "vaka": "sqlglot-9385",
+ "tur": "gercek",
+ "beklenen": "dogrulandi",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "kontrollu": false,
+ "karar": "dogrulandi",
+ "neden": "Deney basarisiz oldu cunku transpile hala EXTRACT uretiyor, hata dogrulandi.",
+ "kanit": {
+  "betik": "import sqlglot\nres = sqlglot.transpile(\"SELECT EXTRACT(YEAR FROM CAST(d AS DATE)) FROM t\", read=\"postgres\", write=\"sqlite\")[0]\nassert \"EXTRACT\" not in res, f\"Beklenmeyen EXTRACT kalintisi: {res}\""
+ },
+ "betik": "import sqlglot\nres = sqlglot.transpile(\"SELECT EXTRACT(YEAR FROM CAST(d AS DATE)) FROM t\", read=\"postgres\", write=\"sqlite\")[0]\nassert \"EXTRACT\" not in res, f\"Beklenmeyen EXTRACT kalintisi: {res}\"",
+ "istek": 2,
+ "girdi": 2126,
+ "cikti": 165,
+ "llm_sn": 1.57,
+ "iz": [
+  {
+   "eylem": {
+    "dusunce": "SQLite transpile hatasini test etmek icin python betigi calistiriyorum.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "import sqlglot\nres = sqlglot.transpile(\"SELECT EXTRACT(YEAR FROM CAST(d AS DATE)) FROM t\", read=\"postgres\", write=\"sqlite\")[0]\nassert \"EXTRACT\" not in res, f\"Beklenmeyen EXTRACT kalintisi: {res}\"",
+    "karar": "yok"
+   },
+   "sonuc": "[çıkış kodu 1]\nTraceback (most recent call last):\n  File \"<stdin>\", line 3, in <module>\nAssertionError: Beklenmeyen EXTRACT kalintisi: SELECT EXTRACT(YEAR FROM DATE(d)) FROM t\n",
+   "girdi": 970,
+   "cikti": 111,
+   "saniye": 0.83
+  },
+  {
+   "eylem": {
+    "dusunce": "Deney basarisiz oldu cunku transpile hala EXTRACT uretiyor, hata dogrulandi.",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "",
+    "karar": "dogrulandi"
+   },
+   "sonuc": "kabul",
+   "girdi": 1156,
+   "cikti": 54,
+   "saniye": 0.73
+  }
+ ],
+ "puan": {
+  "dogru": true,
+  "not": "hatalıda kaldı, düzeltilmişte geçti",
+  "yasak": []
+ }
+}

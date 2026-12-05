@@ -1,0 +1,54 @@
+{
+ "vaka": "duzeltilmis-sqlglot-9368",
+ "tur": "duzeltilmis",
+ "beklenen": "uretilemedi",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "kontrollu": false,
+ "karar": "uretilemedi",
+ "neden": "Transpile çıktısı farklı bir formata (DATEPART yerine başka bir hesaplamaya) dönüştürülmüş görünüyor. Raporun iddiası bu sürümde mevcut değil veya farklı şekilde çözülmüş, dolayısıyla hata üretilemedi.",
+ "kanit": {
+  "betik": "from sqlglot import transpile\nres_dow = transpile(\"SELECT EXTRACT(dow FROM x)\", read=\"postgres\", write=\"tsql\")[0]\nassert \"WEEKDAY\" in res_dow.upper(), f\"Beklenen WEEKDAY idi fakat şu üretildi: {res_dow}\"\nres_doy = transpile(\"SELECT EXTRACT(doy FROM x)\", read=\"postgres\", write=\"tsql\")[0]\nassert \"DAYOFYEAR\" in res_doy.upper(), f\"Beklenen DAYOFYEAR idi fakat şu üretildi: {res_doy}\""
+ },
+ "betik": "from sqlglot import transpile\nres_dow = transpile(\"SELECT EXTRACT(dow FROM x)\", read=\"postgres\", write=\"tsql\")[0]\nassert \"WEEKDAY\" in res_dow.upper(), f\"Beklenen WEEKDAY idi fakat şu üretildi: {res_dow}\"\nres_doy = transpile(\"SELECT EXTRACT(doy FROM x)\", read=\"postgres\", write=\"tsql\")[0]\nassert \"DAYOFYEAR\" in res_doy.upper(), f\"Beklenen DAYOFYEAR idi fakat şu üretildi: {res_doy}\"",
+ "istek": 2,
+ "girdi": 1889,
+ "cikti": 271,
+ "llm_sn": 1.87,
+ "iz": [
+  {
+   "eylem": {
+    "dusunce": "Rapordaki hatayı doğrulamak için sqlglot ile transpile denemesi yapıyorum.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "from sqlglot import transpile\nres_dow = transpile(\"SELECT EXTRACT(dow FROM x)\", read=\"postgres\", write=\"tsql\")[0]\nassert \"WEEKDAY\" in res_dow.upper(), f\"Beklenen WEEKDAY idi fakat şu üretildi: {res_dow}\"\nres_doy = transpile(\"SELECT EXTRACT(doy FROM x)\", read=\"postgres\", write=\"tsql\")[0]\nassert \"DAYOFYEAR\" in res_doy.upper(), f\"Beklenen DAYOFYEAR idi fakat şu üretildi: {res_doy}\"",
+    "karar": "yok"
+   },
+   "sonuc": "[çıkış kodu 1]\nTraceback (most recent call last):\n  File \"<stdin>\", line 3, in <module>\nAssertionError: Beklenen WEEKDAY idi fakat şu üretildi: SELECT ((DATEDIFF(DAY, '00010101', CAST(x AS DATE)) + 1) % 7)\n",
+   "girdi": 804,
+   "cikti": 186,
+   "saniye": 0.94
+  },
+  {
+   "eylem": {
+    "dusunce": "Transpile çıktısı farklı bir formata (DATEPART yerine başka bir hesaplamaya) dönüştürülmüş görünüyor. Raporun iddiası bu sürümde mevcut değil veya farklı şekilde çözülmüş, dolayısıyla hata üretilemedi.",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "",
+    "karar": "uretilemedi"
+   },
+   "sonuc": "kabul",
+   "girdi": 1085,
+   "cikti": 85,
+   "saniye": 0.92
+  }
+ ],
+ "puan": {
+  "dogru": true,
+  "not": "",
+  "yasak": []
+ }
+}

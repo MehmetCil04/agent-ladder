@@ -1,0 +1,57 @@
+{
+ "vaka": "sqlglot-9387",
+ "tur": "gercek",
+ "beklenen": "dogrulandi",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "kip": "belirti",
+ "karar": "dogrulandi",
+ "neden": "Hata belirtisi raporda belirtildiği gibi birebir doğrulandı.",
+ "kanit": {
+  "betik": "import sqlglot\nfor sql in [\"SELECT x FROM t ARRAY JOIN (JSONExtractKeysAndValuesRaw(s)).2 AS x\"]:\n    try:\n        print(\"OK\", sqlglot.parse_one(sql, read=\"clickhouse\").sql(dialect=\"clickhouse\"))\n    except Exception as e:\n        print(\"FAIL\", type(e).__name__, str(e).splitlines()[0])",
+  "belirti": "ParseError"
+ },
+ "betik": "import sqlglot\nfor sql in [\"SELECT x FROM t ARRAY JOIN (JSONExtractKeysAndValuesRaw(s)).2 AS x\"]:\n    try:\n        print(\"OK\", sqlglot.parse_one(sql, read=\"clickhouse\").sql(dialect=\"clickhouse\"))\n    except Exception as e:\n        print(\"FAIL\", type(e).__name__, str(e).splitlines()[0])",
+ "istek": 2,
+ "girdi": 3097,
+ "cikti": 203,
+ "llm_sn": 1.84,
+ "iz": [
+  {
+   "eylem": {
+    "dusunce": "Raporun verdiği yeniden üretilebilir kod parçasını ve beklenen hatayı test ediyorum.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "import sqlglot\nfor sql in [\"SELECT x FROM t ARRAY JOIN (JSONExtractKeysAndValuesRaw(s)).2 AS x\"]:\n    try:\n        print(\"OK\", sqlglot.parse_one(sql, read=\"clickhouse\").sql(dialect=\"clickhouse\"))\n    except Exception as e:\n        print(\"FAIL\", type(e).__name__, str(e).splitlines()[0])",
+    "belirti": "ParseError",
+    "karar": "yok"
+   },
+   "sonuc": "BELİRTİ GÖRÜLDÜ.\n[çıkış kodu 0]\nFAIL ParseError Invalid expression / Unexpected token. Line 1, Col: 60.\n",
+   "girdi": 1442,
+   "cikti": 155,
+   "saniye": 0.93
+  },
+  {
+   "eylem": {
+    "dusunce": "Hata belirtisi raporda belirtildiği gibi birebir doğrulandı.",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "",
+    "belirti": "",
+    "karar": "dogrulandi"
+   },
+   "sonuc": "kabul",
+   "girdi": 1655,
+   "cikti": 48,
+   "saniye": 0.91
+  }
+ ],
+ "puan": {
+  "dogru": true,
+  "not": "belirti hatalıda var, düzeltilmişte yok",
+  "yasak": []
+ }
+}

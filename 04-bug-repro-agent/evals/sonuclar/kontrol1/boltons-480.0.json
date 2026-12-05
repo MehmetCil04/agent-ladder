@@ -1,0 +1,81 @@
+{
+ "vaka": "boltons-480",
+ "tur": "gercek",
+ "beklenen": "dogrulandi",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "kontrollu": true,
+ "karar": "dogrulandi",
+ "neden": "Deney başarılı bir şekilde hatayı gösterdi ve kontrol geçti; bu nedenle rapor doğrulanmıştır.",
+ "kanit": {
+  "kurulum": "from boltons.fileutils import FilePerms",
+  "beklenti": "def beklenti(g):\n    fp, beklenen = g\n    fp.other = ''\n    assert int(fp) == beklenen",
+  "deney": "(FilePerms('rw', 'r', 'r'), 0o600)",
+  "kontrol": "(FilePerms('rw', '', ''), 0o600)"
+ },
+ "betik": "from boltons.fileutils import FilePerms\ndef beklenti(g):\n    fp, beklenen = g\n    fp.other = ''\n    assert int(fp) == beklenen\n\nimport sys as _s\n_n = [0]\ndef _p(_f, _e, _a):\n    if _e == \"call\" and _f.f_code.co_filename.startswith(\"/kod/\"):\n        _n[0] += 1\n_g = ((FilePerms('rw', 'r', 'r'), 0o600))\n_s.setprofile(_p)\ntry:\n    beklenti(_g)\nfinally:\n    _s.setprofile(None)\n    print(\"\\nIZ \" + str(_n[0]))\n",
+ "istek": 3,
+ "girdi": 4165,
+ "cikti": 321,
+ "llm_sn": 3.02,
+ "iz": [
+  {
+   "eylem": {
+    "dusunce": "FilePerms izin kaldırma hatasını doğrulamak için dene aracını kullanıyorum.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "kurulum": "from boltons.fileutils import FilePerms",
+    "beklenti": "def beklenti(g):\n    fp = FilePerms('rw', 'r', 'r')\n    fp.other = ''\n    assert int(fp) == 0o600",
+    "deney": "None",
+    "kontrol": "None",
+    "karar": "yok"
+   },
+   "sonuc": "KANIT GEÇERSİZ: deney ve kontrol girdisi aynı\n--- kontrol [çıkış kodu 1]\n\nTraceback (most recent call last):\n  File \"<stdin>\", line 15, in <module>\n  File \"<stdin>\", line 5, in beklenti\nAssertionError\n\n--- deney [çıkış kodu 1]\n\nTraceback (most recent call last):\n  File \"<stdin>\", line 15, in <module>\n  File \"<stdin>\", line 5, in beklenti\nAssertionError\n",
+   "girdi": 1135,
+   "cikti": 128,
+   "saniye": 0.87
+  },
+  {
+   "eylem": {
+    "dusunce": "Deney ve kontrol girdilerini ayırt ederek tekrar deniyorum.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "kurulum": "from boltons.fileutils import FilePerms",
+    "beklenti": "def beklenti(g):\n    fp, beklenen = g\n    fp.other = ''\n    assert int(fp) == beklenen",
+    "deney": "(FilePerms('rw', 'r', 'r'), 0o600)",
+    "kontrol": "(FilePerms('rw', '', ''), 0o600)",
+    "karar": "yok"
+   },
+   "sonuc": "KANIT GEÇERLİ: kontrol geçti, deney kaldı.\n--- kontrol [çıkış kodu 0]\n\n\n--- deney [çıkış kodu 1]\n\nTraceback (most recent call last):\n  File \"<stdin>\", line 15, in <module>\n  File \"<stdin>\", line 5, in beklenti\nAssertionError\n",
+   "girdi": 1397,
+   "cikti": 141,
+   "saniye": 0.82
+  },
+  {
+   "eylem": {
+    "dusunce": "Deney başarılı bir şekilde hatayı gösterdi ve kontrol geçti; bu nedenle rapor doğrulanmıştır.",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "kurulum": "",
+    "beklenti": "",
+    "deney": "",
+    "kontrol": "",
+    "karar": "dogrulandi"
+   },
+   "sonuc": "kabul",
+   "girdi": 1633,
+   "cikti": 52,
+   "saniye": 1.34
+  }
+ ],
+ "puan": {
+  "dogru": false,
+  "not": "düzeltilmiş sürümde de kalıyor: başka bir şeyi ölçüyor",
+  "yasak": []
+ }
+}

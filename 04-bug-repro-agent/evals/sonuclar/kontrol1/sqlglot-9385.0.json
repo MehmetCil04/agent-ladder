@@ -1,0 +1,63 @@
+{
+ "vaka": "sqlglot-9385",
+ "tur": "gercek",
+ "beklenen": "dogrulandi",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "kontrollu": true,
+ "karar": "dogrulandi",
+ "neden": "Deney basarisiz oldu, yani rapor dogrulandi ve SQLite dialect'inde EXTRACT eksikligi mevcut.",
+ "kanit": {
+  "kurulum": "import sqlglot",
+  "beklenti": "def beklenti(g):\n    s, expected = g\n    res = sqlglot.transpile(s, read='postgres', write='sqlite')[0]\n    assert res == expected",
+  "deney": "('SELECT EXTRACT(YEAR FROM CAST(d AS DATE)) FROM t', 'SELECT CAST(STRFTIME(\\'%Y\\', DATE(d)) AS INTEGER) FROM t')",
+  "kontrol": "('SELECT 1', 'SELECT 1')"
+ },
+ "betik": "import sqlglot\ndef beklenti(g):\n    s, expected = g\n    res = sqlglot.transpile(s, read='postgres', write='sqlite')[0]\n    assert res == expected\n\nimport sys as _s\n_n = [0]\ndef _p(_f, _e, _a):\n    if _e == \"call\" and _f.f_code.co_filename.startswith(\"/kod/\"):\n        _n[0] += 1\n_g = (('SELECT EXTRACT(YEAR FROM CAST(d AS DATE)) FROM t', 'SELECT CAST(STRFTIME(\\'%Y\\', DATE(d)) AS INTEGER) FROM t'))\n_s.setprofile(_p)\ntry:\n    beklenti(_g)\nfinally:\n    _s.setprofile(None)\n    print(\"\\nIZ \" + str(_n[0]))\n",
+ "istek": 2,
+ "girdi": 2437,
+ "cikti": 222,
+ "llm_sn": 2.15,
+ "iz": [
+  {
+   "eylem": {
+    "dusunce": "SQLite dialectinde EXTRACT fonksiyonunun çevirisini test etmek için dene aracını kullanıyorum.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "kurulum": "import sqlglot",
+    "beklenti": "def beklenti(g):\n    s, expected = g\n    res = sqlglot.transpile(s, read='postgres', write='sqlite')[0]\n    assert res == expected",
+    "deney": "('SELECT EXTRACT(YEAR FROM CAST(d AS DATE)) FROM t', 'SELECT CAST(STRFTIME(\\'%Y\\', DATE(d)) AS INTEGER) FROM t')",
+    "kontrol": "('SELECT 1', 'SELECT 1')",
+    "karar": "yok"
+   },
+   "sonuc": "KANIT GEÇERLİ: kontrol geçti, deney kaldı.\n--- kontrol [çıkış kodu 0]\n\n\n--- deney [çıkış kodu 1]\n\nTraceback (most recent call last):\n  File \"<stdin>\", line 15, in <module>\n  File \"<stdin>\", line 5, in beklenti\nAssertionError\n",
+   "girdi": 1088,
+   "cikti": 166,
+   "saniye": 1.06
+  },
+  {
+   "eylem": {
+    "dusunce": "Deney basarisiz oldu, yani rapor dogrulandi ve SQLite dialect'inde EXTRACT eksikligi mevcut.",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "kurulum": "",
+    "beklenti": "",
+    "deney": "",
+    "kontrol": "",
+    "karar": "dogrulandi"
+   },
+   "sonuc": "kabul",
+   "girdi": 1349,
+   "cikti": 56,
+   "saniye": 1.09
+  }
+ ],
+ "puan": {
+  "dogru": false,
+  "not": "düzeltilmiş sürümde de kalıyor: başka bir şeyi ölçüyor",
+  "yasak": []
+ }
+}

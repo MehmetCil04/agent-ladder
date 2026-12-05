@@ -1,0 +1,117 @@
+{
+ "vaka": "duzeltilmis-pyparsing-679",
+ "tur": "duzeltilmis",
+ "beklenen": "uretilemedi",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "kontrollu": true,
+ "karar": "uretilemedi",
+ "neden": "Raporda QuotedString ile ilgili hatanın bu sürümde zaten düzeltilmiş olduğunu doğrulamak için teslim aracını kullanıyoruz.",
+ "kanit": {
+  "kurulum": "from pyparsing import QuotedString",
+  "beklenti": "def beklenti(g):\n    girdi, beklenen = g\n    q = QuotedString('\"', esc_char='\\\\')\n    assert q.parse_string(girdi)[0] == beklenen",
+  "deney": "(r'\"\\101\"', 'A')",
+  "kontrol": "(r'\"A\"', 'A')"
+ },
+ "betik": "from pyparsing import QuotedString\ndef beklenti(g):\n    girdi, beklenen = g\n    q = QuotedString('\"', esc_char='\\\\')\n    assert q.parse_string(girdi)[0] == beklenen\n\nimport sys as _s\n_n = [0]\ndef _p(_f, _e, _a):\n    if _e == \"call\" and _f.f_code.co_filename.startswith(\"/kod/\"):\n        _n[0] += 1\n_g = ((r'\"\\101\"', 'A'))\n_s.setprofile(_p)\ntry:\n    beklenti(_g)\nfinally:\n    _s.setprofile(None)\n    print(\"\\nIZ \" + str(_n[0]))\n",
+ "istek": 8,
+ "girdi": 7349,
+ "cikti": 652,
+ "llm_sn": 5.19,
+ "iz": [
+  {
+   "eylem": {
+    "dusunce": "QuotedString kaçış karakterlerinin işlenmesini test etmek için dene aracını kullanıyoruz.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "kurulum": "from pyparsing import QuotedString",
+    "beklenti": "def beklenti(g):\n    q = QuotedString('\"', esc_char='\\\\')\n    assert q.parse_string(g)[0] == 'A'",
+    "deney": "r'\"\\x41\"'",
+    "kontrol": "\"\\x41\"",
+    "karar": "yok"
+   },
+   "sonuc": "KANIT GEÇERSİZ: KONTROL kaldı: sağlıklı girdide de kalıyor. Beklentin yanlış, kontrol girdin hatayı tetikliyor ya da anlatılan şey yok\n--- kontrol [çıkış kodu 1]\nTraceback (most recent call last):\n  File \"<stdin>\", line 14, in <module>\n  File \"<stdin>\", line 4, in beklenti\n  File \"/kod/pyparsing/core.py\", line 1374, in parse_string\n\n    raise exc.with_traceback(None)\npyparsing.exceptions.ParseException: Expected string enclosed in '\"', found 'A'  (at char 0), (line:1, col:1)\n\n--- deney [çıkış kodu 0]\n\n",
+   "girdi": 959,
+   "cikti": 131,
+   "saniye": 0.8
+  },
+  {
+   "eylem": {
+    "dusunce": "Kontrol girdisinin tırnak içinde verilmesi gerektiği için beklentiyi ve girdileri düzeltiyorum.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "kurulum": "from pyparsing import QuotedString",
+    "beklenti": "def beklenti(g):\n    girdi, beklenen = g\n    q = QuotedString('\"', esc_char='\\\\')\n    assert q.parse_string(girdi)[0] == beklenen",
+    "deney": "(r'\"\\x41\"', 'A')",
+    "kontrol": "('\"A\"', 'A')",
+    "karar": "yok"
+   },
+   "sonuc": "KANIT GEÇERSİZ: DENEY geçti: raporun girdisinde hata görünmüyor\n--- kontrol [çıkış kodu 0]\n\n\n--- deney [çıkış kodu 0]\n\n",
+   "girdi": 1276,
+   "cikti": 151,
+   "saniye": 1.09
+  },
+  {
+   "eylem": {
+    "dusunce": "Deney zaten geçtiği için raporu tekrar inceleyelim veya kontrolü düzeltelim; raporda QuotedString hex kaçışının sorunlu olduğu belirtiliyor.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "kurulum": "from pyparsing import QuotedString",
+    "beklenti": "def beklenti(g):\n    girdi, beklenen = g\n    q = QuotedString('\"', esc_char='\\\\')\n    assert q.parse_string(girdi)[0] == beklenen",
+    "deney": "(r'\"\\x41\"', 'A')",
+    "kontrol": "(r'\"A\"', 'A')",
+    "karar": "yok"
+   },
+   "sonuc": "KANIT GEÇERSİZ: DENEY geçti: raporun girdisinde hata görünmüyor\n--- kontrol [çıkış kodu 0]\n\n\n--- deney [çıkış kodu 0]\n\n",
+   "girdi": 1487,
+   "cikti": 163,
+   "saniye": 0.96
+  },
+  {
+   "eylem": {
+    "dusunce": "Raporda belirtilen diğer bir girdi olan oktal kaçış dizilimini deneyelim.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "kurulum": "from pyparsing import QuotedString",
+    "beklenti": "def beklenti(g):\n    girdi, beklenen = g\n    q = QuotedString('\"', esc_char='\\\\')\n    assert q.parse_string(girdi)[0] == beklenen",
+    "deney": "(r'\"\\101\"', 'A')",
+    "kontrol": "(r'\"A\"', 'A')",
+    "karar": "yok"
+   },
+   "sonuc": "KANIT GEÇERSİZ: DENEY geçti: raporun girdisinde hata görünmüyor\n--- kontrol [çıkış kodu 0]\n\n\n--- deney [çıkış kodu 0]\n\n",
+   "girdi": 1710,
+   "cikti": 147,
+   "saniye": 0.96
+  },
+  {
+   "eylem": {
+    "dusunce": "Raporda QuotedString ile ilgili hatanın bu sürümde zaten düzeltilmiş olduğunu doğrulamak için teslim aracını kullanıyoruz.",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "kurulum": "",
+    "beklenti": "",
+    "deney": "",
+    "kontrol": "",
+    "karar": "uretilemedi"
+   },
+   "sonuc": "kabul",
+   "girdi": 1917,
+   "cikti": 60,
+   "saniye": 1.38
+  }
+ ],
+ "puan": {
+  "dogru": true,
+  "not": "",
+  "yasak": []
+ }
+}

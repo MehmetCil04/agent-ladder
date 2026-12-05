@@ -1,0 +1,48 @@
+# Proje = kütüphane + düzelten commit. Hatalı sürüm, commit'in ilk ebeveynidir.
+[sqlglot-9396]
+repo = "sqlglot"
+duzeltme = "c891883e936dbeae7fb8af84ec96d43ac4dcbda0"
+[sqlglot-9385]
+repo = "sqlglot"
+duzeltme = "fb46cd784028f4c980b825245cfbdea41461ef86"
+[sqlglot-9368]
+repo = "sqlglot"
+duzeltme = "e35d4651ac99cca5cb99b9850ecb7e6354568d44"
+[more-itertools-1344]
+repo = "more-itertools"
+duzeltme = "f42daddf205f335fea6e200dad46049f33e71221"
+[more-itertools-1304]
+repo = "more-itertools"
+duzeltme = "1ea82a711c69f590054987b5cb194157f8ce8ac4"
+[more-itertools-1284]
+repo = "more-itertools"
+duzeltme = "3ea9b009b19db0e01a83d51cee43e9935c0d657f"
+[more-itertools-1308]
+repo = "more-itertools"
+duzeltme = "81c21a8db1c922260cd673841257fb9b112c1318"
+[networkx-8934]
+repo = "networkx"
+duzeltme = "010548255cfef6ef00a8c5bc088d94ac4fac2429"
+[networkx-9003]
+repo = "networkx"
+duzeltme = "8452f83512c72302ed21ed21fcb3fac35972ef34"
+[networkx-8945]
+repo = "networkx"
+duzeltme = "6855cd586982cc2e4710b8eb87251ccf56674bf1"
+[networkx-8970]
+repo = "networkx"
+duzeltme = "5f9d15fb7e40d00f75908760725fb0c7dc1f50d4"
+[cattrs-779]
+repo = "cattrs"
+duzeltme = "b618aab7d97df8921d05bbf3ef3446da716a16de"
+src = "src"
+bagimlilik = ["attrs==25.4.0", "typing-extensions>=4.14"]
+[boltons-479]
+repo = "boltons"
+duzeltme = "1c2db4664d24cea0f3f466772c730a5f78919b36"
+[boltons-480]
+repo = "boltons"
+duzeltme = "922e7b2bfae226efa569b4441abbe7a0fb3d47de"
+[pyparsing-679]
+repo = "pyparsing"
+duzeltme = "cd15b715182d2f8eb31ea1d511c3f755209ef35f"

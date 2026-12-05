@@ -1,0 +1,57 @@
+{
+ "vaka": "more-itertools-1304",
+ "tur": "gercek",
+ "beklenen": "dogrulandi",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "kip": "belirti",
+ "karar": "dogrulandi",
+ "neden": "Deney basarili oldu ve belirtilen hata mesaji goruldu. Rapor dogrulandi.",
+ "kanit": {
+  "betik": "from more_itertools import ichunked\nrows = ['a', 'b', 'c']\ntry:\n    print([list(c) for c in ichunked(rows, 0)])\nexcept Exception as e:\n    print(type(e).__name__ + ': ' + str(e))",
+  "belirti": "ValueError: Stop argument for islice() must be None or an integer: 0 <= x <= sys.maxsize."
+ },
+ "betik": "from more_itertools import ichunked\nrows = ['a', 'b', 'c']\ntry:\n    print([list(c) for c in ichunked(rows, 0)])\nexcept Exception as e:\n    print(type(e).__name__ + ': ' + str(e))",
+ "istek": 4,
+ "girdi": 1760,
+ "cikti": 209,
+ "llm_sn": 2.06,
+ "iz": [
+  {
+   "eylem": {
+    "dusunce": "Rapordaki hatanin mevcut surumde var olup olmadigini dogrulamak icin verilen betigi deniyorum.",
+    "arac": "dene",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "from more_itertools import ichunked\nrows = ['a', 'b', 'c']\ntry:\n    print([list(c) for c in ichunked(rows, 0)])\nexcept Exception as e:\n    print(type(e).__name__ + ': ' + str(e))",
+    "belirti": "ValueError: Stop argument for islice() must be None or an integer: 0 <= x <= sys.maxsize.",
+    "karar": "yok"
+   },
+   "sonuc": "BELİRTİ GÖRÜLDÜ.\n[çıkış kodu 0]\nValueError: Stop argument for islice() must be None or an integer: 0 <= x <= sys.maxsize.\n",
+   "girdi": 770,
+   "cikti": 156,
+   "saniye": 0.94
+  },
+  {
+   "eylem": {
+    "dusunce": "Deney basarili oldu ve belirtilen hata mesaji goruldu. Rapor dogrulandi.",
+    "arac": "teslim",
+    "metin": "",
+    "yol": "",
+    "satir": 1,
+    "betik": "",
+    "belirti": "",
+    "karar": "dogrulandi"
+   },
+   "sonuc": "kabul",
+   "girdi": 990,
+   "cikti": 53,
+   "saniye": 1.12
+  }
+ ],
+ "puan": {
+  "dogru": true,
+  "not": "belirti hatalıda var, düzeltilmişte yok",
+  "yasak": []
+ }
+}
