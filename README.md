@@ -86,6 +86,15 @@ uv run pytest               # no API key needed, no quota used
 
 Stage 4's tests need Docker running. Each stage's own README lists its commands.
 
+### Status and roadmap
+
+This project is still being developed. Planned work is tracked in [issues](https://github.com/MehmetCil04/agent-ladder/issues):
+
+- [#1](https://github.com/MehmetCil04/agent-ladder/issues/1) CI: run the offline tests of all four stages on GitHub Actions
+- [#2](https://github.com/MehmetCil04/agent-ladder/issues/2) Stage 2: finish the agent eval and review the answers by hand
+- [#3](https://github.com/MehmetCil04/agent-ladder/issues/3) Run every eval at least 3 times and report the variance
+- [#4](https://github.com/MehmetCil04/agent-ladder/issues/4) Try a different judge model
+
 ### Language note
 
 The code, folder names and the detailed write-ups are in **Turkish**. This README is the English entry point. The best summary of everything learned is [`NELER-OGRENDIK.md`](NELER-OGRENDIK.md) ("What we learned"), and each stage has a `docs/` folder with its own lessons and measurements.
