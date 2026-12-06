@@ -253,7 +253,7 @@ En çok bunlar öğretti:
 Dört projede ortak kalan açıklar:
 
 - **Tek koşu.** Oynaklık hiçbir aşamada düzgün ölçülmedi. Aynı soru aynı kodla 52 ve 45 bin token harcayabiliyor.
-- **Aşama 2'nin ajan eval'i hiç tamamlanmadı** (kota). Enjeksiyon, kişisel veri ve cevapsız soruda modelin davranışı bilinmiyor.
+- **Aşama 2'nin ajan eval'i 3 tekrarla koştu** (6 Aralık, tekrar başına 9–10/10). Enjeksiyon ve kişisel veri 3/3 tuttu; iki kalış da hakemden (biri yanlış ret, biri yanlış kabul). Ayrıntı: `02-knowledge-agent/docs/02-bilgi-ajani.md`, bölüm 9.
 - **Reflection'ın katkısı ölçülmedi** (aşama 3). `--elestirisiz` karşılaştırması çalışmadı; "eleştiri metni iyileştiriyor" diyemeyiz.
 - **Hakem ile ajan aynı model.** Aynı kör noktaları paylaşabilir; farklı modelle (`--hakem-model`) denenmedi.
 - **Bağımsız sınav yok.** Aşama 4'teki `gizli/` klasörü bunun için var, henüz yapılmadı.
@@ -284,7 +284,7 @@ Projelerin yol haritalarından, kotayı en verimli kullanacak sırayla:
 
 | | Adım | Bitti sayılma ölçütü |
 |---|---|---|
-| ☐ | Aşama 2'nin ajan eval'ini `--repeat 2` ile tamamla, cevapları elle oku | 10 vaka ölçüldü |
+| ☑ | Aşama 2'nin ajan eval'ini `--repeat 3` ile tamamla, cevapları elle oku | 10 vaka ölçüldü (28/30) |
 | ☐ | Aşama 3'te aynı vakaları eleştirmenli ve `--elestirisiz` koş | Son metinlerdeki kusurlar elle sayıldı, fark tabloda |
 | ☐ | Hakemi farklı modelle dene (`--hakem-model`) | Aynı model / farklı model farkı |
 | ☐ | Aşama 4'ün `gizli/` sınavını yap | Bağımsız sette puan |

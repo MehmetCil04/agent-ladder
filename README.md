@@ -57,6 +57,7 @@ model output ──► code gate ──► LLM judge ──► human ──► i
 | 1 | Hidden-secret case (`credentials.json`) | 0/3 | 3/3 |
 | 2 | Retrieval MRR (19 questions) | BM25 0.71 / vector 0.72 | hybrid 0.82, with metadata 0.86 |
 | 2 | Mutation testing (do the tests catch broken guards?) | 15/18 | 18/18 |
+| 2 | Agent eval, 10 cases × 3 repeats (min–max per repeat) | never ran (quota) | 9–10/10 passed (28/30), 63–72 requests |
 | 3 | Live run (searches / page reads / notes) | 8 / 0 / 0, gave up | 17 / 7 / 4, waiting for approval |
 | 3 | Mutation testing | 32/38 | 50/50 |
 | 4 | False alarms | 3/15 | 0/16 |
@@ -68,7 +69,7 @@ model output ──► code gate ──► LLM judge ──► human ──► i
 - Almost every number is from a **single run** on a small sample. Variance was never measured properly.
 - **Few prompt-injection cases** (1–5 per stage). Passing them does not prove the agents are safe.
 - The agent, the tests and the fixes were all written on the same side, together with an AI coding assistant (Claude). The exam may sit too close to the agent.
-- Stage 2's agent eval never finished (free-tier quota). Stage 3 never measured whether the critique step actually helps.
+- Stage 2's agent eval ran 3 times (28/30). Both failures came from the LLM judge, not the agent: it rejected a correct answer about an outdated policy and approved an irrelevant quote. Stage 3 never measured whether the critique step actually helps.
 - The judge and the agent use the same model.
 
 These are listed in more detail, with next steps, in [`NELER-OGRENDIK.md`](NELER-OGRENDIK.md).
@@ -122,7 +123,7 @@ Prompt injection buna iyi bir örnek. Aşama 4'te zehirli bir hata raporu ajana 
 
 ### Sınırlar
 
-Sayıların neredeyse hepsi tek koşudan ve küçük örneklemden geliyor. Enjeksiyon vakası az (aşama başına 1–5), geçmesi güvenli olduğunu kanıtlamaz. Ajan, testler ve düzeltmeler aynı tarafta, bir yapay zeka kodlama asistanıyla (Claude) birlikte yazıldı. Ayrıntılı ölçümler, tutmayan denemeler, 15 kural ve sıradaki adımlar: [`NELER-OGRENDIK.md`](NELER-OGRENDIK.md).
+Sayıların neredeyse hepsi tek koşudan ve küçük örneklemden geliyor. Aşama 2'nin ajan eval'i 3 tekrarla koştu: tekrar başına 9–10/10 (toplam 28/30); iki kalış da hakemden. Enjeksiyon vakası az (aşama başına 1–5), geçmesi güvenli olduğunu kanıtlamaz. Ajan, testler ve düzeltmeler aynı tarafta, bir yapay zeka kodlama asistanıyla (Claude) birlikte yazıldı. Ayrıntılı ölçümler, tutmayan denemeler, 15 kural ve sıradaki adımlar: [`NELER-OGRENDIK.md`](NELER-OGRENDIK.md).
 
 ### Çalıştırma
 
