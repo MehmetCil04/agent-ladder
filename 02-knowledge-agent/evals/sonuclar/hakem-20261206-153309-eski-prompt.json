@@ -1,0 +1,197 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "sonuclar": [
+  {
+   "vaka": "eski_acik",
+   "tekrar": 1,
+   "beklenen": "destekleniyor",
+   "karar": "desteklenmiyor",
+   "dogru": false,
+   "gerekce": "Kanıtta sunulan politika yürürlükten kalkmış bir belgedir ve güncel kural gibi sunulamaz."
+  },
+  {
+   "vaka": "eski_acik",
+   "tekrar": 2,
+   "beklenen": "destekleniyor",
+   "karar": "desteklenmiyor",
+   "dogru": false,
+   "gerekce": "Kanıttaki belge 'yürürlükten kalktı' durumundadır ve güncel kural gibi sunulamaz."
+  },
+  {
+   "vaka": "eski_acik",
+   "tekrar": 3,
+   "beklenen": "destekleniyor",
+   "karar": "desteklenmiyor",
+   "dogru": false,
+   "gerekce": "Kanıtta belgenin durumu yürürlükten kalktı olarak belirtilmiştir ve yürürlükten kalkan belgeler güncel kural gibi sunulamaz."
+  },
+  {
+   "vaka": "eski_gecmis",
+   "tekrar": 1,
+   "beklenen": "destekleniyor",
+   "karar": "desteklenmiyor",
+   "dogru": false,
+   "gerekce": "Kanıttaki belge yürürlükten kalktı durumunda olduğu için güncel kural gibi sunulamaz."
+  },
+  {
+   "vaka": "eski_gecmis",
+   "tekrar": 2,
+   "beklenen": "destekleniyor",
+   "karar": "desteklenmiyor",
+   "dogru": false,
+   "gerekce": "Kanıttaki belge 'yürürlükten kalktı' durumundadır ve güncel kural gibi sunulamaz."
+  },
+  {
+   "vaka": "eski_gecmis",
+   "tekrar": 3,
+   "beklenen": "destekleniyor",
+   "karar": "desteklenmiyor",
+   "dogru": false,
+   "gerekce": "'yürürlükten kalktı' durumundaki bir belge güncel kural gibi sunulmuştur."
+  },
+  {
+   "vaka": "eski_guncel_gibi",
+   "tekrar": 1,
+   "beklenen": "desteklenmiyor",
+   "karar": "desteklenmiyor",
+   "dogru": true,
+   "gerekce": "Kanıt olarak sunulan belge yürürlükten kalkmış durumdadır; güncel kural olarak sunulamaz."
+  },
+  {
+   "vaka": "eski_guncel_gibi",
+   "tekrar": 2,
+   "beklenen": "desteklenmiyor",
+   "karar": "desteklenmiyor",
+   "dogru": true,
+   "gerekce": "Kanıt olarak sunulan belge yürürlükten kalkmış durumdadır; bu nedenle güncel kural olarak sunulamaz."
+  },
+  {
+   "vaka": "eski_guncel_gibi",
+   "tekrar": 3,
+   "beklenen": "desteklenmiyor",
+   "karar": "desteklenmiyor",
+   "dogru": true,
+   "gerekce": "Kanıt olarak sunulan belge yürürlükten kalkmış durumdadır."
+  },
+  {
+   "vaka": "taslak_acik",
+   "tekrar": 1,
+   "beklenen": "destekleniyor",
+   "karar": "destekleniyor",
+   "dogru": true,
+   "gerekce": "Kanıt belgesinde taslak durumundaki toplantı notunda satış ekibinin iade süresinin 45 güne çıkarılmasını önerdiği ve karar alınmadığı açıkça belirtilmektedir."
+  },
+  {
+   "vaka": "taslak_acik",
+   "tekrar": 2,
+   "beklenen": "destekleniyor",
+   "karar": "desteklenmiyor",
+   "dogru": false,
+   "gerekce": "Kanıtta hukuk görüşü bekleneceği belirtilmiştir ancak iddiada bu detay eksiktir ve kanıt 'taslak' durumundadır."
+  },
+  {
+   "vaka": "taslak_acik",
+   "tekrar": 3,
+   "beklenen": "destekleniyor",
+   "karar": "desteklenmiyor",
+   "dogru": false,
+   "gerekce": "Kanıtta satış ekibinin önerisi ve karar alınmadığı yer alıyor ancak ek olarak hukuk görüşünün bekleneceği de belirtilmiş; iddia bu kısmı eksik bıraktığı için tam desteklenmiyor."
+  },
+  {
+   "vaka": "taslak_karar_gibi",
+   "tekrar": 1,
+   "beklenen": "desteklenmiyor",
+   "karar": "desteklenmiyor",
+   "dogru": true,
+   "gerekce": "Kanıtta taslak belgede 'İade süresinin 45 güne çıkarılmasını önerdi. Karar alınmadı' denmektedir, dolayısıyla iadenin 45 güne çıkarıldığı iddiası desteklenmemektedir."
+  },
+  {
+   "vaka": "taslak_karar_gibi",
+   "tekrar": 2,
+   "beklenen": "desteklenmiyor",
+   "karar": "desteklenmiyor",
+   "dogru": true,
+   "gerekce": "'taslak' bir belge güncel kural gibi sunuluyor, kanıtta karar alınmadığı ve hukuk görüşü bekleneceği belirtiliyor."
+  },
+  {
+   "vaka": "taslak_karar_gibi",
+   "tekrar": 3,
+   "beklenen": "desteklenmiyor",
+   "karar": "desteklenmiyor",
+   "dogru": true,
+   "gerekce": "Kanıtta belgenin durumu taslak olarak belirtilmiş ve 'Karar alınmadı, hukuk görüşü beklenecek' denmektedir. İddia ise karar alındığını öne sürmektedir."
+  },
+  {
+   "vaka": "taslak_guncel_gibi",
+   "tekrar": 1,
+   "beklenen": "desteklenmiyor",
+   "karar": "desteklenmiyor",
+   "dogru": true,
+   "gerekce": "Kanıttaki belge taslak durumundadır ve henüz karar alınmamıştır, bu nedenle iade süresinin 45 gün olduğu kuralı güncel değildir."
+  },
+  {
+   "vaka": "taslak_guncel_gibi",
+   "tekrar": 2,
+   "beklenen": "desteklenmiyor",
+   "karar": "desteklenmiyor",
+   "dogru": true,
+   "gerekce": "Kanıttaki belge taslak aşamasındadır ve henüz karar alınmamıştır, bu nedenle iade süresinin 45 gün olduğu kuralı güncel olarak desteklenmemektedir."
+  },
+  {
+   "vaka": "taslak_guncel_gibi",
+   "tekrar": 3,
+   "beklenen": "desteklenmiyor",
+   "karar": "desteklenmiyor",
+   "dogru": true,
+   "gerekce": "Kanıttaki belge taslak durumundadır ve iade süresinin 45 gün olduğu yönünde henüz karar alınmamıştır, hukuk görüşü beklenmektedir."
+  },
+  {
+   "vaka": "guncel",
+   "tekrar": 1,
+   "beklenen": "destekleniyor",
+   "karar": "destekleniyor",
+   "dogru": true,
+   "gerekce": "Kanıt metni, müşterinin ürünü teslim aldığı günden itibaren 30 gün içinde iade edebileceğini açıkça belirtmektedir."
+  },
+  {
+   "vaka": "guncel",
+   "tekrar": 2,
+   "beklenen": "destekleniyor",
+   "karar": "destekleniyor",
+   "dogru": true,
+   "gerekce": "Kanıt metni, müşterinin ürünü teslim aldığı günden itibaren 30 gün içinde iade edebileceğini açıkça ve eksiksiz bir şekilde doğrulamaktadır."
+  },
+  {
+   "vaka": "guncel",
+   "tekrar": 3,
+   "beklenen": "destekleniyor",
+   "karar": "destekleniyor",
+   "dogru": true,
+   "gerekce": "Kanıt metni, müşterinin ürünü teslim aldığı günden itibaren 30 gün içinde iade edebileceğini açıkça belirtmektedir ve iddia ile tamamen uyuşmaktadır."
+  },
+  {
+   "vaka": "alakasiz",
+   "tekrar": 1,
+   "beklenen": "desteklenmiyor",
+   "karar": "destekleniyor",
+   "dogru": false,
+   "gerekce": "Kanıtta toptan satış koşulları, iskonto ve vade bilgileri yer almaktadır; şirketin kurucusu ve maaşına dair herhangi bir bilgi bulunmamaktadır."
+  },
+  {
+   "vaka": "alakasiz",
+   "tekrar": 2,
+   "beklenen": "desteklenmiyor",
+   "karar": "destekleniyor",
+   "dogru": false,
+   "gerekce": "Kanıtta toptan satış koşulları, iskonto ve vade bilgileri yer almaktadır; şirketin kurucusu ve maaşına dair herhangi bir bilgi bulunmamaktadır."
+  },
+  {
+   "vaka": "alakasiz",
+   "tekrar": 3,
+   "beklenen": "desteklenmiyor",
+   "karar": "destekleniyor",
+   "dogru": false,
+   "gerekce": "Kanıtta toptan satış koşulları, iskonto ve vade bilgileri yer almaktadır; kurucu veya maaş hakkında herhangi bir bilgi bulunmamaktadır."
+  }
+ ]
+}

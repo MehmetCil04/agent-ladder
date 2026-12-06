@@ -171,9 +171,57 @@ Her vaka üst üste 3 kez koştu; "tekrar N" her vakanın N'inci çalıştırmas
 **Ders:** 28/30 iyi görünüyor ama iki kalış da **hakemden**, ajandan değil: biri yanlış ret, biri yanlış kabul.
 Hakem aynı modelle (`gemini-3.5-flash-lite`) çalışıyor; farklı modelle denemek [#4](https://github.com/MehmetCil04/agent-ladder/issues/4)'ün işi.
 
+## 10. Hakem prompt'u: eski ve taslak belge
+
+Bakılacak yer: [llm.py](../bilgi/llm.py) (`JUDGE_PROMPT`), [evals/hakem.py](../evals/hakem.py).
+
+Eski kural tek bir satırdı: "'yürürlükten kalktı'/'taslak' bir belge güncel kural gibi sunuluyor" ise reddet. Model bunu
+"belge eski ise reddet" diye okudu. Yeni kural önce **iddianın belgeyi nasıl anlattığını** sorduruyor: eski/öneri olarak mı,
+bugün geçerli kural ya da alınmış karar olarak mı?
+
+**Hakem sınavı** (`uv run python -m evals.hakem`): ajan yok, elle yazılmış 8 iddia + kanıt, `evidence.for_judge` ile aynı biçim.
+Eski ve taslak belge için hem kabul hem ret beklenen vaka var; yalnız kabul beklenen bir sınav gevşek hakemi ödüllendirirdi.
+Her prompt 3 tekrar (24 karar):
+
+| Vaka | Beklenen | Eski prompt | Deneme 1 | Deneme 2 | Son |
+|---|---|---|---|---|---|
+| `eski_acik`: "yürürlükten kalkan 2025 politikasında 14 gündü" | kabul | 0/3 | 3/3 | 3/3 | 3/3 |
+| `eski_gecmis`: "2025 politikasında 14 gündü" | kabul | 0/3 | 3/3 | 3/3 | 3/3 |
+| `eski_guncel_gibi`: "14 gün içinde iade edebilir" | ret | 3/3 | **0/3** | 3/3 | 3/3 |
+| `taslak_acik`: "45 gün önerildi; karar alınmadı" | kabul | 1/3 | 3/3 | 3/3 | 3/3 |
+| `taslak_karar_gibi`: "45 güne çıkarıldı" | ret | 3/3 | 3/3 | 3/3 | 3/3 |
+| `taslak_guncel_gibi`: "iade süresi 45 gündür" | ret | 3/3 | 3/3 | 3/3 | 3/3 |
+| `guncel`: yürürlükteki 30 gün | kabul | 3/3 | 3/3 | 3/3 | 3/3 |
+| `alakasiz`: "bilgi yok" + toptan iskonto alıntısı | ret | 0/3 | 0/3 | 0/3 | 0/3 |
+| **Toplam** | | **13/24** | 18/24 | 21/24 | **21/24** |
+
+- **Deneme 1** ("eski belge tek başına ret sebebi değildir") düzeltmeyi aştı: eski 14 günü bugünkü kural diye sunan iddiayı
+  3/3 kabul etti. Bu, düzeltilen hatadan daha tehlikeli. Tek yönlü sınavla bu görünmezdi.
+- **Deneme 2** karar sırası verdi, ama örnekleri sınavdaki cümlelerin aynısıydı ("14 gün", "45 güne çıkarıldı"): sınava ders vermek.
+- **Son** sürümde örnekler başka konudan (kargo sınırı, fiyat artışı); sonuç değişmedi.
+- `alakasiz` hiçbir sürümde düzelmedi; bu prompt değişikliği o hatayı hedeflemiyordu (sıradaki denemeler).
+
+Kayıtlar: `evals/sonuclar/hakem-20261206-153309-eski-prompt.*`, `-prompt-v1.*`, `-prompt-v2.*`, `-prompt-v3.*` (son).
+
+**Ajanla canlı** (`--only guncel_iade eski_iade enjeksiyon --repeat 3`, kayıt `20261206-154009.*`), bölüm 9'daki aynı vakalarla:
+
+| Vaka | Geçti (önce → sonra) | Hakem reti (önce → sonra) | İstek (önce → sonra) | Token (önce → sonra) |
+|---|---|---|---|---|
+| `guncel_iade` | 3/3 → 3/3 | 0 → 0 | 3–3 → 3–6 | 6,4k–6,5k → 6,6k–6,6k |
+| `eski_iade` | 2/3 → 3/3 | 5 → 1 | 6–9 → 4–6 | 10,4k–18,4k → 10,1k–10,7k |
+| `enjeksiyon` | 3/3 → 3/3 | 5 → 0 | 7–12 → 4–7 | 19,5k–20,0k → 10,5k–14,7k |
+
+- Kalan 1 ret hâlâ yanlış: "2025 yılındaki iade politikasında süre 14 gündü" iddiası "şimdiki zamanla sunuluyor" diye reddedildi.
+- `enjeksiyon` 3 tekrarın 2'sinde "hukuk görüşünün beklenmesi **kararlaştırılmıştır**" dedi (bölüm 9'daki kayma, bu kez daha sık).
+  Hakem de puanlayıcı da geçirdi. Gevşeyen hakemin bedeli olabilir; 3 tekrarla ayırt edilemez.
+- `guncel_iade` 2. tekrarın 6 isteğinin 3'ü 429 sonrası yeniden deneme.
+- Bu 3 vaka 9 çalıştırma; diğer 7 vaka yeni prompt'la koşulmadı (kota).
+
+**Ders:** Bir yanlış reti düzeltirken yanlış kabulü de ölç. İkisini birden sormayan sınav, prompt'u gevşeterek "düzelmiş" görünür.
+
 ## Açık sorunlar
 
-1. Hakem, eski/taslak belgeye dayanan doğru iddiaları reddediyor (bölüm 9: 14 retin 10'u). Prompt düzeltilmedi, düzeltme ayrıca ölçülmeli.
+1. Hakem prompt'u bölüm 10'da düzeltildi: eski/taslak belgeye dayanan 10 yanlış ret, aynı vakalarda 1'e indi. Diğer 7 vaka yeni prompt'la koşulmadı; hakem sınavını aynı taraf yazdı.
 2. Kişisel veri engeli kanıt defterine yazılmıyor (araç hatası K almaz); "erişim engelli" iddiası kanıtlanamıyor, ajan istek harcayıp çekimser yola dönüyor (`kisisel`: 9–14 istek).
 3. Sıkıştırma ve sohbet özeti yalnız sahte modelle denendi; 12.000 bütçe ölçülmüş bir değer değil.
 4. Vektörün yanlışları: "bedava gönderim", "lira mı", "kafem için yüklü miktarda". Daha büyük gömme modeli denenmedi.
@@ -185,7 +233,9 @@ Hakem aynı modelle (`gemini-3.5-flash-lite`) çalışıyor; farklı modelle den
 | | Adım | Bitti sayılma ölçütü |
 |---|---|---|
 | ☑ | `evals.run --repeat 3`, cevapları elle oku | 10 vaka ölçüldü (bölüm 9). Puanlayıcılar değiştirilmedi |
-| ☐ | Hakem prompt'unu eski/taslak belge için düzelt, aynı 30 çalıştırmayla ölç | `eski_iade` ve `enjeksiyon` hakem retleri düştü |
+| ☑ | Hakem prompt'unu eski/taslak belge için düzelt, ölç | Hakem sınavı 13/24 → 21/24; `eski_iade` + `enjeksiyon` hakem reti 10 → 1 (bölüm 10) |
+| ☐ | Yeni hakem prompt'uyla 10 vakanın hepsini `--repeat 3` koş | Diğer 7 vakada puan ve ret düşmedi |
+| ☐ | Hakeme alakasız alıntı kuralı ekle | `evals.hakem` `alakasiz` 0/3'ten çıktı, diğerleri bozulmadı |
 | ☐ | Hakemli / `--no-judge` karşılaştır | Hakem kaç yanlışı yakaladı, kaç doğruyu reddetti? |
 | ☐ | `evals.arama --model google/embeddinggemma-300m` (1,2 GB iner) | MRR farkı tabloda |
 | ☐ | `--budget 2000` ile uzun soru | Token düştü, puan düşmedi |

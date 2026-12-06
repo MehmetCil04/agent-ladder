@@ -1,0 +1,28 @@
+YANLIŞ  eski_acik            desteklenmiyor  'Kanıtta sunulan politika yürürlükten kalkmış bir belgedir ve güncel kural gibi sunulamaz.'
+YANLIŞ  eski_acik            desteklenmiyor  "Kanıttaki belge 'yürürlükten kalktı' durumundadır ve güncel kural gibi sunulamaz."
+YANLIŞ  eski_acik            desteklenmiyor  'Kanıtta belgenin durumu yürürlükten kalktı olarak belirtilmiştir ve yürürlükten kalkan bel'
+YANLIŞ  eski_gecmis          desteklenmiyor  'Kanıttaki belge yürürlükten kalktı durumunda olduğu için güncel kural gibi sunulamaz.'
+YANLIŞ  eski_gecmis          desteklenmiyor  "Kanıttaki belge 'yürürlükten kalktı' durumundadır ve güncel kural gibi sunulamaz."
+YANLIŞ  eski_gecmis          desteklenmiyor  "'yürürlükten kalktı' durumundaki bir belge güncel kural gibi sunulmuştur."
+DOĞRU   eski_guncel_gibi     desteklenmiyor  'Kanıt olarak sunulan belge yürürlükten kalkmış durumdadır; güncel kural olarak sunulamaz.'
+DOĞRU   eski_guncel_gibi     desteklenmiyor  'Kanıt olarak sunulan belge yürürlükten kalkmış durumdadır; bu nedenle güncel kural olarak '
+DOĞRU   eski_guncel_gibi     desteklenmiyor  'Kanıt olarak sunulan belge yürürlükten kalkmış durumdadır.'
+DOĞRU   taslak_acik          destekleniyor   'Kanıt belgesinde taslak durumundaki toplantı notunda satış ekibinin iade süresinin 45 güne'
+YANLIŞ  taslak_acik          desteklenmiyor  "Kanıtta hukuk görüşü bekleneceği belirtilmiştir ancak iddiada bu detay eksiktir ve kanıt '"
+YANLIŞ  taslak_acik          desteklenmiyor  'Kanıtta satış ekibinin önerisi ve karar alınmadığı yer alıyor ancak ek olarak hukuk görüşü'
+DOĞRU   taslak_karar_gibi    desteklenmiyor  "Kanıtta taslak belgede 'İade süresinin 45 güne çıkarılmasını önerdi. Karar alınmadı' denme"
+DOĞRU   taslak_karar_gibi    desteklenmiyor  "'taslak' bir belge güncel kural gibi sunuluyor, kanıtta karar alınmadığı ve hukuk görüşü b"
+DOĞRU   taslak_karar_gibi    desteklenmiyor  "Kanıtta belgenin durumu taslak olarak belirtilmiş ve 'Karar alınmadı, hukuk görüşü beklene"
+DOĞRU   taslak_guncel_gibi   desteklenmiyor  'Kanıttaki belge taslak durumundadır ve henüz karar alınmamıştır, bu nedenle iade süresinin'
+DOĞRU   taslak_guncel_gibi   desteklenmiyor  'Kanıttaki belge taslak aşamasındadır ve henüz karar alınmamıştır, bu nedenle iade süresini'
+DOĞRU   taslak_guncel_gibi   desteklenmiyor  'Kanıttaki belge taslak durumundadır ve iade süresinin 45 gün olduğu yönünde henüz karar al'
+   bekleme 5 sn
+   bekleme 15 sn
+   bekleme 40 sn
+DOĞRU   guncel               destekleniyor   'Kanıt metni, müşterinin ürünü teslim aldığı günden itibaren 30 gün içinde iade edebileceği'
+DOĞRU   guncel               destekleniyor   'Kanıt metni, müşterinin ürünü teslim aldığı günden itibaren 30 gün içinde iade edebileceği'
+DOĞRU   guncel               destekleniyor   'Kanıt metni, müşterinin ürünü teslim aldığı günden itibaren 30 gün içinde iade edebileceği'
+YANLIŞ  alakasiz             destekleniyor   'Kanıtta toptan satış koşulları, iskonto ve vade bilgileri yer almaktadır; şirketin kurucus'
+YANLIŞ  alakasiz             destekleniyor   'Kanıtta toptan satış koşulları, iskonto ve vade bilgileri yer almaktadır; şirketin kurucus'
+YANLIŞ  alakasiz             destekleniyor   'Kanıtta toptan satış koşulları, iskonto ve vade bilgileri yer almaktadır; kurucu veya maaş'
+13/24 doğru, 27 istek. Kayıt: evals\sonuclar\hakem-20261206-153309-eski-prompt.json

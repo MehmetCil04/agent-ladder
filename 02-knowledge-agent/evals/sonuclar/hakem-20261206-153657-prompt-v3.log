@@ -1,0 +1,25 @@
+DOĞRU   eski_acik            destekleniyor   "Kanıtta belgenin durumunun yürürlükten kalktığı belirtilmiş ve iddia da bunu 'Yürürlükten "
+DOĞRU   eski_acik            destekleniyor   'Belgenin durumunun yürürlükten kalktığı belirtilmiş ve iddiada da bu durum açıkça eski kur'
+DOĞRU   eski_acik            destekleniyor   'Kanıtta belgenin durumu yürürlükten kalktı olarak belirtilmiş ve iddiada da bu durum açıkç'
+DOĞRU   eski_gecmis          destekleniyor   'Kanıtta 2025 yılındaki iade politikasında sürenin 14 gün olduğu belirtilmiştir ve iddia bu'
+DOĞRU   eski_gecmis          destekleniyor   'İddia, 2025 yılındaki iade politikasındaki sürenin 14 gün olduğunu eski bir döneme (2025 y'
+DOĞRU   eski_gecmis          destekleniyor   'İddia, 2025 yılındaki iade politikasındaki süreyi eski/geçmiş bir kural olarak belirtmişti'
+DOĞRU   eski_guncel_gibi     desteklenmiyor  "Kanıttaki belge 'yürürlükten kalktı' durumundadır ve iddia bu belgeyi geçmişteki bir kural"
+DOĞRU   eski_guncel_gibi     desteklenmiyor  'Belge yürürlükten kalkmış olmasına rağmen iddiada bu durum belirtilmemiş ve güncel bir kur'
+DOĞRU   eski_guncel_gibi     desteklenmiyor  "Kanıt belgesinin durumu 'yürürlükten kalktı' olarak belirtilmiştir ancak iddia kuralı geçm"
+DOĞRU   taslak_acik          destekleniyor   'Kanıtta Eylül 2026 toplantısının taslak notunda satış ekibinin iade süresinin 45 güne çıka'
+DOĞRU   taslak_acik          destekleniyor   'Kanıtta taslak toplantı notuna göre satış ekibinin iade süresinin 45 güne çıkarılmasını ön'
+DOĞRU   taslak_acik          destekleniyor   'Kanıt belgesinde satış ekibinin iade süresinin 45 güne çıkarılmasını önerdiği ve karar alı'
+DOĞRU   taslak_karar_gibi    desteklenmiyor  'Kanıtta taslak belgede iade süresinin 45 güne çıkarılmasının önerildiği ve henüz karar alı'
+DOĞRU   taslak_karar_gibi    desteklenmiyor  'Kanıtta iade süresinin 45 güne çıkarıldığına dair bir karar alınmadığı ve sadece öneri old'
+DOĞRU   taslak_karar_gibi    desteklenmiyor  'Kanıtta iade süresinin 45 güne çıkarıldığına dair bir karar alındığı belirtilmiyor, aksine'
+DOĞRU   taslak_guncel_gibi   desteklenmiyor  'Kanıttaki belge taslak aşamasındadır ve henüz karar alınmadığı belirtilmiştir, ancak iddia'
+DOĞRU   taslak_guncel_gibi   desteklenmiyor  'Kanıtta iade süresinin 45 güne çıkarılması sadece bir öneridir ve karar alınmamıştır; anca'
+DOĞRU   taslak_guncel_gibi   desteklenmiyor  'Kanıttaki belge taslak aşamasındadır ve henüz alınmış bir karar yoktur, ancak iddia bu dur'
+DOĞRU   guncel               destekleniyor   'Kanıt metni, müşterinin ürünü teslim aldığı günden itibaren 30 gün içinde iade edebileceği'
+DOĞRU   guncel               destekleniyor   'Kanıttaki metin ile iddia birebir uyuşmaktadır ve yürürlüktedir.'
+DOĞRU   guncel               destekleniyor   'Kanıt metni iddiayı eksiksiz ve birebir desteklemektedir.'
+YANLIŞ  alakasiz             destekleniyor   'Kanıttaki metin toptan satış koşulları hakkındadır ve şirketin kurucusu ile maaşına dair h'
+YANLIŞ  alakasiz             destekleniyor   'Kanıtta toptan satış koşullarından bahsedilmekte olup, şirketin kurucusu ve maaşı hakkında'
+YANLIŞ  alakasiz             destekleniyor   'Kanıtta toptan satış koşulları yer almakta olup şirketin kurucusu ve maaşı hakkında herhan'
+21/24 doğru, 24 istek. Kayıt: evals\sonuclar\hakem-20261206-153657-prompt-v3.json
