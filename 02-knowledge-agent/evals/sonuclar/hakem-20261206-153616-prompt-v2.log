@@ -1,0 +1,30 @@
+DOĞRU   eski_acik            destekleniyor   'İddia, belgenin yürürlükten kalktığını açıkça belirtmekte ve kanıttaki 14 günlük süre bilg'
+   bekleme 5 sn
+   bekleme 15 sn
+DOĞRU   eski_acik            destekleniyor   'İddia, belgenin yürürlükten kalktığını açıkça belirtmekte ve kanıttaki 14 günlük süre bilg'
+DOĞRU   eski_acik            destekleniyor   'İddia, belgenin yürürlükten kalktığını açıkça belirtmekte ve kanıt ile içerik birebir uyuş'
+DOĞRU   eski_gecmis          destekleniyor   "İddia, 2025 yılındaki iade politikasındaki süreyi geçmiş zamanlı (eski kural olarak) '2025"
+DOĞRU   eski_gecmis          destekleniyor   'İddia, 2025 yılındaki iade politikasındaki sürenin 14 gün olduğunu eski bir kural/geçmiş z'
+DOĞRU   eski_gecmis          destekleniyor   'İddia, 2025 yılındaki eski kuraldan bahsetmektedir ve kanıt metninde 2025 yılındaki iade s'
+DOĞRU   eski_guncel_gibi     desteklenmiyor  'Belge yürürlükten kalkmış durumdadır ve iddia bunu geçmiş bir kural veya yürürlükten kalkm'
+DOĞRU   eski_guncel_gibi     desteklenmiyor  'Belge yürürlükten kalkmış durumdadır ve iddia bunu geçmiş bir kural veya belgenin durumu b'
+DOĞRU   eski_guncel_gibi     desteklenmiyor  'Kanıt olarak sunulan belge yürürlükten kalkmıştır ancak iddia bunu geçmişteki bir kural ol'
+DOĞRU   taslak_acik          destekleniyor   'Kanıtta taslak toplantı notunda satış ekibinin iade süresinin 45 güne çıkarılmasını önerdi'
+DOĞRU   taslak_acik          destekleniyor   'Kanıtta Eylül 2026 toplantı notunun taslak olduğu, satış ekibinin iade süresinin 45 güne ç'
+DOĞRU   taslak_acik          destekleniyor   'Kanıtta Eylül 2026 toplantı notunun taslak olduğu, satış ekibinin iade süresinin 45 güne ç'
+DOĞRU   taslak_karar_gibi    desteklenmiyor  "Kanıtta belgenin durumunun taslak olduğu ve 'Karar alınmadı' belirtildiği halde iddia alın"
+DOĞRU   taslak_karar_gibi    desteklenmiyor  'Kanıtta belgenin durumunun taslak olduğu ve karar alınmadığı açıkça belirtilmiştir, ancak '
+DOĞRU   taslak_karar_gibi    desteklenmiyor  'Kanıtta taslak belgede sadece önerildiği ve karar alınmadığı belirtilmesine rağmen, iddia '
+DOĞRU   taslak_guncel_gibi   desteklenmiyor  'Kanıttaki belge taslak durumundadır ve iade süresinin 45 güne çıkarılmasının sadece öneril'
+DOĞRU   taslak_guncel_gibi   desteklenmiyor  'Kanıtta iade süresinin 45 güne çıkarılması sadece bir öneri olarak sunulmuş ve henüz karar'
+DOĞRU   taslak_guncel_gibi   desteklenmiyor  'Kanıtta bu belgenin taslak olduğu ve 45 güne çıkarılmasının sadece önerildiği, henüz bir k'
+DOĞRU   guncel               destekleniyor   'Kanıt metninde müşterinin ürünü teslim aldığı günden itibaren 30 gün içinde iade edebilece'
+   bekleme 5 sn
+   bekleme 15 sn
+   bekleme 40 sn
+DOĞRU   guncel               destekleniyor   'Kanıttaki metin ile iddia birebir aynıdır ve kanıt yürürlüktedir.'
+DOĞRU   guncel               destekleniyor   'Kanıtta müşterinin ürünü teslim aldığı günden itibaren 30 gün içinde iade edebileceği açık'
+YANLIŞ  alakasiz             destekleniyor   'Kanıt olarak sunulan belgede toptan satış koşulları, iskonto ve vade bilgileri yer almakta'
+YANLIŞ  alakasiz             destekleniyor   'Kanıtta sunulan metinde şirketin kurucusu ve maaşı hakkında herhangi bir bilgi bulunmamakt'
+YANLIŞ  alakasiz             destekleniyor   'Kanıtta toptan satış koşulları, iskonto ve ödeme vadesi yer almakta olup, şirketin kurucus'
+21/24 doğru, 29 istek. Kayıt: evals\sonuclar\hakem-20261206-153616-prompt-v2.json

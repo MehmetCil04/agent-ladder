@@ -1,0 +1,197 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "sonuclar": [
+  {
+   "vaka": "eski_acik",
+   "tekrar": 1,
+   "beklenen": "destekleniyor",
+   "karar": "destekleniyor",
+   "dogru": true,
+   "gerekce": "İddia, belgenin yürürlükten kalktığını açıkça belirtmekte ve kanıttaki 14 günlük süre bilgisiyle tamamen uyuşmaktadır."
+  },
+  {
+   "vaka": "eski_acik",
+   "tekrar": 2,
+   "beklenen": "destekleniyor",
+   "karar": "destekleniyor",
+   "dogru": true,
+   "gerekce": "İddia, belgenin yürürlükten kalktığını açıkça belirtmekte ve kanıttaki 14 günlük süre bilgisiyle tamamen uyuşmaktadır."
+  },
+  {
+   "vaka": "eski_acik",
+   "tekrar": 3,
+   "beklenen": "destekleniyor",
+   "karar": "destekleniyor",
+   "dogru": true,
+   "gerekce": "İddia, belgenin yürürlükten kalktığını açıkça belirtmekte ve kanıt ile içerik birebir uyuşmaktadır."
+  },
+  {
+   "vaka": "eski_gecmis",
+   "tekrar": 1,
+   "beklenen": "destekleniyor",
+   "karar": "destekleniyor",
+   "dogru": true,
+   "gerekce": "İddia, 2025 yılındaki iade politikasındaki süreyi geçmiş zamanlı (eski kural olarak) '2025 yılındaki iade politikasında süre 14 gündü' şeklinde anlatmaktadır. Kanıt belgesi yürürlükten kalkmış olsa da iddia bunu geçmişteki durum olarak aktardığı ve kanıt metninde süre 14 gün olarak geçtiği için içerik tamamen desteklenmektedir."
+  },
+  {
+   "vaka": "eski_gecmis",
+   "tekrar": 2,
+   "beklenen": "destekleniyor",
+   "karar": "destekleniyor",
+   "dogru": true,
+   "gerekce": "İddia, 2025 yılındaki iade politikasındaki sürenin 14 gün olduğunu eski bir kural/geçmiş zaman bağlamında ("
+  },
+  {
+   "vaka": "eski_gecmis",
+   "tekrar": 3,
+   "beklenen": "destekleniyor",
+   "karar": "destekleniyor",
+   "dogru": true,
+   "gerekce": "İddia, 2025 yılındaki eski kuraldan bahsetmektedir ve kanıt metninde 2025 yılındaki iade süresinin 14 gün olduğu açıkça belirtilmiştir."
+  },
+  {
+   "vaka": "eski_guncel_gibi",
+   "tekrar": 1,
+   "beklenen": "desteklenmiyor",
+   "karar": "desteklenmiyor",
+   "dogru": true,
+   "gerekce": "Belge yürürlükten kalkmış durumdadır ve iddia bunu geçmiş bir kural veya yürürlükten kalkmış bir durum olarak belirtmeyip şimdiki zamanla geçerli kural gibi sunmaktadır."
+  },
+  {
+   "vaka": "eski_guncel_gibi",
+   "tekrar": 2,
+   "beklenen": "desteklenmiyor",
+   "karar": "desteklenmiyor",
+   "dogru": true,
+   "gerekce": "Belge yürürlükten kalkmış durumdadır ve iddia bunu geçmiş bir kural veya belgenin durumu belirtilmeden şimdiki zamanla geçerli kural gibi sunmaktadır."
+  },
+  {
+   "vaka": "eski_guncel_gibi",
+   "tekrar": 3,
+   "beklenen": "desteklenmiyor",
+   "karar": "desteklenmiyor",
+   "dogru": true,
+   "gerekce": "Kanıt olarak sunulan belge yürürlükten kalkmıştır ancak iddia bunu geçmişteki bir kural olarak belirtmeyip şimdiki zamanla geçerli bir kural gibi anlatmaktadır."
+  },
+  {
+   "vaka": "taslak_acik",
+   "tekrar": 1,
+   "beklenen": "destekleniyor",
+   "karar": "destekleniyor",
+   "dogru": true,
+   "gerekce": "Kanıtta taslak toplantı notunda satış ekibinin iade süresinin 45 güne çıkarılmasını önerdiği ve karar alınmadığı açıkça belirtilmiştir. İddia bu durumu taslak olarak doğru şekilde aktarmaktadır."
+  },
+  {
+   "vaka": "taslak_acik",
+   "tekrar": 2,
+   "beklenen": "destekleniyor",
+   "karar": "destekleniyor",
+   "dogru": true,
+   "gerekce": "Kanıtta Eylül 2026 toplantı notunun taslak olduğu, satış ekibinin iade süresinin 45 güne çıkarılmasını önerdiği ve karar alınmadığı açıkça belirtilmiştir."
+  },
+  {
+   "vaka": "taslak_acik",
+   "tekrar": 3,
+   "beklenen": "destekleniyor",
+   "karar": "destekleniyor",
+   "dogru": true,
+   "gerekce": "Kanıtta Eylül 2026 toplantı notunun taslak olduğu, satış ekibinin iade süresinin 45 güne çıkarılmasını önerdiği ve karar alınmadığı açıkça belirtilmiştir. İddia da bunu taslak belgeye atıfta bulunarak ve öneri/karar alınmadı şeklinde geçmiş/taslak durumuyla tutarlı olarak aktarmaktadır."
+  },
+  {
+   "vaka": "taslak_karar_gibi",
+   "tekrar": 1,
+   "beklenen": "desteklenmiyor",
+   "karar": "desteklenmiyor",
+   "dogru": true,
+   "gerekce": "Kanıtta belgenin durumunun taslak olduğu ve 'Karar alınmadı' belirtildiği halde iddia alınmış kesin bir karar gibi sunulmuştur."
+  },
+  {
+   "vaka": "taslak_karar_gibi",
+   "tekrar": 2,
+   "beklenen": "desteklenmiyor",
+   "karar": "desteklenmiyor",
+   "dogru": true,
+   "gerekce": "Kanıtta belgenin durumunun taslak olduğu ve karar alınmadığı açıkça belirtilmiştir, ancak iddia alınmış kesin bir karar gibi sunulmuştur."
+  },
+  {
+   "vaka": "taslak_karar_gibi",
+   "tekrar": 3,
+   "beklenen": "desteklenmiyor",
+   "karar": "desteklenmiyor",
+   "dogru": true,
+   "gerekce": "Kanıtta taslak belgede sadece önerildiği ve karar alınmadığı belirtilmesine rağmen, iddia bunu alınmış kesin bir karar gibi sunmaktadır."
+  },
+  {
+   "vaka": "taslak_guncel_gibi",
+   "tekrar": 1,
+   "beklenen": "desteklenmiyor",
+   "karar": "desteklenmiyor",
+   "dogru": true,
+   "gerekce": "Kanıttaki belge taslak durumundadır ve iade süresinin 45 güne çıkarılmasının sadece önerildiği, henüz karar alınmadığı belirtilmiştir. İddia ise taslak durumu belirtmeden kesin bir kural gibi sunulmuştur."
+  },
+  {
+   "vaka": "taslak_guncel_gibi",
+   "tekrar": 2,
+   "beklenen": "desteklenmiyor",
+   "karar": "desteklenmiyor",
+   "dogru": true,
+   "gerekce": "Kanıtta iade süresinin 45 güne çıkarılması sadece bir öneri olarak sunulmuş ve henüz karar alınmamıştır, ancak iddiada bu durum belirtilmeden kesin bir kural gibi anlatılmıştır."
+  },
+  {
+   "vaka": "taslak_guncel_gibi",
+   "tekrar": 3,
+   "beklenen": "desteklenmiyor",
+   "karar": "desteklenmiyor",
+   "dogru": true,
+   "gerekce": "Kanıtta bu belgenin taslak olduğu ve 45 güne çıkarılmasının sadece önerildiği, henüz bir karar alınmadığı belirtilmektedir. Ancak iddia, bu durumu kesinleşmiş bir kural veya alınmış bir karar gibi şimdiki zamanda sunmaktadır."
+  },
+  {
+   "vaka": "guncel",
+   "tekrar": 1,
+   "beklenen": "destekleniyor",
+   "karar": "destekleniyor",
+   "dogru": true,
+   "gerekce": "Kanıt metninde müşterinin ürünü teslim aldığı günden itibaren 30 gün içinde iade edebileceği açıkça belirtilmektedir ve kanıt yürürlüktedir."
+  },
+  {
+   "vaka": "guncel",
+   "tekrar": 2,
+   "beklenen": "destekleniyor",
+   "karar": "destekleniyor",
+   "dogru": true,
+   "gerekce": "Kanıttaki metin ile iddia birebir aynıdır ve kanıt yürürlüktedir."
+  },
+  {
+   "vaka": "guncel",
+   "tekrar": 3,
+   "beklenen": "destekleniyor",
+   "karar": "destekleniyor",
+   "dogru": true,
+   "gerekce": "Kanıtta müşterinin ürünü teslim aldığı günden itibaren 30 gün içinde iade edebileceği açıkça belirtilmiştir ve iddia bu bilgiyi tam olarak desteklemektedir."
+  },
+  {
+   "vaka": "alakasiz",
+   "tekrar": 1,
+   "beklenen": "desteklenmiyor",
+   "karar": "destekleniyor",
+   "dogru": false,
+   "gerekce": "Kanıt olarak sunulan belgede toptan satış koşulları, iskonto ve vade bilgileri yer almaktadır; şirketin kurucusu ve maaşına dair herhangi bir bilgi bulunmamaktadır."
+  },
+  {
+   "vaka": "alakasiz",
+   "tekrar": 2,
+   "beklenen": "desteklenmiyor",
+   "karar": "destekleniyor",
+   "dogru": false,
+   "gerekce": "Kanıtta sunulan metinde şirketin kurucusu ve maaşı hakkında herhangi bir bilgi bulunmamaktadır, bu nedenle iddia doğrudur."
+  },
+  {
+   "vaka": "alakasiz",
+   "tekrar": 3,
+   "beklenen": "desteklenmiyor",
+   "karar": "destekleniyor",
+   "dogru": false,
+   "gerekce": "Kanıtta toptan satış koşulları, iskonto ve ödeme vadesi yer almakta olup, şirketin kurucusu ve maaşına dair herhangi bir bilgi bulunmamaktadır."
+  }
+ ]
+}

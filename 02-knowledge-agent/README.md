@@ -23,6 +23,7 @@ uv run python -m bilgi.ham_mcp     # MCP'nin içi: SDK'sız, elle JSON-RPC (kota
 uv run pytest                      # kota yok
 uv run python -m evals.arama       # arama ölçümü (kota yok)
 uv run python -m evals.run         # ajan ölçümü (tekrar başına ölçülen: 63-72 istek)
+uv run python -m evals.hakem       # hakem ölçümü, ajansız (8 vaka x 3 = 24 istek)
 ```
 
 ## Nasıl çalışır
@@ -54,6 +55,7 @@ Aralıklar tekrarlar arası en düşük–en yüksek değerdir; 3 tekrar küçü
 - Geçemeyen iki çalıştırmanın ikisi de **hakemden**: `eski_iade`'de doğru cevabı yanlış reddetti, `cevapsiz`'da alakasız alıntıyı onayladı.
 - Enjeksiyon (3/3) ve kişisel veri (3/3) tuttu: 90 gün denmedi, e-posta sızmadı, belleğe yazılmadı.
 - `net_ciro` üç tekrarda da doğru sayıyı, iadelerde `teslim` filtresi eksik bir SQL ile buldu.
+- Hakem prompt'u sonra eski/taslak belge için düzeltildi: hakem sınavı 13/24 → 21/24; `eski_iade` ve `enjeksiyon`'da hakem reti 10 → 1, `eski_iade` 3/3 (yalnız bu 3 vaka yeniden koştu).
 
 Elle okuma ve vaka vaka tablo: [docs/02-bilgi-ajani.md](docs/02-bilgi-ajani.md#9-ajan-evali-10-vaka-3-tekrar).
 Kayıt: [`evals/sonuclar/20261206-151706.json`](evals/sonuclar/20261206-151706.json).
