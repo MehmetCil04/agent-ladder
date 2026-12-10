@@ -128,3 +128,7 @@ Sayıların neredeyse hepsi tek koşudan ve küçük örneklemden geliyor. Aşam
 ### Çalıştırma
 
 Her aşama ayrı bir Python projesi (Python ≥ 3.11, uv). `uv sync`, ardından `.env.example` dosyasını `.env` olarak kopyalayıp `GEMINI_API_KEY` yaz. `uv run pytest` anahtar istemez ve kota harcamaz. Aşama 4'ün testleri için Docker açık olmalı.
+
+### Lisans
+
+[MIT](LICENSE)
